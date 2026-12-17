@@ -1,6 +1,6 @@
 # Weekly Edition Rules
 
-Rules for the TechScope weekly issue. English only; articles are Japanese.
+Rules for the TechScope weekly issue. English only; articles are Japanese. Binding for every editing agent (Claude, Muse, Codex, others). The purpose, reader, research depth, figure and review rules of `Editorial/Daily.md` and `Editorial/Review.md` apply unchanged; new issues use schema version 2.
 
 ## Scope and time
 
@@ -13,6 +13,8 @@ Rules for the TechScope weekly issue. English only; articles are Japanese.
 - The weekly issue is not a copy of the dailies. Run an independent research pass from primary sources; do not start from the daily article list.
 - Re-evaluate the dailies of the week: look for important items that were missed, counter-evidence, corrections, and relations between several developments.
 - Include: important items, technical analysis, a summary by field, and "next week's watch points". Predictions must be labelled as predictions and kept apart from facts.
+- Cover every field (AI/ML, computer science, software/OSS, semiconductors, hardware, security, networking) in the independent pass and keep the private candidate and adopt/reject record per field, as for dailies. Do not force a count per field.
+- Weekly articles add understanding: connect developments, explain what changed over the week and why, and use figures (timelines, comparison tables, before/after) where they help.
 
 ## References to dailies
 
@@ -22,5 +24,6 @@ Rules for the TechScope weekly issue. English only; articles are Japanese.
 
 ## Format
 
-- Same file layout, article sections, citation, chart, table and Markdown rules as `Editorial/Daily.md`. Article IDs are globally unique across all issues.
+- Same file layout (including `Diagrams/`), article sections, citation, figure directive, chart, table and Markdown rules as `Editorial/Daily.md`. Article IDs are globally unique across all issues.
+- A weekly issue may carry `corrections[]` (minor or supplement) for articles of its dailies or earlier issues; see `Editorial/Corrections.md`.
 - Publication commit message: `news: publish weekly YYYY-Www`.

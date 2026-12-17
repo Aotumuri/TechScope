@@ -6,7 +6,8 @@ How sources are chosen, recorded and cited. English only.
 
 1. Primary sources first: official blogs and release notes, the public text of papers, official repositories, standards bodies, security advisories.
 2. Secondary sources only when reliable, and the relation to the primary source must be stated. Rumors and advertisements are excluded.
-3. Monitor bias by field, region and company; deliberately look for sources outside the usual set.
+3. For `major` items add, as available: the provider of the metric and its evaluation source data (for example an evaluation service's own model pages), papers and technical documents, independent evaluations, rebuttals and criticism, and documents about real conditions of use (license, price, hardware). An independent source is `secondary` (or `primary` when it is the original evaluator) and must be named as independent verification in the article, never merged into the vendor's claim.
+4. Monitor bias by field, region and company; deliberately look for sources outside the usual set.
 
 ## Recording in Sources.json
 
@@ -27,7 +28,9 @@ Store only short bibliographic information, never full copies of source text.
 
 - Place `[S1]`-style IDs immediately after numbers and important claims. Every ID must resolve and be listed in the article's `sourceIds`.
 - Distinguish reported values (from the source) from values you computed.
-- A claim made only by a vendor must be presented as the vendor's claim.
+- A claim made only by a vendor must be presented as the vendor's claim, in the `発表元の主張` section when the article uses `claimKinds`.
+- Results from different conditions (evaluation set, version, hardware, date) are not ranked against each other even if both are cited; state the conditions next to each value.
+- Every number in a figure must trace to a source (`sourceIds` of the figure or card). Figures marked `illustrative` or `conceptual` contain invented examples or schematics, not data.
 
 ## Safety
 
