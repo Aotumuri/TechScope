@@ -7,23 +7,23 @@ test.describe("archive filters", () => {
     await page.goto(`${BASE}daily/`);
     await expect(page.getByRole("heading", { name: "2026年", level: 2 })).toBeVisible();
     await expect(page.getByRole("heading", { name: "12月", level: 3 })).toBeVisible();
-    await expect(page.locator("[data-issue-id]")).toHaveCount(1);
+    await expect(page.locator("[data-issue-id]")).toHaveCount(2);
   });
 
   test("tag, category and date filters narrow the list and sync to the URL", async ({ page }) => {
     await page.goto(`${BASE}daily/`);
     const status = page.getByTestId("archive-status");
-    await expect(status).toContainText("1 件の号を表示中");
+    await expect(status).toContainText("2 件の号を表示中");
     await page.getByLabel("タグ").selectOption("LLM");
     await expect(status).toContainText("1 件");
     await expect(page).toHaveURL(/tag=LLM/);
     await page.getByLabel("分野").selectOption("security");
     await expect(status).toContainText("1 件");
-    await page.getByLabel("開始日").fill("2026-12-17");
+    await page.getByLabel("開始日").fill("2026-12-18");
     await expect(status).toContainText("条件に合う号はありません");
     await expect(page.locator("[data-issue-id]")).toHaveCount(0);
     await page.getByRole("button", { name: "絞り込みを解除" }).click();
-    await expect(page.locator("[data-issue-id]")).toHaveCount(1);
+    await expect(page.locator("[data-issue-id]")).toHaveCount(2);
     await expect(page).not.toHaveURL(/tag=/);
   });
 

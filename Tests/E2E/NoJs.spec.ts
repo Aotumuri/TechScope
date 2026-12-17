@@ -48,3 +48,25 @@ test.describe("javascript disabled", () => {
     await expect(page.getByRole("navigation", { name: "目次" })).toBeVisible();
   });
 });
+
+test.describe("javascript disabled: schema version 2 article", () => {
+  test("takeaway, body, inline diagrams, text alternatives, glossary links and sources work without scripts", async ({ page }) => {
+    await page.goto(`${BASE}articles/fx-20261217-fict-infer/`);
+    await expect(page.getByTestId("takeaway")).toBeVisible();
+    await expect(page.locator("[data-diagram-id=fx-infer-before-after] .ba-side")).toHaveCount(2);
+    await expect(page.locator("[data-diagram-id=fx-infer-pipeline] svg[role=img]").first()).toBeVisible();
+    const details = page.locator("[data-diagram-id=fx-infer-pipeline] details.diagram-text");
+    await details.locator("summary").click();
+    await expect(details.locator("ol li").first()).toBeVisible();
+    // A term link jumps to its glossary entry using only the URL fragment.
+    await page.locator("a.term").first().click();
+    await expect(page).toHaveURL(/#glossary-0$/);
+    await expect(page.locator("#glossary-0")).toBeInViewport();
+    await page.locator("a.citation").first().click();
+    await expect(page).toHaveURL(/#src-S1$/);
+    // Administrative details open with the native disclosure element.
+    await expect(page.getByTestId("admin-details").locator("dl").first()).toBeHidden();
+    await page.getByTestId("admin-details").locator("summary").click();
+    await expect(page.getByTestId("review-details")).toBeVisible();
+  });
+});

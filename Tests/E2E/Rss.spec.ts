@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 import { BASE, SITE_ORIGIN } from "./Helpers.ts";
 
 const FEEDS = [
-  { path: "rss.xml", guids: ["daily-2026-12-16", "weekly-2026-W51"] },
-  { path: "daily/rss.xml", guids: ["daily-2026-12-16"] },
+  { path: "rss.xml", guids: ["daily-2026-12-17", "daily-2026-12-16", "weekly-2026-W51"] },
+  { path: "daily/rss.xml", guids: ["daily-2026-12-17", "daily-2026-12-16"] },
   { path: "weekly/rss.xml", guids: ["weekly-2026-W51"] },
 ];
 

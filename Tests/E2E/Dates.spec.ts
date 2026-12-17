@@ -37,6 +37,10 @@ test.describe("date display (JST)", () => {
 
   test("publication target of the issue shows 07:00 JST of the next day", async ({ page }) => {
     await page.goto(`${BASE}daily/2026-12-16/`);
-    await expect(page.locator("dl.meta-list").first()).toContainText("2026-12-17 07:00 JST");
+    // Publication times are administrative information and live in the collapsed section.
+    const admin = page.getByTestId("admin-details");
+    await expect(admin.locator("dl.meta-list").first()).toBeHidden();
+    await admin.locator("summary").click();
+    await expect(admin.locator("dl.meta-list").first()).toContainText("2026-12-17 07:00 JST");
   });
 });

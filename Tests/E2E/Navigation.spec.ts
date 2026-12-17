@@ -20,9 +20,9 @@ test.describe("home and navigation", () => {
 
   test("latest daily is reachable in one click", async ({ page }) => {
     await page.goto(BASE);
-    await page.locator("[data-issue-id=daily-2026-12-16] h3 a").click();
-    await expect(page).toHaveURL(`${BASE}daily/2026-12-16/`);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("日刊 2026-12-16");
+    await page.locator("[data-issue-id=daily-2026-12-17] h3 a").click();
+    await expect(page).toHaveURL(`${BASE}daily/2026-12-17/`);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("日刊 2026-12-17");
   });
 
   test("main navigation links honor the base path", async ({ page }) => {

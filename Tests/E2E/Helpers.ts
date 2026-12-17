@@ -10,6 +10,30 @@ export const SITE_ORIGIN = "https://aotumuri.github.io";
 /** Article IDs of the fictional daily fixture. */
 export const FIXTURE_ARTICLES = ["fx-20261216-nova-one-eval", "fx-20261216-fictdb-42", "fx-20261216-fict-advisory", "fx-20261216-fict-chip", "fx-20261216-fict-protocol"];
 
+/** The schema version 2 fixture article with every diagram type, inline directives, glossary and claim sections. */
+export const V2_ARTICLE = "articles/fx-20261217-fict-infer/";
+
+/** The schema version 2 fixture article with a timeline and an illustrative diagram. */
+export const V2_PATCH_ARTICLE = "articles/fx-20261217-fict-patch/";
+
+/** Article IDs of the schema version 2 daily fixture. */
+export const V2_ARTICLES = ["fx-20261217-fict-infer", "fx-20261217-fict-patch", "fx-20261217-fict-board-chip"];
+
+/**
+ * Scrolls through the page so lazily hydrated islands (charts, tables) render.
+ *
+ * @param page - The page to scroll.
+ */
+export async function ScrollThrough(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 400) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    window.scrollTo(0, 0);
+  });
+}
+
 /**
  * Collects console errors and uncaught page errors of a page.
  *

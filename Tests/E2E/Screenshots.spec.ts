@@ -11,6 +11,10 @@ const PAGES: [string, string][] = [
   ["weekly-issue", "weekly/2026-W51/"],
   ["article-nova", "articles/fx-20261216-nova-one-eval/"],
   ["article-db", "articles/fx-20261216-fictdb-42/"],
+  ["article-v2-infer", "articles/fx-20261217-fict-infer/"],
+  ["article-v2-patch", "articles/fx-20261217-fict-patch/"],
+  ["article-corrected", "articles/fx-20261216-fict-chip/"],
+  ["daily-issue-v2", "daily/2026-12-17/"],
   ["search", "search/?q=評価"],
 ];
 

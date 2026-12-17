@@ -1,14 +1,15 @@
 // E2E: responsive layout (320px to desktop) with no horizontal page overflow and readable article, table and chart content.
 import { expect, test } from "@playwright/test";
-import { BASE } from "./Helpers.ts";
+import { BASE, ScrollThrough } from "./Helpers.ts";
 
-const PAGES = ["", "daily/", "weekly/", "daily/2026-12-16/", "weekly/2026-W51/", "articles/fx-20261216-nova-one-eval/", "articles/fx-20261216-fictdb-42/", "articles/fx-2026w51-eval-trends/", "search/", "feeds/", "categories/ai-ml/"];
+const PAGES = ["", "daily/", "weekly/", "daily/2026-12-16/", "weekly/2026-W51/", "articles/fx-20261216-nova-one-eval/", "articles/fx-20261216-fictdb-42/", "articles/fx-2026w51-eval-trends/", "daily/2026-12-17/", "articles/fx-20261217-fict-infer/", "articles/fx-20261217-fict-patch/", "articles/fx-20261217-fict-board-chip/", "articles/fx-20261216-fict-chip/", "search/", "feeds/", "categories/ai-ml/"];
 
 test.describe("responsive layout", () => {
   for (const path of PAGES) {
     test(`no horizontal overflow: ${path || "home"}`, async ({ page }) => {
       await page.goto(`${BASE}${path}`);
       await page.waitForLoadState("networkidle");
+      await ScrollThrough(page);
       const { scrollWidth, clientWidth } = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
       expect(scrollWidth, `scrollWidth ${scrollWidth} > clientWidth ${clientWidth}`).toBeLessThanOrEqual(clientWidth);
     });
