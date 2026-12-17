@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-hydra-vals",
+  "title": "Vals AI Legal Research Bench v2の表示値（評価機関のページより）",
+  "description": "Vals AIのページに表示された値。±の定義は確認しておらず、順位や差から統計的な有意差は主張しない。評価条件は単独エージェント。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデル",
+      "type": "string"
+    },
+    {
+      "key": "accuracy",
+      "label": "精度（表示された±）",
+      "type": "string"
+    },
+    {
+      "key": "rank",
+      "label": "順位（48件中）",
+      "type": "string"
+    },
+    {
+      "key": "cost",
+      "label": "1テスト費用",
+      "type": "number",
+      "unit": "USD"
+    },
+    {
+      "key": "duration",
+      "label": "所要時間",
+      "type": "string"
+    },
+    {
+      "key": "tokens",
+      "label": "トークン数",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "model": "Hydra 1 Flash",
+      "accuracy": "55.77%（±3.45）",
+      "rank": "11位",
+      "cost": 0.09,
+      "duration": "4分41秒",
+      "tokens": "1.43百万"
+    },
+    {
+      "model": "GLM 5.3 Flash（土台）",
+      "accuracy": "47.60%（±3.47）",
+      "rank": "27位",
+      "cost": 0.23,
+      "duration": "48分13秒",
+      "tokens": "3.15百万"
+    }
+  ],
+  "sourceIds": [
+    "S14",
+    "S15",
+    "S16"
+  ]
+}

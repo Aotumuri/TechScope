@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-17",
+  "fixture": true,
+  "sources": [
+    {
+      "id": "S2",
+      "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "title": "perplexity-ai/hydra-1-flash",
+      "publisher": "Perplexity (Hugging Face)",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:48:25+09:00",
+      "locator": "Model & Training Summary / Evaluation Results。公開は2026-12-16（米国）で日本時間12月17日",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S3",
+      "url": "https://ai-oriens.com/en/news/perplexity-hydra-1-flash/",
+      "title": "Perplexity releases open-weight research model Hydra 1 Flash",
+      "publisher": "AI ORIENS",
+      "kind": "secondary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-17T21:48:40+09:00",
+      "locator": "Vals AI評価の数値確認のみ（自己監査開示はS13で確認）",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.commerce.gov/news/press-releases/2026/12/trump-administration-secures-additional-96-billion-us-semiconductor",
+      "title": "Trump Administration Secures an Additional $96 Billion U.S. Semiconductor Manufacturing Investment from Samsung",
+      "publisher": "U.S. Department of Commerce",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:48:50+09:00",
+      "locator": "全文。発表日2026-12-16（米国）で日本時間12月17日",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.reuters.com/technology/physical-intelligence-launches-new-model-after-raising-15-billion-new-round-2026-12-16/",
+      "title": "Physical Intelligence launches new model after raising $1.5 billion in new round, source says",
+      "publisher": "Reuters",
+      "kind": "secondary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:49:05+09:00",
+      "locator": "全文。報道日2026-12-16（米国）で日本時間12月17日",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S8",
+      "url": "https://github.com/google-deepmind/mujoco/releases",
+      "title": "Releases · google-deepmind/mujoco",
+      "publisher": "Google DeepMind",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:49:15+09:00",
+      "locator": "Version 4.2.0 (December 16, 2026) 節",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.koreatimes.co.kr/business/companies/20261217/samsung-to-add-3-more-fabs-in-texas-investment-increases-to-133-bil",
+      "title": "Samsung to add 3 more fabs in Texas, investment increases to $133 bil.",
+      "publisher": "The Korea Times",
+      "kind": "secondary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:49:35+09:00",
+      "locator": "上限表現と時期の確認",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S13",
+      "url": "https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf",
+      "title": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research",
+      "publisher": "Perplexity Frontier Research",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:51:50+09:00",
+      "locator": "Section 7.2（答えファイル参照傾向と監査）、Vals AI評価条件",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S14",
+      "url": "https://www.vals.ai/benchmarks/legal_research",
+      "title": "Legal Research Bench v2",
+      "publisher": "Vals AI",
+      "kind": "primary",
+      "announcedAt": null,
+      "retrievedAt": "2026-12-18T08:09:00+09:00",
+      "locator": "ベンチマークの説明と順位表（評価方式、設問数、列の定義）。ページ本文の抽出テキストを読んだ（取得は2026-12-17T23:09Z）",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S15",
+      "url": "https://www.vals.ai/models/perplexity_hydra-1-flash",
+      "title": "perplexity/hydra-1-flash",
+      "publisher": "Vals AI",
+      "kind": "primary",
+      "announcedAt": null,
+      "retrievedAt": "2026-12-18T08:09:00+09:00",
+      "locator": "Legal Research Bench v2の結果（精度±、順位、費用、所要時間、トークン数）。±の定義はページ本文の抽出テキストには記載がなかった",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S16",
+      "url": "https://www.vals.ai/models/zai_glm-5.3-flash",
+      "title": "zai/glm-5.3-flash",
+      "publisher": "Vals AI",
+      "kind": "primary",
+      "announcedAt": null,
+      "retrievedAt": "2026-12-18T08:09:00+09:00",
+      "locator": "Legal Research Bench v2の結果（精度±、順位、費用、所要時間、トークン数）",
+      "accessStatus": "read-full"
+    }
+  ]
+}

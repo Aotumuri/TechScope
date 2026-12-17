@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-17",
+  "fixture": true,
+  "reviewedAt": "2026-12-18T09:00:00+09:00",
+  "draftDigest": "sha256:ec446a7c6edaaf9aac401f6abe8bafe55b8861e426d5db01407f60feb3d6753c",
+  "reviewMethod": "テスト用サンプル。独立審査は未実施。検証器を通すための形式的な記録で、審査が行われたことを示さない。理解確認は作成者の自己確認で、独立した読者審査ではない。",
+  "summaryJa": "テスト用サンプル。独立審査は未実施。この記録は検証器の要件を満たすための形式的なもので、事実・出典・技術・読者のいずれの審査も行われていない。件数の0は、審査が行われていないことによる。",
+  "checks": [
+    {
+      "name": "No independent review performed (test-only sample)",
+      "nameJa": "独立審査は未実施（テスト用サンプル）",
+      "result": "pass",
+      "note": "The validator requires pass; this is not a review result.",
+      "noteJa": "検証器が合格を要求するため pass と記すが、審査結果ではない。"
+    }
+  ],
+  "decision": "pass",
+  "unresolvedMajorCount": 0,
+  "reviewerCount": 3,
+  "reviewRoles": [
+    {
+      "role": "fact-source",
+      "decision": "pass",
+      "majorCount": 0,
+      "minorCount": 0,
+      "minorOmittedCount": 0,
+      "summaryJa": "テスト用サンプル。独立審査は未実施。指摘は0件と記すが、審査が行われていないための形式的な値である。",
+      "improvementPoints": []
+    },
+    {
+      "role": "technical",
+      "decision": "pass",
+      "majorCount": 0,
+      "minorCount": 0,
+      "minorOmittedCount": 0,
+      "summaryJa": "テスト用サンプル。独立審査は未実施。指摘は0件と記すが、審査が行われていないための形式的な値である。",
+      "improvementPoints": []
+    },
+    {
+      "role": "reader",
+      "decision": "pass",
+      "majorCount": 0,
+      "minorCount": 0,
+      "minorOmittedCount": 0,
+      "summaryJa": "テスト用サンプル。独立審査は未実施。指摘は0件と記すが、審査が行われていないための形式的な値である。",
+      "improvementPoints": [],
+      "comprehensionChecks": [
+        {
+          "target": "sample-hydra-1-flash",
+          "whatIsNew": "（作成者の自己確認。独立した読者審査ではない）同じ重みの複数のエージェントが共有掲示板で双方向に連絡して調査を分担するモデルの重みが、MITで公開された。",
+          "differenceFromBefore": "（作成者の自己確認）単独のモデル呼び出しと違い、分担と相互確認を前提にし、連携の仕方も結果への報酬だけで学習させたとされる。ただし第三者評価は単独エージェント条件で、チームでの利点は評価機関では確認していない。",
+          "uses": "（作成者の自己確認）引用付きの調査や法律・金融の調査に使える。自前運用は巨大なモデルを載せる計算資源が要り、API・価格・必要GPUは未確認。"
+        }
+      ]
+    }
+  ],
+  "privateRecordNote": "テスト用サンプルのため、候補・採否記録や非公開の軽微な指摘の詳細は存在しない（審査自体が行われていない）。"
+}

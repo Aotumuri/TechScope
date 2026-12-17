@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-hydra-peers",
+  "type": "architecture",
+  "title": "Hydraの連携の概念図: 複数のpeerと共有メッセージボードの双方向のやり取り",
+  "description": "同じ重みを持つ複数のエージェント（peer）が、調査依頼を分担しながら、共有メッセージボードに書き込み、読み取りを繰り返して連携する。peerとボードの矢印は両向きで、一方的な受け渡しではない。図ではpeerを2つだけ描いている。",
+  "altText": "2つのpeerが並行して動き、それぞれが共有メッセージボードと双方向にやり取りする概念図（peerは実際にはさらに多くなりうる）。peerとメッセージボードの間の矢印は両向き。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S2"
+  ],
+  "direction": "TB",
+  "groups": [
+    {
+      "id": "team",
+      "label": "同じ重みのpeer（並行して動く）"
+    },
+    {
+      "id": "shared",
+      "label": "共有"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "peerA",
+      "label": "peer A",
+      "kind": "component",
+      "group": "team",
+      "note": "検索・コード実行を担当"
+    },
+    {
+      "id": "peerB",
+      "label": "peer B",
+      "kind": "component",
+      "group": "team",
+      "note": "検索・コード実行を担当"
+    },
+    {
+      "id": "board",
+      "label": "共有メッセージボード",
+      "kind": "data",
+      "group": "shared",
+      "note": "各peerが非同期に書き込み・読み取りを行う"
+    }
+  ],
+  "edges": [
+    {
+      "from": "peerA",
+      "to": "board",
+      "bidirectional": true
+    },
+    {
+      "from": "peerB",
+      "to": "board",
+      "bidirectional": true
+    }
+  ]
+}

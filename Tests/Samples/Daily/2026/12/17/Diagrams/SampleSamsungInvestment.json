@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-samsung-investment",
+  "type": "statCards",
+  "title": "Samsungの米国投資: 従来、追加、追加のうち工場3棟向け（発表値）",
+  "description": "従来の投資と追加投資は別枠。750億ドルは追加投資960億ドルの内訳の一部で、独立した金額ではない。",
+  "altText": "従来の投資370億ドル超と追加投資960億ドルの2枚のカード。追加投資のカードの中に、そのうち2nm以下の工場3棟向け750億ドルのカードが入れ子で示される。",
+  "nature": "reported",
+  "sourceIds": [
+    "S5",
+    "S10"
+  ],
+  "cards": [
+    {
+      "id": "before",
+      "label": "従来の投資（テキサスの2工場中心）",
+      "value": "370",
+      "unit": "億ドル超",
+      "note": "今回の追加の前の計画",
+      "sourceIds": [
+        "S5"
+      ]
+    },
+    {
+      "id": "additional",
+      "label": "追加投資",
+      "value": "960",
+      "unit": "億ドル",
+      "note": "従来とは別枠。従来との合計は最大1,330億ドル（上限の表明）",
+      "sourceIds": [
+        "S5",
+        "S10"
+      ]
+    },
+    {
+      "id": "fabs",
+      "partOf": "additional",
+      "label": "2nm以下の工場3棟向け",
+      "value": "750",
+      "unit": "億ドル",
+      "note": "追加投資に含まれる。合計には足さない",
+      "sourceIds": [
+        "S5"
+      ]
+    }
+  ]
+}

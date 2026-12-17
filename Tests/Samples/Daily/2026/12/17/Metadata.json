@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-17",
+  "edition": "daily",
+  "fixture": true,
+  "rulesRevision": 2,
+  "periodStart": "2026-12-17T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-18T00:00:00+09:00",
+  "scheduledAt": "2026-12-18T07:00:00+09:00",
+  "finalCheckedAt": "2026-12-18T08:09:00+09:00",
+  "preparedAt": "2026-12-18T09:00:00+09:00",
+  "title": "【改善サンプル】TechScope 日刊 2026-12-17（公開済みの号を基にした編集比較用。新規発行ではない）",
+  "summary": "公開済みの2026-12-17号から4本を新しい編集規則で書き直した比較用サンプル。Vals AIの数値のみ評価機関のページから再確認。新規発行ではない。",
+  "articles": [
+    {
+      "id": "sample-hydra-1-flash",
+      "path": "Articles/Hydra1Flash.md",
+      "titleJa": "【改善サンプル】Perplexityが調査用AI「Hydra 1 Flash」の重みをMITで公開、複数のエージェントが掲示板で分担する",
+      "originalTitle": "Perplexity Hydra 1 Flash",
+      "category": "ai-ml",
+      "tags": [
+        "perplexity",
+        "open-weight",
+        "agent",
+        "research"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "sample-hydra-vals"
+      ],
+      "diagramRefs": [
+        "sample-hydra-peers"
+      ],
+      "correctionRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "米国での公開日2026-12-16から日本時間2026-12-17と推定。タイムゾーン付きの公式APIやページのメタデータでは確認していない（モデルカードは2026-12-16、二次報道は2026-12-17付）"
+      }
+    },
+    {
+      "id": "sample-samsung-texas-fab-investment",
+      "path": "Articles/SamsungTexasFabs.md",
+      "titleJa": "【改善サンプル】Samsungが米国投資を最大1,330億ドルに拡大、うち750億ドルは2nm以下の工場3棟向け",
+      "originalTitle": "Samsung additional $96 billion U.S. semiconductor manufacturing investment",
+      "category": "hardware",
+      "tags": [
+        "samsung",
+        "semiconductor",
+        "fab"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S5",
+        "S10"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "sample-samsung-investment"
+      ],
+      "correctionRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "米国での公開日2026-12-16から日本時間2026-12-17と推定。タイムゾーン付きの公式APIやページのメタデータでは確認していない"
+      }
+    },
+    {
+      "id": "sample-physical-intelligence-pi1",
+      "path": "Articles/PhysicalIntelligencePi1.md",
+      "titleJa": "【改善サンプル】π1はロボットの動作を言語・画像と同じ事前学習に含めたと報じられた。公式ブログは未確認",
+      "originalTitle": "Physical Intelligence launches new model Pi 1",
+      "category": "ai-ml",
+      "tags": [
+        "robotics",
+        "foundation-model"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S6"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "sample-pi1-before-after"
+      ],
+      "correctionRefs": [],
+      "timeBasis": {
+        "kind": "secondary-report",
+        "note": "Reutersの報道（記事URLの日付は2026-12-16）に基づく。時刻は確認しておらず、日本時間12月17日は米国日付からの推定"
+      }
+    },
+    {
+      "id": "sample-mujoco-4-2-0",
+      "path": "Articles/MuJoCo420.md",
+      "titleJa": "【改善サンプル】MuJoCo 4.2.0、腱の摩擦で重い荷重を保持でき、柔軟体の接触計算が実験段階を終えた",
+      "originalTitle": "MuJoCo Version 4.2.0",
+      "category": "software-oss",
+      "tags": [
+        "mujoco",
+        "physics",
+        "simulation",
+        "oss"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S8"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "リリースノートの見出しは「December 16, 2026」。日本時間12月17日は米国日付からの推定で、時刻は確認していない"
+      }
+    }
+  ],
+  "reviewRef": "Review.json"
+}
