@@ -11,6 +11,7 @@ git clone https://github.com/Aotumuri/TechScope.git
 cd TechScope
 Scripts/Bootstrap.sh          # enables .githooks (commit-msg) and runs pnpm install --frozen-lockfile
 pnpm build:fixtures           # fictional demo site into dist-fixtures/
+pnpm build:empty              # empty-state site (Tests/EmptyContent) into dist-empty/, used by E2E
 pnpm serve:fixtures           # http://127.0.0.1:4331/TechScope/
 ```
 

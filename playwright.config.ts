@@ -1,4 +1,4 @@
-// Playwright configuration: builds the fictional-fixture site and an empty real-content site, serves both under the /TechScope/ sub-path and runs desktop and narrow-mobile projects.
+// Playwright configuration: builds the fictional-fixture site and an empty-content site (Tests/EmptyContent), serves both under the /TechScope/ sub-path and runs desktop and narrow-mobile projects.
 import fs from "node:fs";
 import path from "node:path";
 import { chromium, defineConfig } from "@playwright/test";
@@ -41,7 +41,7 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
     },
     {
-      command: `pnpm build && tsx Tests/E2E/StaticServer.ts dist /TechScope/ ${EMPTY_PORT}`,
+      command: `pnpm build:empty && tsx Tests/E2E/StaticServer.ts dist-empty /TechScope/ ${EMPTY_PORT}`,
       url: `http://localhost:${EMPTY_PORT}/TechScope/`,
       timeout: 300_000,
       reuseExistingServer: !process.env.CI,

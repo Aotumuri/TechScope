@@ -4,5 +4,6 @@ Content/
 Tests/Fixtures/
 dist/
 dist-fixtures/
+dist-empty/
 .astro/
 test-results/

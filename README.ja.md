@@ -11,6 +11,7 @@ git clone https://github.com/Aotumuri/TechScope.git
 cd TechScope
 Scripts/Bootstrap.sh          # .githooks（commit-msg）を有効化し pnpm install --frozen-lockfile を実行
 pnpm build:fixtures           # 架空デモサイトを dist-fixtures/ に出力
+pnpm build:empty              # 空状態のサイト（Tests/EmptyContent）を dist-empty/ に出力（E2E用）
 pnpm serve:fixtures           # http://127.0.0.1:4331/TechScope/
 ```
 
