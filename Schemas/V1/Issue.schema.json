@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aotumuri.github.io/TechScope/schemas/v1/Issue.schema.json",
+  "title": "TechScope issue metadata (Metadata.json) v1",
+  "description": "Metadata of one daily or weekly issue. Also defines the front matter of Index.md and article Markdown files under $defs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "issueId", "edition", "periodStart", "periodEndExclusive", "scheduledAt", "preparedAt", "title", "articles", "reviewRef"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "issueId": { "$ref": "#/$defs/issueId" },
+    "edition": { "enum": ["daily", "weekly"] },
+    "fixture": { "const": true, "description": "Present and true only for test fixtures; forbidden in real Content/." },
+    "periodStart": { "$ref": "#/$defs/offsetDateTime" },
+    "periodEndExclusive": { "$ref": "#/$defs/offsetDateTime" },
+    "scheduledAt": { "$ref": "#/$defs/offsetDateTime" },
+    "preparedAt": { "$ref": "#/$defs/offsetDateTime" },
+    "publishedAt": {
+      "$ref": "#/$defs/offsetDateTime",
+      "description": "Mutable build-time record; excluded from the review digest."
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "summary": { "type": "string", "maxLength": 1000 },
+    "articles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": { "$ref": "#/$defs/article" }
+    },
+    "dailyRefs": {
+      "type": "array",
+      "description": "Weekly only: daily issues of the period that are referenced and must exist.",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/dailyIssueId" }
+    },
+    "missingDailyDates": {
+      "type": "array",
+      "description": "Weekly only: dates of the period whose daily issue does not exist (explicitly declared absent issues).",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/date" }
+    },
+    "reviewRef": { "const": "Review.json" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "edition": { "const": "daily" } }, "required": ["edition"] },
+      "then": {
+        "properties": { "issueId": { "$ref": "#/$defs/dailyIssueId" }, "dailyRefs": false, "missingDailyDates": false }
+      },
+      "else": { "properties": { "issueId": { "$ref": "#/$defs/weeklyIssueId" } } }
+    }
+  ],
+  "$defs": {
+    "dailyIssueId": { "type": "string", "pattern": "^daily-[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+    "weeklyIssueId": { "type": "string", "pattern": "^weekly-[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$" },
+    "issueId": {
+      "type": "string",
+      "pattern": "^(daily-[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])|weekly-[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3]))$"
+    },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+    "offsetDateTime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?[+-][0-9]{2}:[0-9]{2}$",
+      "description": "ISO 8601 date-time with a numeric UTC offset (no 'Z')."
+    },
+    "dateOrDateTime": {
+      "oneOf": [{ "$ref": "#/$defs/date" }, { "$ref": "#/$defs/offsetDateTime" }]
+    },
+    "stableId": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 80 },
+    "article": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "titleJa", "category", "tags", "importance", "eventAt", "announcedAt", "datePrecision", "sourceIds", "relatedArticleIds", "chartRefs", "tableRefs", "correctionRefs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/stableId" },
+        "path": { "type": "string", "pattern": "^Articles/[A-Za-z0-9][A-Za-z0-9_-]*\\.md$" },
+        "titleJa": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "originalTitle": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "category": {
+          "enum": ["ai-ml", "computer-science", "software-oss", "hardware", "security", "networking", "industry", "other"]
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+        },
+        "importance": { "enum": ["major", "notable", "brief"] },
+        "eventAt": { "oneOf": [{ "$ref": "#/$defs/dateOrDateTime" }, { "type": "null" }] },
+        "announcedAt": { "oneOf": [{ "$ref": "#/$defs/dateOrDateTime" }, { "type": "null" }] },
+        "datePrecision": { "enum": ["datetime", "date", "unknown"] },
+        "firstReportedLate": {
+          "type": "boolean",
+          "description": "True when a past event was first reported inside this period; the body must say so."
+        },
+        "sourceIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/sourceId" } },
+        "relatedArticleIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+        "chartRefs": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+        "tableRefs": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+        "correctionRefs": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } }
+      }
+    },
+    "sourceId": { "type": "string", "pattern": "^S[1-9][0-9]*$" },
+    "frontmatter": {
+      "type": "object",
+      "description": "Front matter of Index.md and article files.",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "fixture": { "const": true }
+      }
+    }
+  }
+}
