@@ -758,6 +758,43 @@ a.external::after {
   background: var(--surface);
 }
 
+/* Inline claim labels: the same glyphs and border styles as the claim headings, text always present. */
+.claim-label {
+  display: inline-block;
+  margin-right: 0.5em;
+  padding: 0 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.6;
+  vertical-align: baseline;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+.claim-label::before {
+  margin-right: 0.3em;
+}
+.claim-label[data-claim="vendor-claim"] {
+  border-style: solid;
+}
+.claim-label[data-claim="vendor-claim"]::before {
+  content: "◆";
+}
+.claim-label[data-claim="independent-verification"] {
+  border-style: double;
+  border-width: 4px;
+}
+.claim-label[data-claim="independent-verification"]::before {
+  content: "✔";
+}
+.claim-label[data-claim="analysis"] {
+  border-style: dashed;
+}
+.claim-label[data-claim="analysis"]::before {
+  content: "✎";
+}
+
 /* Glossary term links in running text */
 a.term {
   color: inherit;
@@ -766,6 +803,84 @@ a.term {
 }
 a.term:visited {
   color: inherit;
+}
+
+/* Glossary tooltip: absolutely positioned (no layout shift), slides up and fades in; motion is dropped for reduced-motion users. */
+a.term {
+  cursor: help;
+}
+.term-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 22rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--text);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 0.16s ease-out,
+    transform 0.16s ease-out,
+    visibility 0s linear 0.16s;
+}
+.term-tooltip[data-side="bottom"] {
+  transform: translateY(-6px);
+}
+.term-tooltip.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.term-tooltip::after {
+  content: "";
+  position: absolute;
+  left: var(--arrow-x, 20px);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--surface);
+  border: solid var(--text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.term-tooltip[data-side="top"]::after {
+  bottom: -7px;
+}
+.term-tooltip[data-side="bottom"]::after {
+  top: -7px;
+  transform: rotate(225deg);
+}
+.term-tooltip-term {
+  font-weight: 700;
+}
+.term-tooltip-term .muted {
+  font-weight: 400;
+}
+.term-tooltip-def {
+  margin-top: 0.15rem;
+}
+.term-tooltip-more {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .term-tooltip,
+  .term-tooltip[data-side="bottom"] {
+    transform: none;
+    transition: none;
+  }
 }
 .glossary dl {
   margin: 0.5rem 0;
@@ -1100,6 +1215,7 @@ a.term:visited {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 0.8rem;
+  align-items: start;
 }
 .stat-card {
   padding: 0.7rem 0.9rem;
@@ -1110,6 +1226,23 @@ a.term:visited {
 }
 .stat-card p {
   margin: 0.15rem 0;
+}
+.stat-parts {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0 0 0 0.9rem;
+  border-left: 2px dashed var(--border);
+  display: grid;
+  gap: 0.6rem;
+}
+.stat-card--part {
+  border-left-style: dashed;
+  background: var(--bg);
+}
+.stat-relation {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 .stat-label {
   font-size: 0.9rem;

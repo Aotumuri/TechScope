@@ -3,6 +3,7 @@
 import { T } from "../I18n/Index.ts";
 import type { GlossaryEntry } from "../../Scripts/Lib/Types.ts";
 import { GlossaryAnchor } from "../Lib/Markdown.ts";
+import GlossaryTooltip from "./GlossaryTooltip.astro";
 
 interface Props {
   entries: GlossaryEntry[];
@@ -26,5 +27,6 @@ const { entries, anchorPrefix } = Astro.props;
         </div>
       ))}
     </dl>
+    <GlossaryTooltip />
   </section>
 )}

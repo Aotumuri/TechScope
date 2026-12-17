@@ -34,6 +34,8 @@ export interface LaidEdge {
   from: string;
   to: string;
   label?: string;
+  /** True for a two-way exchange: the drawing carries arrowheads at both ends. */
+  bidirectional?: boolean;
   /** SVG path data. */
   d: string;
   /** Label anchor (middle of the edge). */
@@ -330,7 +332,7 @@ function FlowEdge(e: DiagramEdge, a: LaidNode, b: LaidNode, tb: boolean, isBack:
     ly = Midpoint(y1, y1, y2, y2);
   }
   const mode = tb || isBack || a.id === b.id ? "right" : "above";
-  return { from: e.from, to: e.to, label: e.label, d, lx: Math.round(lx), ly: Math.round(ly), labelBox: e.label ? PlaceLabel(e.label, lx, ly, isBack && !tb ? "center" : mode) : undefined };
+  return { from: e.from, to: e.to, label: e.label, bidirectional: e.bidirectional === true, d, lx: Math.round(lx), ly: Math.round(ly), labelBox: e.label ? PlaceLabel(e.label, lx, ly, isBack && !tb ? "center" : mode) : undefined };
 }
 
 /** Where the segment from a rectangle's center towards a point leaves the rectangle. */
@@ -416,7 +418,7 @@ export function LayoutArchitecture(spec: ArchitectureDiagram, direction: LayoutD
     const p2 = ClipToRect(b, a.x + a.w / 2, a.y + a.h / 2);
     const mx = (p1.x + p2.x) / 2;
     const my = (p1.y + p2.y) / 2;
-    edges.push({ from: e.from, to: e.to, label: e.label, d: `M${Math.round(p1.x)} ${Math.round(p1.y)} L${Math.round(p2.x)} ${Math.round(p2.y)}`, lx: Math.round(mx), ly: Math.round(my), labelBox: e.label ? PlaceLabel(e.label, mx, my, Math.abs(p1.x - p2.x) < 2 ? "right" : "center") : undefined });
+    edges.push({ from: e.from, to: e.to, label: e.label, bidirectional: e.bidirectional === true, d: `M${Math.round(p1.x)} ${Math.round(p1.y)} L${Math.round(p2.x)} ${Math.round(p2.y)}`, lx: Math.round(mx), ly: Math.round(my), labelBox: e.label ? PlaceLabel(e.label, mx, my, Math.abs(p1.x - p2.x) < 2 ? "right" : "center") : undefined });
   }
   const nodes = boxes.flatMap((id) => (members.get(id) ?? []).map((s) => placedNodes.get(s.node.id) as LaidNode));
   const width = Math.ceil(Math.max(...groups.map((g) => g.x + g.w)) + MARGIN);

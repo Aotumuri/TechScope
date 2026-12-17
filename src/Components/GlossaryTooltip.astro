@@ -1,0 +1,158 @@
+---
+/** Glossary tooltip behavior: hover, keyboard focus or a tap on a glossary term in the text shows its definition in a small tooltip above the term. Terms stay plain links to the glossary list without JavaScript. */
+import { T } from "../I18n/Index.ts";
+---
+
+<div hidden data-glossary-tooltip-config data-more={T("glossary.tooltipMore")} data-pagefind-ignore></div>
+
+<script>
+  import { PlaceTooltip } from "../Lib/TooltipPlacement.ts";
+
+  const config = document.querySelector<HTMLElement>("[data-glossary-tooltip-config]");
+  const terms = Array.from(document.querySelectorAll<HTMLAnchorElement>("a.term[href^='#']"));
+  const HIDE_DELAY_MS = 160;
+
+  if (config && terms.length > 0) {
+    const tip = document.createElement("div");
+    tip.id = "glossary-tooltip";
+    tip.className = "term-tooltip";
+    tip.setAttribute("role", "tooltip");
+    tip.setAttribute("data-pagefind-ignore", "");
+    tip.dataset.side = "top";
+    document.body.append(tip);
+
+    let current: HTMLAnchorElement | null = null;
+    let hideTimer: number | undefined;
+    let pointerKind = "mouse";
+    const nativeTitles = new Map<HTMLAnchorElement, string>();
+
+    // The native title duplicates the tooltip once scripts run, so it is removed (it stays as the no-script fallback).
+    for (const term of terms) {
+      const title = term.getAttribute("title");
+      if (title) {
+        nativeTitles.set(term, title);
+        term.removeAttribute("title");
+      }
+    }
+
+    /** Fills the tooltip from the glossary entry the term links to. */
+    const Fill = (term: HTMLAnchorElement, touch: boolean): boolean => {
+      const entry = document.getElementById(term.getAttribute("href")?.slice(1) ?? "");
+      const dt = entry?.querySelector("dt");
+      const dd = entry?.querySelector("dd");
+      if (!entry || !dt || !dd) return false;
+      tip.replaceChildren();
+      const head = document.createElement("div");
+      head.className = "term-tooltip-term";
+      for (const node of Array.from(dt.childNodes)) head.append(node.cloneNode(true));
+      const body = document.createElement("div");
+      body.className = "term-tooltip-def";
+      body.textContent = dd.textContent;
+      tip.append(head, body);
+      if (touch) {
+        const more = document.createElement("a");
+        more.className = "term-tooltip-more";
+        more.href = term.getAttribute("href") ?? "#";
+        more.textContent = config.dataset.more ?? "";
+        tip.append(more);
+      }
+      return true;
+    };
+
+    const Position = (term: HTMLAnchorElement): void => {
+      const rect = term.getClientRects()[0] ?? term.getBoundingClientRect();
+      const viewport = { width: document.documentElement.clientWidth, height: window.innerHeight };
+      tip.style.maxWidth = `${Math.min(352, viewport.width - 16)}px`;
+      tip.style.left = "0px";
+      tip.style.top = "0px";
+      const size = tip.getBoundingClientRect();
+      const place = PlaceTooltip({ left: rect.left, top: rect.top, width: rect.width, height: rect.height }, { width: size.width, height: size.height }, viewport);
+      tip.style.left = `${Math.round(place.left + window.scrollX)}px`;
+      tip.style.top = `${Math.round(place.top + window.scrollY)}px`;
+      tip.style.setProperty("--arrow-x", `${Math.round(place.arrowX)}px`);
+      tip.dataset.side = place.side;
+    };
+
+    const CancelHide = (): void => {
+      window.clearTimeout(hideTimer);
+      hideTimer = undefined;
+    };
+
+    const Hide = (): void => {
+      CancelHide();
+      tip.classList.remove("is-open");
+      if (current) {
+        current.removeAttribute("aria-describedby");
+        const original = current.dataset.describedby;
+        if (original) current.setAttribute("aria-describedby", original);
+      }
+      current = null;
+    };
+
+    const Show = (term: HTMLAnchorElement, touch = false): void => {
+      CancelHide();
+      if (current === term && tip.classList.contains("is-open")) return;
+      if (current) Hide();
+      if (!Fill(term, touch)) return;
+      current = term;
+      term.dataset.describedby = term.getAttribute("aria-describedby") ?? "";
+      term.setAttribute("aria-describedby", tip.id);
+      Position(term);
+      tip.classList.add("is-open");
+    };
+
+    const HideSoon = (): void => {
+      CancelHide();
+      hideTimer = window.setTimeout(Hide, HIDE_DELAY_MS);
+    };
+
+    for (const term of terms) {
+      term.addEventListener("pointerdown", (e) => {
+        pointerKind = e.pointerType;
+      });
+      term.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse" || e.pointerType === "pen") Show(term);
+      });
+      term.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse" || e.pointerType === "pen") HideSoon();
+      });
+      term.addEventListener("focus", () => {
+        if (pointerKind !== "touch") Show(term);
+      });
+      term.addEventListener("blur", () => {
+        if (current === term && pointerKind !== "touch") HideSoon();
+      });
+      term.addEventListener("click", (e) => {
+        // A tap opens the tooltip instead of jumping to the glossary; keyboard and mouse clicks keep the link behavior.
+        if (pointerKind !== "touch" || e.detail === 0) return;
+        e.preventDefault();
+        if (current === term && tip.classList.contains("is-open")) Hide();
+        else Show(term, true);
+      });
+    }
+
+    // WCAG 1.4.13: the pointer may move onto the tooltip without it disappearing.
+    tip.addEventListener("pointerenter", CancelHide);
+    tip.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse" || e.pointerType === "pen") HideSoon();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && current) Hide();
+      else pointerKind = "key";
+    });
+    document.addEventListener("pointerdown", (e) => {
+      const target = e.target as Node | null;
+      if (current && target && !tip.contains(target) && !current.contains(target)) Hide();
+    });
+    window.addEventListener("resize", () => {
+      if (current) Position(current);
+    });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (current && pointerKind === "touch") Position(current);
+      },
+      { passive: true },
+    );
+  }
+</script>

@@ -38,6 +38,7 @@ const view = BuildReviewView(review, undefined, only);
           <li data-role={r.role}>
             <p><strong>{T(`review.role.${r.role}` as MessageKey)}</strong>: {T(r.decision === "pass" ? "issue.reviewPass" : "issue.reviewFail")} <span class="muted">({T("review.majorCount", { count: r.majorCount })})</span></p>
             {r.summary && <p>{r.summary}</p>}
+            {r.minor && <p data-testid="minor-counts">{T("review.minorCounts", { total: r.minor.total, listed: r.minor.listed, omitted: r.minor.omitted })}</p>}
             {r.points.length > 0 ? (
               <ul class="review-points">
                 {r.points.map((p) => (
@@ -48,14 +49,29 @@ const view = BuildReviewView(review, undefined, only);
                     <span class="muted">{T("review.target")}: <code>{p.target}</code></span><br />
                     {T("review.finding")}: {p.finding}<br />
                     {T("review.suggestion")}: {p.suggestion}
+                    {p.reasonNotAddressed && <><br /><span data-testid="reason-not-addressed">{T("review.reasonNotAddressed")}: {p.reasonNotAddressed}</span></>}
                   </li>
                 ))}
               </ul>
             ) : <p class="muted">{T("review.noPoints")}</p>}
+            {r.comprehensionChecks.length > 0 && (
+              <div class="comprehension-checks" data-testid="comprehension-checks">
+                <p><strong>{T("review.comprehension")}</strong></p>
+                {r.comprehensionChecks.map((c) => (
+                  <dl class="meta-list">
+                    <dt>{T("review.target")}</dt><dd><code>{c.target}</code></dd>
+                    <dt>{T("review.whatIsNew")}</dt><dd>{c.whatIsNew}</dd>
+                    <dt>{T("review.differenceFromBefore")}</dt><dd>{c.differenceFromBefore}</dd>
+                    <dt>{T("review.uses")}</dt><dd>{c.uses}</dd>
+                  </dl>
+                ))}
+              </div>
+            )}
           </li>
         ))}
       </ul>
     </>
   )}
+  {view.privateRecordNote && <p data-testid="private-record-note"><strong>{T("review.privateRecord")}:</strong> {view.privateRecordNote}</p>}
   <p class="muted">{T("issue.reviewDisclaimer")}</p>
 </section>

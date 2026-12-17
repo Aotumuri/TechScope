@@ -58,6 +58,7 @@ const connectionCount = wide?.edges.length ?? 0;
                   {n.label}{n.kind && n.kind !== "process" && <span class="muted"> ({T(`diagram.shape.${n.kind}` as MessageKey)})</span>}
                   {n.note && <> - {n.note}</>}
                   {n.next.length > 0 && <span class="muted"> {T("diagram.next")}: {n.next.map((x, i) => <>{i > 0 && ", "}{x.label}{x.via && ` (${x.via})`}</>)}</span>}
+                  {n.exchange.length > 0 && <span class="muted" data-exchange> {T("diagram.exchange")}: {n.exchange.map((x, i) => <>{i > 0 && ", "}{n.label} ⇄ {x.label}{x.via && ` (${x.via})`}</>)}</span>}
                 </li>
               ))}
             </ol>

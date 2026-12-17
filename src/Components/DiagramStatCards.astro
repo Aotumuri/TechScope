@@ -1,7 +1,7 @@
 ---
-/** Number cards: label, value, unit, note and per-card source links as a plain list. */
-import type { SourceEntry, StatCardsDiagram } from "../../Scripts/Lib/Types.ts";
-import FigureSources from "./FigureSources.astro";
+/** Number cards: label, value, unit, note and per-card source links; a card with partOf is nested under the card that contains it and labeled "of which" in text, so an included amount is never read as an independent one. */
+import type { SourceEntry, StatCard, StatCardsDiagram } from "../../Scripts/Lib/Types.ts";
+import StatCardItem from "./StatCardItem.astro";
 
 interface Props {
   diagram: StatCardsDiagram;
@@ -9,15 +9,12 @@ interface Props {
   anchorPrefix: string;
 }
 const { diagram, sources, anchorPrefix } = Astro.props;
+
+const ids = new Set(diagram.cards.flatMap((c) => (c.id ? [c.id] : [])));
+const isPart = (c: StatCard): boolean => c.partOf !== undefined && ids.has(c.partOf);
+const roots = diagram.cards.filter((c) => !isPart(c));
 ---
 
 <ul class="stat-cards">
-  {diagram.cards.map((card) => (
-    <li class="stat-card">
-      <p class="stat-label">{card.label}</p>
-      <p class="stat-value"><span class="stat-number">{card.value}</span>{card.unit && <span class="stat-unit"> {card.unit}</span>}</p>
-      {card.note && <p class="stat-note muted">{card.note}</p>}
-      {card.sourceIds && card.sourceIds.length > 0 && <FigureSources sources={sources.filter((s) => card.sourceIds?.includes(s.id))} anchorPrefix={anchorPrefix} />}
-    </li>
-  ))}
+  {roots.map((card) => <StatCardItem card={card} cards={diagram.cards} sources={sources} anchorPrefix={anchorPrefix} />)}
 </ul>

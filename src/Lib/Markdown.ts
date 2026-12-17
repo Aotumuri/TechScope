@@ -1,7 +1,7 @@
 // Markdown rendering with raw HTML disabled: resolves article:/issue: links and Assets/ images, links [S1] citations, adds heading ids and wraps tables.
 import MarkdownIt, { type MarkdownIt as MarkdownItInstance, type StateCore, type Token } from "markdown-it";
 import { FindMarkdownProblems, StripCode } from "../../Scripts/Lib/MarkdownCheck.ts";
-import type { ClaimKind } from "../../Scripts/Lib/Types.ts";
+import { CLAIM_LABELS, type ClaimKind } from "../../Scripts/Lib/Types.ts";
 import { T, type MessageKey } from "../I18n/Index.ts";
 
 /** Resolves references while rendering one document. */
@@ -98,6 +98,21 @@ function SplitCitations(state: StateCore, ctx: RenderContext): void {
   }
 }
 
+/** Turns an inline claim label at the start of a paragraph or list item into a badge token (the label text stays readable and searchable). */
+function BadgeClaimLabels(state: StateCore): void {
+  state.tokens.forEach((block, i) => {
+    if (block.type !== "inline" || !block.children || state.tokens[i - 1]?.type !== "paragraph_open") return;
+    const first = block.children[0];
+    if (!first || first.type !== "text") return;
+    const prefix = Object.keys(CLAIM_LABELS).find((label) => first.content.startsWith(label));
+    if (prefix === undefined) return;
+    const badge = new state.Token("claim_label", "span", 0);
+    badge.meta = { kind: CLAIM_LABELS[prefix] as ClaimKind, text: prefix.slice(1, -1) };
+    const rest = first.content.slice(prefix.length);
+    block.children.splice(0, 1, badge, ...(rest === "" ? [] : [Object.assign(new state.Token("text", "", 0), { content: rest })]));
+  });
+}
+
 function LinkGlossaryTerms(state: StateCore, ctx: RenderContext): void {
   const glossary = ctx.glossary ?? [];
   const used = new Set<number>();
@@ -148,6 +163,7 @@ export function RenderMarkdown(body: string, ctx: RenderContext): RenderedMarkdo
   const md = NewMarkdown();
   const headings: RenderedHeading[] = [];
   md.core.ruler.push("techscope_citations", (state) => SplitCitations(state, ctx));
+  md.core.ruler.push("techscope_claim_labels", (state) => BadgeClaimLabels(state));
   if (ctx.glossary && ctx.glossary.length > 0) md.core.ruler.push("techscope_glossary", (state) => LinkGlossaryTerms(state, ctx));
   md.core.ruler.push("techscope_headings", (state) => {
     state.tokens.forEach((token, i) => {
@@ -214,6 +230,11 @@ export function RenderMarkdown(body: string, ctx: RenderContext): RenderedMarkdo
   md.renderer.rules.claim_badge = (tokens, idx) => {
     const kind = ((tokens[idx] as Token).meta as { kind: ClaimKind }).kind;
     return ` <span class="claim-badge" aria-hidden="true">${md.utils.escapeHtml(T(`claim.${kind}.badge` as MessageKey))}</span>`;
+  };
+
+  md.renderer.rules.claim_label = (tokens, idx) => {
+    const meta = (tokens[idx] as Token).meta as { kind: ClaimKind; text: string };
+    return `<span class="claim-label" data-claim="${meta.kind}">${md.utils.escapeHtml(meta.text)}</span>`;
   };
 
   md.renderer.rules.table_open = () => `<div class="table-scroll" role="region" tabindex="0" aria-label="${T("md.tableRegion")}"><table>`;

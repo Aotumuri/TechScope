@@ -103,6 +103,8 @@ const review = issue.loaded.review;
       {issue.meta.publishedAt && <><dt>{T("issue.publishedAt")}</dt><dd><TimeJst value={issue.meta.publishedAt} /></dd></>}
       <dt>{T("issue.scheduledAt")}</dt><dd><TimeJst value={issue.meta.scheduledAt} /></dd>
       <dt>{T("issue.preparedAt")}</dt><dd><TimeJst value={issue.meta.preparedAt} /></dd>
+      {issue.meta.rulesRevision !== undefined && <><dt>{T("admin.rulesRevision")}</dt><dd data-testid="rules-revision">{issue.meta.rulesRevision}</dd></>}
+      {issue.meta.finalCheckedAt && <><dt>{T("admin.finalCheckedAt")}</dt><dd data-testid="final-checked-at"><TimeJst value={issue.meta.finalCheckedAt} /></dd></>}
     </dl>
     <SourceAdminTable sources={issue.sources} />
     {review && <ReviewDetails review={review} />}

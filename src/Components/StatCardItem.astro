@@ -1,0 +1,32 @@
+---
+/** One stat card and, recursively, the cards that are part of it (partOf), shown as a nested list with an explicit "of which" relation. */
+import { T } from "../I18n/Index.ts";
+import type { SourceEntry, StatCard } from "../../Scripts/Lib/Types.ts";
+import FigureSources from "./FigureSources.astro";
+import StatCardItem from "./StatCardItem.astro";
+
+interface Props {
+  card: StatCard;
+  /** Every card of the diagram, used to find parts and the parent label. */
+  cards: StatCard[];
+  sources: SourceEntry[];
+  anchorPrefix: string;
+  /** Label of the containing card; set for nested cards. */
+  parentLabel?: string;
+}
+const { card, cards, sources, anchorPrefix, parentLabel } = Astro.props;
+const parts = card.id ? cards.filter((c) => c.partOf === card.id) : [];
+---
+
+<li class={parentLabel === undefined ? "stat-card" : "stat-card stat-card--part"} data-card-id={card.id} data-part-of={card.partOf}>
+  {parentLabel !== undefined && <p class="stat-relation"><span aria-hidden="true">↳ </span>{T("diagram.partOf", { parent: parentLabel })}</p>}
+  <p class="stat-label">{card.label}</p>
+  <p class="stat-value"><span class="stat-number">{card.value}</span>{card.unit && <span class="stat-unit"> {card.unit}</span>}</p>
+  {card.note && <p class="stat-note muted">{card.note}</p>}
+  {card.sourceIds && card.sourceIds.length > 0 && <FigureSources sources={sources.filter((s) => card.sourceIds?.includes(s.id))} anchorPrefix={anchorPrefix} />}
+  {parts.length > 0 && (
+    <ul class="stat-parts">
+      {parts.map((part) => <StatCardItem card={part} cards={cards} sources={sources} anchorPrefix={anchorPrefix} parentLabel={card.label} />)}
+    </ul>
+  )}
+</li>

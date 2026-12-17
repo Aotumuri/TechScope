@@ -182,6 +182,9 @@ const adminTargets = new Set([meta.id, ...meta.chartRefs, ...meta.tableRefs, ...
       {issue.meta.publishedAt && <><dt>{T("issue.publishedAt")}</dt><dd><TimeJst value={issue.meta.publishedAt} /></dd></>}
       <dt>{T("issue.scheduledAt")}</dt><dd><TimeJst value={issue.meta.scheduledAt} /></dd>
       <dt>{T("issue.preparedAt")}</dt><dd><TimeJst value={issue.meta.preparedAt} /></dd>
+      {issue.meta.rulesRevision !== undefined && <><dt>{T("admin.rulesRevision")}</dt><dd data-testid="rules-revision">{issue.meta.rulesRevision}</dd></>}
+      {issue.meta.finalCheckedAt && <><dt>{T("admin.finalCheckedAt")}</dt><dd data-testid="final-checked-at"><TimeJst value={issue.meta.finalCheckedAt} /></dd></>}
+      {meta.timeBasis && <><dt>{T("admin.timeBasis")}</dt><dd data-testid="time-basis">{T(`timeBasis.${meta.timeBasis.kind}` as MessageKey)}{meta.timeBasis.note && <span class="muted"> ({meta.timeBasis.note})</span>}</dd></>}
       <dt>{T("article.permalink")}</dt><dd><a href={permalink} data-testid="permalink">{permalink}</a></dd>
     </dl>
     <SourceAdminTable sources={sources} />

@@ -1,5 +1,5 @@
 ---
-/** Static SVG drawing of a laid-out flowchart or architecture diagram: shapes differ by node kind (never color alone), edges carry arrowheads and optional labels. */
+/** Static SVG drawing of a laid-out flowchart or architecture diagram: shapes differ by node kind (never color alone), edges carry arrowheads (both ends for a two-way exchange) and optional labels. */
 import { T, type MessageKey } from "../I18n/Index.ts";
 import { DIAGRAM_FONT, type GraphLayout, type LaidNode } from "../Lib/DiagramLayout.ts";
 
@@ -36,7 +36,7 @@ const legend = kinds.filter((k) => k !== "process");
     ))}
     {layout.edges.map((e) => (
       <g class="dg-edge">
-        <path d={e.d} fill="none" marker-end={`url(#${markerId})`} />
+        <path d={e.d} fill="none" marker-start={e.bidirectional ? `url(#${markerId})` : undefined} marker-end={`url(#${markerId})`} data-bidirectional={e.bidirectional ? "true" : undefined} />
         {e.label && e.labelBox && (
           <>
             <rect class="dg-label-bg" x={e.labelBox.rx} y={e.labelBox.ry} width={e.labelBox.rw} height={e.labelBox.rh} rx="3" />
