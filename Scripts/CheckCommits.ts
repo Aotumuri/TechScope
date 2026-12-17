@@ -1,5 +1,6 @@
-// CI helper: verifies that every non-merge commit in a range carries the required Co-Authored-By trailer. Usage: tsx Scripts/CheckCommits.ts <base>..<head> | --base <sha> --head <sha>
+// CI helper: verifies that every non-merge commit in a range carries the required Co-Authored-By trailer and only touches the paths its subject allows. Usage: tsx Scripts/CheckCommits.ts <base>..<head> | --base <sha> --head <sha>
 import { CheckCommitMessage, ReadCoauthor } from "./Lib/CommitMessage.ts";
+import { CheckCommitScope, type ChangedPath } from "./Lib/CommitScope.ts";
 import { RunGit } from "./Lib/Git.ts";
 import { REPOSITORY_ROOT } from "./Lib/SchemaRegistry.ts";
 
@@ -8,6 +9,21 @@ export interface CommitFailure {
   sha: string;
   subject: string;
   problems: string[];
+}
+
+/**
+ * Lists the paths a commit changed relative to its first parent (or the empty tree for a root commit).
+ *
+ * @param repoDir - Repository directory.
+ * @param sha - Commit to inspect.
+ * @returns Changed paths with their git status letter.
+ */
+function ListChangedPaths(repoDir: string, sha: string): ChangedPath[] {
+  const out = RunGit(repoDir, ["diff-tree", "--root", "--no-commit-id", "--name-status", "-r", "--no-renames", "-z", sha]);
+  const parts = out.split("\0").filter(Boolean);
+  const changes: ChangedPath[] = [];
+  for (let i = 0; i + 1 < parts.length; i += 2) changes.push({ status: (parts[i] as string)[0] as string, path: parts[i + 1] as string });
+  return changes;
 }
 
 /**
@@ -29,7 +45,7 @@ export function CheckCommitRange(repoDir: string, base: string, head: string, co
     if (parents.length > 1) continue; // merge commits are allowed
     checked++;
     const message = RunGit(repoDir, ["log", "-1", "--format=%B", sha]);
-    const problems = CheckCommitMessage(message, coauthor);
+    const problems = [...CheckCommitMessage(message, coauthor), ...CheckCommitScope(message.split("\n")[0] ?? "", ListChangedPaths(repoDir, sha))];
     if (problems.length > 0) failures.push({ sha, subject: message.split("\n")[0] ?? "", problems });
   }
   return { checked, failures };
