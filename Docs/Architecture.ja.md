@@ -33,7 +33,7 @@ flowchart LR
 ```
 
 - 内容のルート: `TECHSCOPE_CONTENT_DIR`（既定 `Content`）。`build:fixtures` は `TECHSCOPE_CONTENT_DIR=Tests/Fixtures`、`TECHSCOPE_BUILD_FIXTURES=1` を設定し、`dist-fixtures/` に出力します。
-- フィクスチャ防止（`BuildSite`）: `TECHSCOPE_BUILD_FIXTURES=1` なしで `fixture: true` の号があればビルドを中断します。架空データは本番に入りません。フィクスチャビルドはフィクスチャのみ受け付けます。`Content/` が空でも空状態のサイトをビルドできます。
+- フィクスチャ防止（`BuildSite`）: `TECHSCOPE_BUILD_FIXTURES=1` なしで `fixture: true` の号があればビルドを中断します。架空データは本番に入りません。フィクスチャビルドはフィクスチャのみ受け付けます。コンテンツのルートが空でも空状態のサイトをビルドできます（`pnpm build:empty`）。コンテンツにはスキーマ版が2つあります: 検証・読み込みは `Metadata.json` の `schemaVersion` で切り替えます（1 = 初号、2 = ダイアグラム・要約・用語集・本文中の図・`corrections[]`・3役割の審査）。サイトは `corrections[]` から訂正の逆リンクをビルド時に計算します（`Scripts/Lib/Corrections.ts`）。
 - ベースパスとオリジン: `SITE_BASE`（既定 `/TechScope/`）、`SITE_URL`（既定 `https://aotumuri.github.io`）。すべてのURLは `src/Lib/Paths.ts` を通ります。
 - UI言語: `SITE_LOCALE`（`ja` 既定、`en`）。辞書は `src/I18n`。
 

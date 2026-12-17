@@ -11,18 +11,18 @@ How issues are produced, verified and published, and how the Muse editorial envi
 ## Regular publication (target 07:00 JST)
 
 1. Daily: about 00:10 JST one research run for the previous day; weekly: Monday about 00:20 JST an independent run for the previous ISO week (daily first, then weekly on Mondays).
-2. Work in a private directory. Two independent review runs (facts/sources; interpretation/figures/rights). Fix, then re-review affected parts. Any edit after review requires a new digest.
+2. Work in a private directory (schema version 2, `Schemas/V2/`). Keep the private coverage record (candidates and adopt/reject reasons per field) outside the repository. Three independent review runs (fact/source; technical, figures and rights; reader), each returning grounded improvement points. Fix, then re-review affected parts. After the last review run `pnpm exec tsx Scripts/SealReview.ts <issue directory>`; any later edit requires sealing again.
 3. `pnpm validate` and `pnpm publish:issue` (serialized: lock, latest main, change-range check, trailer, one commit, normal push, remote SHA check). One commit per issue: `news: publish daily YYYY-MM-DD` / `news: publish weekly YYYY-Www`. Never force push.
 4. Push to `main` triggers Deploy: typecheck, unit tests, validate, normal build, fixture build plus E2E, then deploy to Pages. A failed deploy is re-run, never re-committed.
 5. E-mail (operator only at first) is sent externally after the public URL responds with the issue ID; track sent issues privately.
-6. A day that misses quality is not committed; mention important missed items in the next issue's addendum. Material errors get one `fix: correct material error in <ID>` commit (see `Editorial/Corrections.md`).
+6. A day that misses quality is not committed; mention important missed items in the next issue's addendum. Corrections: a minor correction or supplement for a past article goes into `corrections[]` of the next issue's `Metadata.json` (publish commits stay add-only; the site computes backlinks at build time and shows a notice on the past article while the past issue's files stay untouched). Only a material error gets one `fix: correct material error in <ID>` commit that modifies that issue (see `Editorial/Corrections.md`).
 
 ## Local verification
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm typecheck && pnpm test && pnpm validate
-pnpm build            # real content (empty-state site while Content/ is empty)
+pnpm build            # real content (published issues in Content/)
 pnpm build:fixtures   # fictional demo into dist-fixtures/
 pnpm test:e2e         # builds both, serves under /TechScope/, runs Playwright
 ```
@@ -33,7 +33,7 @@ pnpm test:e2e         # builds both, serves under /TechScope/, runs Playwright
 
 When the editorial environment cannot `git push` (no Git credentials) but has a GitHub connector with write access, one issue may be published as a single commit through the connector. Local hooks and `pnpm publish:issue` are bypassed in that case, so CI is the gate:
 
-1. Prepare and independently review the issue in a private directory. Seal the review with `pnpm exec tsx Scripts/SealReview.ts <issue directory>` as the very last step, then run `pnpm validate --content <parent directory>` (against a clone of this repository, so the latest schemas apply).
+1. Prepare and independently review the issue in a private directory. Seal the review with `pnpm exec tsx Scripts/SealReview.ts <issue directory>` as the very last step, then validate against a clone of this repository (so the latest schemas and the existing articles that `corrections[]` and `relatedArticleIds` point to are available): either copy the issue into the clone's `Content/` and run `pnpm validate`, or run `pnpm validate --content <parent directory> --partial` on the private directory (unresolved correction targets and related articles then only warn; CI checks them for real).
 2. Make exactly one commit on `main` that adds every file of the issue directory under `Content/` and nothing else. Subject `news: publish daily YYYY-MM-DD` or `news: publish weekly YYYY-Www`, followed by a blank line and the `Co-Authored-By` trailer from `.claude/settings.json`. Never write to other branches or other paths, and never retry by committing the same issue again.
 3. `Verify` and `Deploy` run on the push. `pnpm check-commits` rejects a commit without the trailer, a publication commit that touches anything but the new issue directory (or modifies or deletes files), and any non-news commit that changes `Content/`. A failed deploy is re-run, not recommitted.
 4. If CI rejects the commit, the editor stops and reports; a human decides whether to repair or revert. Do not rewrite history.

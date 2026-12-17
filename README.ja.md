@@ -15,7 +15,7 @@ pnpm build:empty              # 空状態のサイト（Tests/EmptyContent）を
 pnpm serve:fixtures           # http://127.0.0.1:4331/TechScope/
 ```
 
-最初の実号を公開するまで `Content/` は空で、`pnpm build` は空状態のサイトを出力します。架空データは `Tests/Fixtures` にだけあり、`build:fixtures` でのみビルドされます。
+`Content/` には発行済みの号が入っています（初号は `daily-2026-12-16`、スキーマ v1）。`pnpm build` はこれから実サイトをビルドします。新しい号はスキーマ v2（`Schemas/V2/`: 要点の要約、用語集、本文中の図・ダイアグラム、3役割の審査、`corrections[]`）で作ります。架空データは `Tests/Fixtures` にだけあり、`build:fixtures` でのみビルドされます。空状態のサイト（E2E用）は `pnpm build:empty` で作ります。
 
 ## 2回目以降の実行
 

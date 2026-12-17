@@ -8,8 +8,9 @@
 
 ### Commands
 
+- Schemas: `Metadata.json` `schemaVersion` selects `Schemas/V1` (first published issue, frozen) or `Schemas/V2` (new issues). `pnpm validate --content <dir> --partial` checks a private single-issue draft (unresolved correction targets only warn). Regenerate negative fixtures with `pnpm exec tsx Scripts/GenerateInvalidFixtures.ts` after changing the valid fixtures; re-seal a fixture issue with `pnpm exec tsx Scripts/SealReview.ts <dir>`.
 - Commit scope: CI (`pnpm check-commits`) rejects `Content/` changes outside `news: publish` (add-only, one issue) and `fix: correct material error in <id>` commits.
-- Verify: `pnpm typecheck && pnpm test && pnpm validate`; build: `pnpm build` (real content, may be empty) and `pnpm build:fixtures` (fictional demo, `dist-fixtures/`).
+- Verify: `pnpm typecheck && pnpm test && pnpm validate`; build: `pnpm build` (real published content) and `pnpm build:fixtures` (fictional demo, `dist-fixtures/`).
 - E2E: `pnpm test:e2e` (Playwright; builds the fixture site and an empty site from `Tests/EmptyContent` (never the real `Content/`, which holds published issues), serves them with `Tests/E2E/StaticServer.ts` under `/TechScope/`). One spec: `pnpm exec playwright test --project=desktop Tests/E2E/Search.spec.ts`. Needs Chromium: set `PW_CHROMIUM_EXECUTABLE` if Playwright's own build is not installed.
 - Unit test one file: `pnpm vitest run Tests/Unit/SiteLib.test.ts`. Screenshots go to `SHOTS_DIR` (default `/tmp/shots`).
 - Do not use `astro preview` in automation: Astro 7 daemonizes it; use `pnpm serve*`.

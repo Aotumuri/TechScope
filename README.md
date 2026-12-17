@@ -15,7 +15,7 @@ pnpm build:empty              # empty-state site (Tests/EmptyContent) into dist-
 pnpm serve:fixtures           # http://127.0.0.1:4331/TechScope/
 ```
 
-`Content/` is empty until the first real issue is published; `pnpm build` then produces an empty-state site. Fictional data lives only in `Tests/Fixtures` and is built only by `build:fixtures`.
+`Content/` holds the published issues (the first one is `daily-2026-12-16`, schema version 1); `pnpm build` builds the real site from it. New issues use schema version 2 (`Schemas/V2/`: takeaway summary, glossary, inline figures and diagrams, three-role review, `corrections[]`). Fictional data lives only in `Tests/Fixtures` and is built only by `build:fixtures`; `pnpm build:empty` builds the empty-state site used by E2E.
 
 ## Running again
 

@@ -11,18 +11,18 @@
 ## 定常発行（目標 07:00 JST）
 
 1. 日刊: 翌日 00:10 JST ごろに前日分を1回調査。週刊: 月曜 00:20 JST ごろに前週分を独立調査（月曜は日刊→週刊の順）。
-2. 非公開の作業ディレクトリで作成。独立した審査を2系統（事実・出典 / 解釈・図表・権利）。修正後は影響箇所を再審査し、審査後の変更はダイジェストを取り直します。
+2. 非公開の作業ディレクトリでスキーマv2（`Schemas/V2/`）の号を作成。リポジトリ外に非公開の調査記録（分野ごとの候補と採否の理由）を残します。独立した審査を3系統（事実・出典 / 技術・図表・権利 / 読者）で行い、各審査は根拠のある改善点を返します。修正後は影響箇所を再審査します。最後の審査のあとに `pnpm exec tsx Scripts/SealReview.ts <号のディレクトリ>` でダイジェストを確定し、その後に変更したら取り直します。
 3. `pnpm validate` と `pnpm publish:issue`（排他制御、最新main取得、変更範囲検査、トレーラー、1コミット、通常push、リモートSHA確認）。1号1コミット: `news: publish daily YYYY-MM-DD` / `news: publish weekly YYYY-Www`。force push は禁止。
 4. `main` への push で Deploy が動きます: 型検査、単体テスト、検証、通常ビルド、フィクスチャビルド＋E2E、Pagesへデプロイ。デプロイ失敗は再コミットせず再実行します。
 5. メール（最初は運営者のみ）は公開URLが号IDとともに応答してから外部で送信し、送信済みは非公開で管理します。
-6. 品質に達しない日はコミットしません。重要な未報事項は次号の補遺に書きます。重大な誤報のみ `fix: correct material error in <ID>` を1コミット（`Editorial/Corrections.md`）。
+6. 品質に達しない日はコミットしません。重要な未報事項は次号の補遺に書きます。訂正: 過去記事への軽微な訂正・補足は次号の `Metadata.json` の `corrections[]` に書きます（発行コミットは追加のみ。サイトがビルド時に逆リンクを計算して過去記事に注記を表示し、過去の号のファイルは変更しません）。重大な誤報のみ、その号を変更する `fix: correct material error in <ID>` を1コミット（`Editorial/Corrections.md`）。
 
 ## ローカル検証
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm typecheck && pnpm test && pnpm validate
-pnpm build            # 実コンテンツ（Content/ が空なら空状態のサイト）
+pnpm build            # 実コンテンツ（Content/ の発行済みの号）
 pnpm build:fixtures   # 架空デモを dist-fixtures/ に出力
 pnpm test:e2e         # 両方をビルドし /TechScope/ 配下で配信して Playwright 実行
 ```
@@ -33,7 +33,7 @@ pnpm test:e2e         # 両方をビルドし /TechScope/ 配下で配信して 
 
 編集環境が `git push` できない（Git認証がない）が、書き込み可能なGitHubコネクタがある場合は、コネクタで1号を1コミットとして発行できます。この場合、ローカルhookと `pnpm publish:issue` を通らないため、CIが関所になります。
 
-1. 非公開ディレクトリで作成し、独立審査を行います。最後に `pnpm exec tsx Scripts/SealReview.ts <号のディレクトリ>` でダイジェストを確定し、このリポジトリのクローンで `pnpm validate --content <親ディレクトリ>` を通します（最新のスキーマで検証するため）。
+1. 非公開ディレクトリで作成し、独立審査を行います。最後に `pnpm exec tsx Scripts/SealReview.ts <号のディレクトリ>` でダイジェストを確定し、このリポジトリのクローンで検証します（最新のスキーマと、`corrections[]`・`relatedArticleIds` が指す既存記事を使うため）。号をクローンの `Content/` にコピーして `pnpm validate` を実行するか、非公開ディレクトリに `pnpm validate --content <親ディレクトリ> --partial` を使います（未解決の訂正対象・関連記事は警告のみ。CIが実際に検査します）。
 2. `main` に、`Content/` 配下の号ディレクトリの全ファイルを追加するだけの1コミットを作ります。件名は `news: publish daily YYYY-MM-DD` または `news: publish weekly YYYY-Www`、空行のあと `.claude/settings.json` の `Co-Authored-By` トレーラーを付けます。他のブランチ・他のパスには書かず、同じ号を再コミットして再試行しません。
 3. pushで `Verify` と `Deploy` が動きます。`pnpm check-commits` は、トレーラー欠落、新規の号ディレクトリ以外に触れる（または既存ファイルの変更・削除を含む）発行コミット、`Content/` を変更する非ニュースのコミットを拒否します。デプロイ失敗は再コミットではなく再実行します。
 4. CIが拒否した場合、編集側は止まって報告し、修復か取り消しは人が判断します。履歴の書き換えはしません。
