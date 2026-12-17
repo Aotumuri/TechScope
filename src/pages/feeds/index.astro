@@ -1,0 +1,19 @@
+---
+/** Route /feeds/: list of RSS feeds. */
+import { T } from "../../I18n/Index.ts";
+import BaseLayout from "../../Layouts/BaseLayout.astro";
+import Breadcrumb from "../../Components/Breadcrumb.astro";
+import { Href } from "../../Lib/Paths.ts";
+import { FeedHref } from "../../Lib/Feed.ts";
+---
+
+<BaseLayout title={T("feeds.title")} path="feeds/">
+  <Breadcrumb items={[{ label: T("nav.home"), href: Href("") }, { label: T("feeds.title") }]} />
+  <h1>{T("feeds.title")}</h1>
+  <p>{T("feeds.lead")}</p>
+  <ul>
+    <li><a href={FeedHref("all")}>{T("feeds.all")}</a></li>
+    <li><a href={FeedHref("daily")}>{T("feeds.daily")}</a></li>
+    <li><a href={FeedHref("weekly")}>{T("feeds.weekly")}</a></li>
+  </ul>
+</BaseLayout>

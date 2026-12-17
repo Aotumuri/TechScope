@@ -1,0 +1,16 @@
+---
+/** Breadcrumb navigation; the last item is the current page. */
+import { T } from "../I18n/Index.ts";
+
+interface Props {
+  /** Trail entries; the last one has no href. */
+  items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label={T("a11y.breadcrumb")}>
+  <ol>
+    {items.map((item, i) => <li>{item.href && i < items.length - 1 ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}</li>)}
+  </ol>
+</nav>

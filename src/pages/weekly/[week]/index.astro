@@ -1,0 +1,12 @@
+---
+/** Route /weekly/<year>-W<nn>/: a weekly issue. */
+import IssuePage from "../../../Components/IssuePage.astro";
+import { LoadSite } from "../../../Lib/Site.ts";
+
+export function getStaticPaths() {
+  return LoadSite().weekly.map((issue) => ({ params: { week: issue.key }, props: { issue } }));
+}
+const { issue } = Astro.props;
+---
+
+<IssuePage issue={issue} />

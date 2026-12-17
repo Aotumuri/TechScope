@@ -1,0 +1,44 @@
+---
+/** A declarative chart rendered as a figure: Vega-Lite island (hover tooltip), conditions, sources, data table and CSV link. */
+import { T, PickMessages } from "../I18n/Index.ts";
+import type { ChartSpec, SourceEntry } from "../../Scripts/Lib/Types.ts";
+import { BuildVegaLiteSpec, ChartColumns, type ChartRow } from "../Lib/Chart.ts";
+import { Href } from "../Lib/Paths.ts";
+import ChartView from "./ChartView.vue";
+import ChartDataTable from "./ChartDataTable.astro";
+
+interface Props {
+  chart: ChartSpec;
+  rows: ChartRow[];
+  issueId: string;
+  sources: SourceEntry[];
+  anchorPrefix: string;
+}
+const { chart, rows, issueId, sources, anchorPrefix } = Astro.props;
+const spec = BuildVegaLiteSpec(chart, rows);
+const columns = ChartColumns(chart);
+const originKey = chart.valueOrigin === "reported" ? "chart.originReported" : chart.valueOrigin === "computed" ? "chart.originComputed" : "chart.originMixed";
+const messages = PickMessages(["chart.loading", "chart.noScript", "chart.failed", "chart.expand", "chart.collapse", "chart.hoverNote"] as const);
+const figureId = `${anchorPrefix}chart-${chart.id}`;
+const hasMissing = rows.some((r) => r[chart.y.key] === null || r[chart.y.key] === undefined);
+---
+
+<figure class="chart-figure" id={figureId} data-chart-id={chart.id} aria-labelledby={`${figureId}-title`}>
+  <figcaption id={`${figureId}-title`}>{T("chart.title")}: {chart.title}</figcaption>
+  <p>{chart.description}</p>
+  <ChartView client:visible spec={spec} altText={chart.altText} messages={messages} />
+  <dl class="meta-list">
+    <dt>{T("chart.conditions")}</dt><dd>{chart.conditions}</dd>
+    <dt>{T("chart.origin")}</dt><dd>{T(originKey)}</dd>
+    <dt>{T("chart.sources")}</dt>
+    <dd>
+      {sources.length === 0 ? T("article.unknown") : sources.map((s, i) => <>{i > 0 && ", "}<a href={`#${anchorPrefix}src-${s.id}`}>[{s.id}]</a></>)}
+    </dd>
+  </dl>
+  {hasMissing && <p class="muted">{T("chart.missingNote")}</p>}
+  <details open>
+    <summary>{T("chart.dataTable")}</summary>
+    <ChartDataTable caption={chart.title} columns={columns} rows={rows} />
+    <p><a class="button" href={Href(`data/${issueId}/chart-${chart.id}.csv`)} download>{T("chart.downloadCsv")}</a></p>
+  </details>
+</figure>

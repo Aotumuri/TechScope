@@ -1,0 +1,24 @@
+---
+/** Previous/next navigation between neighbouring issues or articles. */
+import { T } from "../I18n/Index.ts";
+
+interface Props {
+  prev: { label: string; title: string; href: string } | null;
+  next: { label: string; title: string; href: string } | null;
+  /** Texts shown when a side has no neighbour. */
+  noPrev: string;
+  noNext: string;
+}
+const { prev, next, noPrev, noNext } = Astro.props;
+---
+
+<nav aria-label={T("a11y.pagination")}>
+  <ul class="pager">
+    <li>
+      {prev ? <a href={prev.href} rel="prev"><span class="label">{prev.label}</span>{prev.title}</a> : <span class="muted">{noPrev}</span>}
+    </li>
+    <li>
+      {next ? <a href={next.href} rel="next"><span class="label">{next.label}</span>{next.title}</a> : <span class="muted">{noNext}</span>}
+    </li>
+  </ul>
+</nav>

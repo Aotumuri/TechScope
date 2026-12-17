@@ -1,0 +1,12 @@
+---
+/** Route /404.html: not-found page. */
+import { T } from "../I18n/Index.ts";
+import BaseLayout from "../Layouts/BaseLayout.astro";
+import { Href } from "../Lib/Paths.ts";
+---
+
+<BaseLayout title={T("notFound.title")} path="404.html" noindex>
+  <h1>{T("notFound.title")}</h1>
+  <p>{T("notFound.body")}</p>
+  <p><a href={Href("")}>{T("notFound.home")}</a></p>
+</BaseLayout>

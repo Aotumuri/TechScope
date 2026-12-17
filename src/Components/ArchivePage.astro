@@ -1,0 +1,43 @@
+---
+/** Archive page of one edition: complete server-rendered list grouped by year/month with the filter island. */
+import { T, PickMessages, type MessageKey } from "../I18n/Index.ts";
+import BaseLayout from "../Layouts/BaseLayout.astro";
+import type { Edition } from "../../Scripts/Lib/Types.ts";
+import { CATEGORIES, LoadSite } from "../Lib/Site.ts";
+import { Href } from "../Lib/Paths.ts";
+import { PeriodLabel } from "../Lib/IssueDisplay.ts";
+import { FeedHref } from "../Lib/Feed.ts";
+import Breadcrumb from "./Breadcrumb.astro";
+import ArchiveFilter from "./ArchiveFilter.vue";
+
+interface Props {
+  edition: Edition;
+}
+const { edition } = Astro.props;
+const site = LoadSite();
+const isDaily = edition === "daily";
+const issues = isDaily ? site.daily : site.weekly;
+const entries = issues.map((issue) => ({
+  id: issue.id,
+  url: Href(issue.path),
+  title: issue.meta.title,
+  key: issue.key,
+  sortDate: issue.sortDate,
+  periodLabel: PeriodLabel(issue),
+  summary: issue.meta.summary ?? null,
+  articleCount: issue.articles.length,
+  tags: [...new Set(issue.articles.flatMap((a) => a.meta.tags))],
+  categories: [...new Set(issue.articles.map((a) => a.meta.category))],
+}));
+const messages = PickMessages(["archive.filterHeading", "archive.from", "archive.to", "archive.tag", "archive.category", "archive.all", "archive.reset", "archive.result", "archive.noMatch", "archive.articleCount", "archive.yearLabel", "archive.monthLabel"] as const);
+const categoryLabels = Object.fromEntries(CATEGORIES.map((c) => [c, T(`category.${c}` as MessageKey)]));
+const title = T(isDaily ? "archive.dailyTitle" : "archive.weeklyTitle");
+---
+
+<BaseLayout title={title} description={T(isDaily ? "archive.dailyLead" : "archive.weeklyLead")} path={isDaily ? "daily/" : "weekly/"} section={isDaily ? "daily" : "weekly"}>
+  <Breadcrumb items={[{ label: T("nav.home"), href: Href("") }, { label: title }]} />
+  <h1>{title}</h1>
+  <p>{T(isDaily ? "archive.dailyLead" : "archive.weeklyLead")} <a href={FeedHref(edition)}>{T("nav.feeds")}</a></p>
+  <noscript><p class="muted">{T("archive.noScriptNote")}</p></noscript>
+  {entries.length === 0 ? <p data-testid="archive-empty">{T("archive.empty")}</p> : <ArchiveFilter client:load entries={entries} messages={messages} categoryLabels={categoryLabels} categoryBase={Href("categories/")} />}
+</BaseLayout>

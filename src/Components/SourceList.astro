@@ -1,0 +1,44 @@
+---
+/** Detailed source list of an issue or article; ids match the [S1] citation anchors in the rendered Markdown. */
+import { T, type MessageKey } from "../I18n/Index.ts";
+import type { SourceEntry } from "../../Scripts/Lib/Types.ts";
+import TimeJst from "./TimeJst.astro";
+
+interface Props {
+  sources: SourceEntry[];
+  /** Anchor prefix, identical to the one given to the Markdown renderer. */
+  anchorPrefix: string;
+  /** Heading level of the list heading. */
+  headingId: string;
+  heading: string;
+  lead?: string;
+}
+const { sources, anchorPrefix, headingId, heading, lead } = Astro.props;
+const access: Record<SourceEntry["accessStatus"], MessageKey> = { "read-full": "source.accessFull", "read-partial": "source.accessPartial", "not-accessible": "source.accessNone" };
+---
+
+{sources.length > 0 && (
+  <section aria-labelledby={headingId} data-pagefind-ignore>
+    <h2 id={headingId}>{heading}</h2>
+    {lead && <p class="muted">{lead}</p>}
+    <ul class="card-grid" style="grid-template-columns: 1fr;">
+      {sources.map((s) => (
+        <li class="card" id={`${anchorPrefix}src-${s.id}`}>
+          <p>
+            <strong>[{s.id}]</strong>{" "}
+            <a class="external" href={s.url} rel="noopener noreferrer nofollow" lang="en">{s.title}</a>
+          </p>
+          <dl class="meta-list">
+            <dt>{T("source.publisher")}</dt><dd>{s.publisher}</dd>
+            <dt>{T("source.kind")}</dt><dd>{s.kind === "primary" ? T("source.kindPrimary") : T("source.kindSecondary")}</dd>
+            <dt>{T("source.locator")}</dt><dd>{s.locator}</dd>
+            <dt>{T("source.announcedAt")}</dt><dd><TimeJst value={s.announcedAt} /></dd>
+            <dt>{T("source.retrievedAt")}</dt><dd><TimeJst value={s.retrievedAt} /></dd>
+            <dt>{T("source.access")}</dt><dd>{T(access[s.accessStatus])}</dd>
+            {s.license && <><dt>{T("source.license")}</dt><dd>{s.license}</dd></>}
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

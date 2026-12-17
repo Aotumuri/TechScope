@@ -1,0 +1,38 @@
+---
+/** Theme toggle button: switches between light and dark, remembers the choice and stays hidden without JavaScript. */
+import { T } from "../I18n/Index.ts";
+---
+
+<button type="button" id="theme-toggle" hidden data-toggle-label={T("theme.toggle")} data-light={T("theme.light")} data-dark={T("theme.dark")} data-current-template={T("theme.current")}>
+  {T("theme.toggle")}
+</button>
+
+<script>
+  const button = document.getElementById("theme-toggle") as HTMLButtonElement | null;
+  if (button) {
+    const effective = (): "light" | "dark" => {
+      const forced = document.documentElement.dataset.theme;
+      if (forced === "light" || forced === "dark") return forced;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    };
+    const render = (): void => {
+      const mode = effective();
+      const name = mode === "dark" ? button.dataset.dark : button.dataset.light;
+      const current = (button.dataset.currentTemplate ?? "").replace("{mode}", name ?? mode);
+      button.textContent = `${button.dataset.toggleLabel ?? ""} (${current})`;
+      button.setAttribute("aria-pressed", String(mode === "dark"));
+    };
+    button.hidden = false;
+    render();
+    button.addEventListener("click", () => {
+      const next = effective() === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("techscope-theme", next);
+      } catch {
+        // Storage may be unavailable; the choice then lasts for this page view only.
+      }
+      render();
+    });
+  }
+</script>

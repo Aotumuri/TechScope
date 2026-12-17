@@ -1,0 +1,22 @@
+---
+/** Summary card of an issue: title, edition, period and a link. */
+import { T } from "../I18n/Index.ts";
+import type { SiteIssue } from "../Lib/Site.ts";
+import { Href } from "../Lib/Paths.ts";
+import { PeriodLabel } from "../Lib/IssueDisplay.ts";
+
+interface Props {
+  issue: SiteIssue;
+  /** Heading level to use (2 or 3). */
+  level?: 2 | 3;
+}
+const { issue, level = 3 } = Astro.props;
+const Heading = `h${level}`;
+---
+
+<article class="card" data-issue-id={issue.id}>
+  <Heading><a href={Href(issue.path)}>{issue.meta.title}</a></Heading>
+  <p class="muted">{PeriodLabel(issue)}</p>
+  {issue.meta.summary && <p>{issue.meta.summary}</p>}
+  <p class="muted">{T("issue.articleCount", { count: issue.articles.length })}</p>
+</article>

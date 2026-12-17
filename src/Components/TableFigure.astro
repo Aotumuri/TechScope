@@ -1,0 +1,26 @@
+---
+/** A declarative table rendered as semantic HTML with an optional sortable Vue island and CSV link. */
+import { T, PickMessages } from "../I18n/Index.ts";
+import type { SourceEntry, TableSpec } from "../../Scripts/Lib/Types.ts";
+import { Href } from "../Lib/Paths.ts";
+import SortableTable from "./SortableTable.vue";
+
+interface Props {
+  table: TableSpec;
+  issueId: string;
+  sources: SourceEntry[];
+  anchorPrefix: string;
+}
+const { table, issueId, sources, anchorPrefix } = Astro.props;
+const messages = PickMessages(["table.missing", "table.true", "table.false", "table.sortBy", "table.sortedAsc", "table.sortedDesc", "table.scrollRegion"] as const);
+const figureId = `${anchorPrefix}table-${table.id}`;
+---
+
+<figure class="chart-figure" id={figureId} data-table-id={table.id}>
+  <SortableTable client:visible table={{ id: table.id, title: table.title, columns: table.columns, rows: table.rows, sort: table.sort }} messages={messages} />
+  <p>{table.description}</p>
+  <p class="muted">
+    {T("table.sources")}: {sources.length === 0 ? T("article.unknown") : sources.map((s, i) => <>{i > 0 && ", "}<a href={`#${anchorPrefix}src-${s.id}`}>[{s.id}]</a></>)}
+  </p>
+  <p><a class="button" href={Href(`data/${issueId}/table-${table.id}.csv`)} download>{T("table.downloadCsv")}</a></p>
+</figure>

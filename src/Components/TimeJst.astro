@@ -1,0 +1,16 @@
+---
+/** Renders a date or date-time as a <time> element converted to Asia/Tokyo, noting date-only precision. */
+import { T } from "../I18n/Index.ts";
+import { FormatDisplayDate } from "../Lib/DateFormat.ts";
+
+interface Props {
+  /** Date (YYYY-MM-DD) or offset ISO 8601 date-time; null renders "unknown". */
+  value: string | null;
+  /** Appends the date-only note. */
+  showPrecision?: boolean;
+}
+const { value, showPrecision = true } = Astro.props;
+const display = value === null ? null : FormatDisplayDate(value, T("date.unit.jst"));
+---
+
+{display === null ? <span class="muted">{T("article.unknown")}</span> : <><time datetime={display.iso}>{display.text}</time>{display.dateOnly && showPrecision && <span class="muted"> {T("article.dateOnly")}</span>}</>}

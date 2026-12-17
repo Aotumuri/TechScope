@@ -1,0 +1,89 @@
+---
+/** Base layout: document head, skip link, landmarks, navigation, theme toggle, fixture banner and footer shared by every page. */
+import "../Styles/Global.css";
+import { CURRENT_LOCALE, T } from "../I18n/Index.ts";
+import { LoadSite } from "../Lib/Site.ts";
+import { AbsoluteUrl, Href } from "../Lib/Paths.ts";
+import { FeedHref } from "../Lib/Feed.ts";
+import ThemeToggle from "../Components/ThemeToggle.astro";
+
+interface Props {
+  /** Page title without the site name. */
+  title: string;
+  /** Meta description; defaults to the site description. */
+  description?: string;
+  /** Site-relative path used for the canonical URL. */
+  path: string;
+  /** Marks the page as non-indexable (404). */
+  noindex?: boolean;
+  /** Which top-level navigation entry is current. */
+  section?: "home" | "daily" | "weekly" | "search" | "";
+}
+
+const { title, description = T("site.description"), path, noindex = false, section = "" } = Astro.props;
+const site = LoadSite();
+const fullTitle = path === "" ? `${T("site.name")} - ${T("site.tagline")}` : `${title} | ${T("site.name")}`;
+const nav = [
+  { key: "home", label: T("nav.home"), href: Href("") },
+  { key: "daily", label: T("nav.daily"), href: Href("daily/") },
+  { key: "weekly", label: T("nav.weekly"), href: Href("weekly/") },
+  { key: "search", label: T("nav.search"), href: Href("search/") },
+];
+---
+
+<!doctype html>
+<html lang={CURRENT_LOCALE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={AbsoluteUrl(path)} />}
+    <link rel="icon" href={Href("favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${T("site.name")} (${T("feeds.all")})`} href={FeedHref("all")} />
+    <link rel="alternate" type="application/rss+xml" title={`${T("site.name")} (${T("feeds.daily")})`} href={FeedHref("daily")} />
+    <link rel="alternate" type="application/rss+xml" title={`${T("site.name")} (${T("feeds.weekly")})`} href={FeedHref("weekly")} />
+    <script is:inline>
+      try {
+        var stored = localStorage.getItem("techscope-theme");
+        if (stored === "light" || stored === "dark") document.documentElement.dataset.theme = stored;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{T("a11y.skipToContent")}</a>
+    {site.fixtureBuild && <p class="banner banner--site" role="note">{T("banner.fixtureSite")}</p>}
+    <header class="site-header">
+      <div class="container">
+        <a class="site-title" href={Href("")}>{T("site.name")}</a>
+        <nav class="site-nav" aria-label={T("a11y.mainNav")}>
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={item.key === section ? "page" : undefined}>{item.label}</a>
+              </li>
+            ))}
+            <li><a href={Href("feeds/")}>{T("nav.feeds")}</a></li>
+          </ul>
+        </nav>
+        <div class="header-tools">
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer" aria-label={T("a11y.footer")}>
+      <div class="container">
+        <p>{T("footer.disclaimer")}</p>
+        <p>{T("footer.license")} {T("footer.noTracking")}</p>
+        <p><a href="https://github.com/Aotumuri/TechScope" rel="noopener noreferrer">{T("footer.source")}</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+---
+/** Route /daily/<date>/: a daily issue. */
+import IssuePage from "../../../Components/IssuePage.astro";
+import { LoadSite } from "../../../Lib/Site.ts";
+
+export function getStaticPaths() {
+  return LoadSite().daily.map((issue) => ({ params: { date: issue.key }, props: { issue } }));
+}
+const { issue } = Astro.props;
+---
+
+<IssuePage issue={issue} />

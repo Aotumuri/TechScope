@@ -1,0 +1,23 @@
+---
+/** Route /categories/<category>/: all articles of one category, newest issue first. */
+import { T, type MessageKey } from "../../../I18n/Index.ts";
+import BaseLayout from "../../../Layouts/BaseLayout.astro";
+import Breadcrumb from "../../../Components/Breadcrumb.astro";
+import ArticleList from "../../../Components/ArticleList.astro";
+import { CATEGORIES, LoadSite } from "../../../Lib/Site.ts";
+import { Href } from "../../../Lib/Paths.ts";
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({ params: { category } }));
+}
+const { category } = Astro.params;
+const articles = LoadSite().articles.filter((a) => a.meta.category === category);
+const label = T(`category.${category}` as MessageKey);
+const title = T("category.pageTitle", { category: label });
+---
+
+<BaseLayout title={title} path={`categories/${category}/`}>
+  <Breadcrumb items={[{ label: T("nav.home"), href: Href("") }, { label }]} />
+  <h1>{title}</h1>
+  {articles.length === 0 ? <p>{T("category.empty")}</p> : <ArticleList articles={articles} showIssue />}
+</BaseLayout>

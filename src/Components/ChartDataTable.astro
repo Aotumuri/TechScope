@@ -1,0 +1,31 @@
+---
+/** Real HTML data table for a chart: the accessible, JavaScript-free alternative to the graphic. */
+import { T } from "../I18n/Index.ts";
+import type { ChartRow } from "../Lib/Chart.ts";
+
+interface Props {
+  caption: string;
+  columns: { key: string; label: string }[];
+  rows: ChartRow[];
+}
+const { caption, columns, rows } = Astro.props;
+---
+
+<div class="table-scroll" role="region" tabindex="0" aria-label={T("table.scrollRegion", { title: caption })}>
+  <table>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>{columns.map((c) => <th scope="col">{c.label}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          {columns.map((c, i) => {
+            const v = row[c.key];
+            return v === null || v === undefined ? <td class="num"><span class="missing">{T("table.missing")}</span></td> : <td class={typeof v === "number" ? "num" : undefined}>{String(v)}</td>;
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

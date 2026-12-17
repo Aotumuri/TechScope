@@ -1,0 +1,18 @@
+---
+/** Route /search/: Pagefind-backed full-text search page. */
+import { T, PickMessages } from "../../I18n/Index.ts";
+import BaseLayout from "../../Layouts/BaseLayout.astro";
+import Breadcrumb from "../../Components/Breadcrumb.astro";
+import SearchApp from "../../Components/SearchApp.vue";
+import { Href, Urls } from "../../Lib/Paths.ts";
+
+const messages = PickMessages(["search.label", "search.placeholder", "search.submit", "search.results", "search.noResults", "search.loading", "search.unavailable", "search.moreResults", "search.filterType", "search.typeArticle", "search.typeIssue", "archive.all"] as const);
+---
+
+<BaseLayout title={T("search.title")} description={T("search.lead")} path="search/" section="search">
+  <Breadcrumb items={[{ label: T("nav.home"), href: Href("") }, { label: T("search.title") }]} />
+  <h1>{T("search.title")}</h1>
+  <p>{T("search.lead")}</p>
+  <noscript><p class="banner banner--block">{T("search.noScript")}</p></noscript>
+  <SearchApp client:load messages={messages} base={Urls.base} />
+</BaseLayout>

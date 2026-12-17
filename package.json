@@ -5,23 +5,43 @@
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "dependencies": {
+    "@astrojs/vue": "^7.1.7",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
+    "astro": "^7.5.2",
     "gray-matter": "^4.0.3",
+    "markdown-it": "^15.1.0",
+    "pagefind": "^1.6.0",
+    "vega": "^6.4.3",
+    "vega-embed": "^7.5.0",
+    "vega-lite": "^6.5.0",
+    "vue": "^3.5.47",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
+    "cross-env": "^10.1.0",
+    "playwright": "^1.66.0",
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "scripts": {
+    "build": "astro build && pagefind --site dist",
+    "build:fixtures": "cross-env TECHSCOPE_CONTENT_DIR=Tests/Fixtures TECHSCOPE_BUILD_FIXTURES=1 SITE_OUT_DIR=dist-fixtures astro build && pagefind --site dist-fixtures",
     "check-commits": "tsx Scripts/CheckCommits.ts",
+    "dev": "astro dev",
     "format": "prettier --write .",
+    "preview": "astro preview",
+    "preview:fixtures": "cross-env TECHSCOPE_CONTENT_DIR=Tests/Fixtures TECHSCOPE_BUILD_FIXTURES=1 SITE_OUT_DIR=dist-fixtures astro preview",
     "publish:issue": "tsx Scripts/Publish.ts",
+    "serve": "tsx Tests/E2E/StaticServer.ts dist /TechScope/ 4321",
+    "serve:fixtures": "tsx Tests/E2E/StaticServer.ts dist-fixtures /TechScope/ 4331",
     "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
     "typecheck": "tsc --noEmit",
     "validate": "tsx Scripts/Validate.ts"
   }

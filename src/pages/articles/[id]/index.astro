@@ -1,0 +1,127 @@
+---
+/** Route /articles/<id>/: permanent article page with sources, figures, related articles, corrections and neighbours. */
+import { T, type MessageKey } from "../../../I18n/Index.ts";
+import BaseLayout from "../../../Layouts/BaseLayout.astro";
+import Breadcrumb from "../../../Components/Breadcrumb.astro";
+import FixtureBanner from "../../../Components/FixtureBanner.astro";
+import SourceList from "../../../Components/SourceList.astro";
+import ChartFigure from "../../../Components/ChartFigure.astro";
+import TableFigure from "../../../Components/TableFigure.astro";
+import TimeJst from "../../../Components/TimeJst.astro";
+import Toc from "../../../Components/Toc.astro";
+import Pager from "../../../Components/Pager.astro";
+import { GetArticleNeighbors, GetBacklinks, LoadSite, RenderIssueMarkdown } from "../../../Lib/Site.ts";
+import { ResolveChartRows } from "../../../Lib/Chart.ts";
+import { ExtractCitations } from "../../../../Scripts/Lib/MarkdownCheck.ts";
+import { AbsoluteUrl, Href } from "../../../Lib/Paths.ts";
+import { ExtractSectionSummary } from "../../../Lib/Markdown.ts";
+
+export function getStaticPaths() {
+  return LoadSite().articles.map((article) => ({ params: { id: article.meta.id }, props: { article } }));
+}
+const { article } = Astro.props;
+const site = LoadSite();
+const { issue, meta } = article;
+const isDaily = issue.edition === "daily";
+
+// Sources: those listed in metadata plus any cited in the text.
+const sourceIds = [...new Set([...meta.sourceIds, ...ExtractCitations(article.body).map((c) => c.id)])];
+const sources = sourceIds.map((id) => {
+  const found = issue.sources.find((s) => s.id === id);
+  if (!found) throw new Error(`${meta.id}: source ${id} is not defined in ${issue.id}`);
+  return found;
+});
+const body = RenderIssueMarkdown(site, issue, article.body, "");
+const charts = meta.chartRefs.map((id) => {
+  const chart = issue.charts.find((c) => c.id === id);
+  if (!chart) throw new Error(`${meta.id}: chart ${id} not found in ${issue.id}`);
+  return chart;
+});
+const tables = meta.tableRefs.map((id) => {
+  const table = issue.tables.find((t) => t.id === id);
+  if (!table) throw new Error(`${meta.id}: table ${id} not found in ${issue.id}`);
+  return table;
+});
+const sourcesOf = (ids: string[]) => ids.map((id) => issue.sources.find((s) => s.id === id)).filter((s) => s !== undefined);
+const related = meta.relatedArticleIds.map((id) => site.articleById.get(id)).filter((a) => a !== undefined);
+const backlinks = GetBacklinks(site, meta.id).filter((a) => !meta.relatedArticleIds.includes(a.meta.id));
+const corrections = meta.correctionRefs.map((id) => site.articleById.get(id)).filter((a) => a !== undefined);
+const { prev, next } = GetArticleNeighbors(article);
+const toc = [
+  ...body.headings.filter((h) => h.level === 2).map((h) => ({ id: h.id, text: h.text })),
+  ...(charts.length + tables.length > 0 ? [{ id: "figures", text: T("article.figures") }] : []),
+  { id: "source-details", text: T("article.sources") },
+  ...(related.length + backlinks.length > 0 ? [{ id: "related", text: T("article.related") }] : []),
+];
+const permalink = AbsoluteUrl(article.path);
+const description = ExtractSectionSummary(article.body, "概要") ?? meta.titleJa;
+---
+
+<BaseLayout title={meta.titleJa} description={description} path={article.path} section={isDaily ? "daily" : "weekly"}>
+  <Breadcrumb items={[{ label: T("nav.home"), href: Href("") }, { label: T(isDaily ? "nav.daily" : "nav.weekly"), href: Href(isDaily ? "daily/" : "weekly/") }, { label: issue.key, href: Href(issue.path) }, { label: meta.titleJa }]} />
+  <article data-pagefind-body data-article-id={meta.id}>
+    <div hidden data-pagefind-filter="type[data-value]" data-value="article"></div>
+    <div hidden data-pagefind-filter="category[data-value]" data-value={meta.category}></div>
+    <div hidden data-pagefind-filter="edition[data-value]" data-value={issue.edition}></div>
+    <h1>{meta.titleJa}</h1>
+    {article.fixture && <FixtureBanner />}
+    {meta.originalTitle && <p><span class="muted">{T("article.originalTitle")}:</span> <span lang="en">{meta.originalTitle}</span></p>}
+    {meta.correctionRefs.length > 0 && (
+      <div class="banner banner--block" role="note" data-testid="correction-notice">
+        <p>{T("banner.correction")}</p>
+        {corrections.length > 0 && (
+          <>
+            <p>{T("banner.correctionRefs")}</p>
+            <ul>{corrections.map((c) => <li><a href={Href(c.path)}>{c.meta.titleJa}</a></li>)}</ul>
+          </>
+        )}
+      </div>
+    )}
+    <dl class="meta-list">
+      <dt>{T("article.issue")}</dt><dd><a href={Href(issue.path)}>{issue.meta.title}</a></dd>
+      <dt>{T("article.category")}</dt><dd><a href={Href(`categories/${meta.category}/`)}>{T(`category.${meta.category}` as MessageKey)}</a></dd>
+      <dt>{T("article.importance")}</dt><dd>{T(`importance.${meta.importance}` as MessageKey)}</dd>
+      <dt>{T("article.eventAt")}</dt><dd><TimeJst value={meta.eventAt} />{meta.datePrecision === "unknown" && <span class="muted"> {T("article.dateUnknownNote")}</span>}</dd>
+      <dt>{T("article.announcedAt")}</dt><dd><TimeJst value={meta.announcedAt} /></dd>
+      {meta.tags.length > 0 && <><dt>{T("article.tags")}</dt><dd>{meta.tags.map((t, i) => <>{i > 0 && " "}<span class="badge">{t}</span></>)}</dd></>}
+    </dl>
+    {meta.firstReportedLate && <p class="muted">{T("article.lateReport")}</p>}
+    <Toc items={toc} />
+    <div class="prose" set:html={body.html} />
+
+    {charts.length + tables.length > 0 && (
+      <section aria-labelledby="figures">
+        <h2 id="figures">{T("article.figures")}</h2>
+        {charts.map((chart) => <ChartFigure chart={chart} rows={ResolveChartRows(chart, issue.tables)} issueId={issue.id} sources={sourcesOf(chart.sourceIds)} anchorPrefix="" />)}
+        {tables.map((table) => <TableFigure table={table} issueId={issue.id} sources={sourcesOf(table.sourceIds)} anchorPrefix="" />)}
+      </section>
+    )}
+
+    <SourceList sources={sources} anchorPrefix="" headingId="source-details" heading={T("article.sources")} lead={T("article.sourcesLead")} />
+
+    {related.length + backlinks.length > 0 && (
+      <section aria-labelledby="related" data-pagefind-ignore>
+        <h2 id="related">{T("article.related")}</h2>
+        {related.length > 0 && <ul>{related.map((r) => <li><a href={Href(r.path)}>{r.meta.titleJa}</a></li>)}</ul>}
+        {backlinks.length > 0 && (
+          <>
+            <h3>{T("article.relatedFrom")}</h3>
+            <ul>{backlinks.map((r) => <li><a href={Href(r.path)}>{r.meta.titleJa}</a></li>)}</ul>
+          </>
+        )}
+      </section>
+    )}
+
+    <section aria-labelledby="permalink" data-pagefind-ignore>
+      <h2 id="permalink">{T("article.permalink")}</h2>
+      <p><a href={permalink} data-testid="permalink">{permalink}</a></p>
+    </section>
+  </article>
+  <Pager
+    prev={prev ? { label: T("article.prev"), title: prev.meta.titleJa, href: Href(prev.path) } : null}
+    next={next ? { label: T("article.next"), title: next.meta.titleJa, href: Href(next.path) } : null}
+    noPrev={T("article.noPrev")}
+    noNext={T("article.noNext")}
+  />
+  <p><a href={Href(issue.path)}>{T("article.backToIssue")}</a></p>
+</BaseLayout>

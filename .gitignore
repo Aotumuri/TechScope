@@ -3,3 +3,8 @@
 CLAUDE.local.md
 node_modules/
 coverage/
+.astro/
+dist/
+dist-fixtures/
+test-results/
+playwright-report/

@@ -1,0 +1,68 @@
+---
+/** Route /: home page with the latest issues, major topics, category links and search. */
+import { T, type MessageKey } from "../I18n/Index.ts";
+import BaseLayout from "../Layouts/BaseLayout.astro";
+import IssueCard from "../Components/IssueCard.astro";
+import ArticleList from "../Components/ArticleList.astro";
+import { CATEGORIES, LoadSite, PickMajorTopics } from "../Lib/Site.ts";
+import { Href } from "../Lib/Paths.ts";
+
+const site = LoadSite();
+const latestDaily = site.daily[0];
+const latestWeekly = site.weekly[0];
+const topics = PickMajorTopics(site, 5);
+const counts = CATEGORIES.map((c) => ({ id: c, count: site.articles.filter((a) => a.meta.category === c).length }));
+---
+
+<BaseLayout title={T("home.title")} path="" section="home">
+  <h1>{T("site.name")}</h1>
+  <p>{T("site.tagline")}</p>
+
+  <section aria-labelledby="home-search">
+    <h2 id="home-search" class="visually-hidden">{T("home.searchHeading")}</h2>
+    <form class="search-form" role="search" action={Href("search/")} method="get">
+      <div style="flex: 1 1 14rem">
+        <label for="home-q">{T("search.label")}</label>
+        <input id="home-q" type="search" name="q" autocomplete="off" placeholder={T("search.placeholder")} style="width: 100%" />
+      </div>
+      <button type="submit" class="button--primary">{T("search.submit")}</button>
+    </form>
+  </section>
+
+  {site.issues.length === 0 ? (
+    <section data-testid="empty-state" aria-labelledby="empty-title">
+      <h2 id="empty-title">{T("home.empty")}</h2>
+      <p>{T("home.emptyDetail")}</p>
+    </section>
+  ) : (
+    <>
+      <section aria-labelledby="latest-issues">
+        <h2 id="latest-issues" class="visually-hidden">{T("home.latestDaily")} / {T("home.latestWeekly")}</h2>
+        <div class="card-grid">
+          <div>
+            <h3>{T("home.latestDaily")}</h3>
+            {latestDaily ? <IssueCard issue={latestDaily} level={3} /> : <p class="muted">{T("home.noDaily")}</p>}
+            <p><a href={Href("daily/")}>{T("home.viewAllDaily")}</a></p>
+          </div>
+          <div>
+            <h3>{T("home.latestWeekly")}</h3>
+            {latestWeekly ? <IssueCard issue={latestWeekly} level={3} /> : <p class="muted">{T("home.noWeekly")}</p>}
+            <p><a href={Href("weekly/")}>{T("home.viewAllWeekly")}</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="major-topics">
+        <h2 id="major-topics">{T("home.majorTopics")}</h2>
+        <ArticleList articles={topics} showIssue />
+      </section>
+
+      <section aria-labelledby="categories">
+        <h2 id="categories">{T("home.categories")}</h2>
+        <ul class="badges">
+          {counts.map((c) => <li><a class="badge" href={Href(`categories/${c.id}/`)}>{T(`category.${c.id}` as MessageKey)} ({c.count})</a></li>)}
+        </ul>
+      </section>
+    </>
+  )}
+</BaseLayout>
