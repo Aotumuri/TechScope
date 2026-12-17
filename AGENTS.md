@@ -11,7 +11,7 @@ Entry point for every AI agent (Claude, Muse, Codex, reviewers, any other editin
 
 ## Rules
 
-- News content under `Content/` is written only by the publish procedure: `pnpm validate`, then `pnpm publish:issue` (one commit per issue, normal push, never force push). Do not commit news by hand. During research, write nothing to the public repository.
+- News content under `Content/` is written only by a publish procedure: `pnpm validate`, then `pnpm publish:issue`, the connector procedure, or the Phase 5 PAT/API procedure in `Docs/Operations.md` (one commit per issue, normal push, never force push). Do not commit news by hand. During research, write nothing to the public repository.
 - Purpose: TechScope helps readers understand technology changes; it does not translate announcements. Target reader: technically minded, not an expert in every field. Define jargon at first use; do not oversimplify. Article count is not a metric.
 - Research: major items go beyond the official announcement (metric providers, competing technology, papers, independent evaluation, criticism, real usage conditions). Keep vendor claims, independent verification and TechScope analysis apart. Never rank results with different conditions. Every run covers AI/ML, computer science, software/OSS, semiconductors, hardware, security and networking and keeps a private candidate and adopt/reject record outside the repository.
 - Figures aid understanding (flowchart, architecture, before/after, timeline, stat cards, tables, charts), are declarative JSON, never contain invented numbers, and label illustrative or conceptual content. Place them inline with `{{chart:ID}}`, `{{table:ID}}` or `{{diagram:ID}}` on their own line.

@@ -39,6 +39,22 @@ When the editorial environment cannot `git push` (no Git credentials) but has a 
 3. `Verify` and `Deploy` run on the push. `pnpm check-commits` rejects a commit without the trailer, a publication commit that touches anything but the new issue directory (or modifies or deletes files), and any non-news commit that changes `Content/`. A failed deploy is re-run, not recommitted.
 4. If CI rejects the commit, the editor stops and reports; a human decides whether to repair or revert. Do not rewrite history.
 
+## Production (Phase 5): automatic publishing via PAT and the GitHub REST API
+
+In production, approved by the owner for publication and automatic push, the editorial environment (Muse) prepares each issue on a schedule and publishes it to `main` as one commit per issue through the Git Data API of the GitHub REST API. GitHub Actions only validates, builds and deploys; no LLM, research or mail runs there.
+
+- Authentication: a fine-grained PAT scoped to this repository only (Contents: Read and write, Metadata: Read-only), stored in the editorial environment's Secure Credentials Store and never placed in chat, code, logs or commits. It carries an expiry; the owner re-issues and re-registers it before it lapses.
+- Publishing: prepare the issue privately, pass the three independent review tracks, seal the digest with `Scripts/SealReview.ts`, then pass `pnpm validate` in a clone of this repository (including correction-target and related-article resolution), and assemble one commit adding only the issue directory files via the API (blob, tree, commit, ref update). Subject and trailer match connector-based publishing.
+- Guards: never publish if the issue directory already exists on `main` (duplicate prevention). Re-read the `main` head immediately before the ref update and abort if it moved (conflict prevention). Ref updates are non-force only; force push is forbidden. Exactly one commit per daily and one per weekly.
+- Failure handling:
+  - Review or validation failure: do not publish; record the reason and carry important items to the next issue. Never commit a substandard issue.
+  - Expired PAT or auth error (401, or a 403 that is not a rate limit): stop and report to the owner, who re-issues and re-registers the token. The owner records the expiry at issue time and re-issues 30 days before it lapses.
+  - API outage or rate limit (403 with `x-ratelimit-remaining: 0` or an explicit secondary-rate-limit message): skip this run and retry the unpublished issue on the next run, never committing it twice. A missed daily is recorded in the weekly issue's `missingDailyDates`.
+  - Quota shortage in the editorial environment: do not publish; report. No paid API is added.
+  - CI failure: a Verify failure (content-caused) stops the run with a report and no recommit; repair is a human decision. A Deploy failure may recover on re-run, which is also a human decision.
+- After publishing, confirm Verify and Deploy succeeded and the public URL shows the issue ID before calling the run complete.
+- Mail stays out of scope until the owner approves it separately.
+
 ## Pre-production Muse trial (Phase 4)
 
 Run entirely privately; do not commit trial output to `Content/`.
