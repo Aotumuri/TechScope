@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-17",
+  "edition": "daily",
+  "periodStart": "2026-12-17T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-18T00:00:00+09:00",
+  "scheduledAt": "2026-12-18T07:00:00+09:00",
+  "preparedAt": "2026-12-18T00:13:35+09:00",
+  "title": "TechScope 日刊 2026-12-17",
+  "summary": "審査制のセキュリティ特化モデルGemini Titanium、MIT公開の研究モデルHydra 1 Flash、ロボット基盤モデルπ1、CISAのKEV追加22件、Samsungのテキサス投資拡大ほか。",
+  "articles": [
+    {
+      "id": "gemini-titanium-cyber-model",
+      "path": "Articles/GeminiTitanium.md",
+      "titleJa": "Gemini Titanium: 審査を通った防御者だけに開くサイバーセキュリティ特化モデル",
+      "originalTitle": "Introducing Gemini Titanium for frontier cyber defense",
+      "category": "security",
+      "tags": [
+        "google",
+        "gemini",
+        "cybersecurity",
+        "ai"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S1",
+        "S9"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "titanium-stats"
+      ],
+      "correctionRefs": []
+    },
+    {
+      "id": "perplexity-hydra-1-flash",
+      "path": "Articles/Hydra1Flash.md",
+      "titleJa": "Hydra 1 Flash: 重みをMITで公開した、チームで調べる研究モデル",
+      "originalTitle": "Perplexity Hydra 1 Flash",
+      "category": "ai-ml",
+      "tags": [
+        "perplexity",
+        "open-weight",
+        "agent",
+        "research"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S13"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "hydra-vals"
+      ],
+      "diagramRefs": [
+        "hydra-peers"
+      ],
+      "correctionRefs": []
+    },
+    {
+      "id": "physical-intelligence-pi1",
+      "path": "Articles/PhysicalIntelligencePi1.md",
+      "titleJa": "π1: ロボットの動作を事前学習に組み込んだ基盤モデル",
+      "originalTitle": "Physical Intelligence launches new model Pi 1",
+      "category": "ai-ml",
+      "tags": [
+        "robotics",
+        "foundation-model"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S6"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    },
+    {
+      "id": "cisa-kev-22-additions",
+      "path": "Articles/CisaKev22.md",
+      "titleJa": "CISAが悪用確認済み脆弱性22件を追加、Cisco ASAのCVSS 10.0含む",
+      "originalTitle": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
+      "category": "security",
+      "tags": [
+        "cisa",
+        "kev",
+        "vulnerability"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S4",
+        "S11",
+        "S12"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    },
+    {
+      "id": "samsung-texas-fab-investment",
+      "path": "Articles/SamsungTexasFabs.md",
+      "titleJa": "Samsung、テキサス投資を最大1,330億ドルへ。2nm以下工場を3棟追加",
+      "originalTitle": "Samsung additional $96 billion U.S. semiconductor manufacturing investment",
+      "category": "hardware",
+      "tags": [
+        "samsung",
+        "semiconductor",
+        "fab"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S5",
+        "S10"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "samsung-stats"
+      ],
+      "correctionRefs": []
+    },
+    {
+      "id": "replit-acquires-cline",
+      "path": "Articles/ReplitCline.md",
+      "titleJa": "ReplitがオープンソースのコーディングエージェントClineを買収",
+      "originalTitle": "Replit Acquires Cline to Accelerate Enterprise AI Software Development",
+      "category": "software-oss",
+      "tags": [
+        "replit",
+        "cline",
+        "coding-agent",
+        "oss"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S7"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    },
+    {
+      "id": "mujoco-4-2-0",
+      "path": "Articles/MuJoCo420.md",
+      "titleJa": "MuJoCo 4.2.0: 腱のキャプスタン摩擦とIPC接触の正式化",
+      "originalTitle": "MuJoCo Version 4.2.0",
+      "category": "software-oss",
+      "tags": [
+        "mujoco",
+        "physics",
+        "simulation",
+        "oss"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S8"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    }
+  ],
+  "reviewRef": "Review.json"
+}

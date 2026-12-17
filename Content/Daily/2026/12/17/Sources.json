@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-17",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "title": "Introducing Gemini Titanium for frontier cyber defense",
+      "publisher": "Google",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:48:10+09:00",
+      "locator": "全文。発表日は2026-12-16（米国）で日本時間12月17日",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S2",
+      "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "title": "perplexity-ai/hydra-1-flash",
+      "publisher": "Perplexity (Hugging Face)",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:48:25+09:00",
+      "locator": "Model & Training Summary / Evaluation Results。公開は2026-12-16（米国）で日本時間12月17日",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S3",
+      "url": "https://ai-oriens.com/en/news/perplexity-hydra-1-flash/",
+      "title": "Perplexity releases open-weight research model Hydra 1 Flash",
+      "publisher": "AI ORIENS",
+      "kind": "secondary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-17T21:48:40+09:00",
+      "locator": "Vals AI評価の数値確認のみ（自己監査開示はS13で確認）",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S4",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+      "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
+      "publisher": "CISA",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:48:15+09:00",
+      "locator": "全文。告知日2026-12-16（米国）で日本時間12月17日",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.commerce.gov/news/press-releases/2026/12/trump-administration-secures-additional-96-billion-us-semiconductor",
+      "title": "Trump Administration Secures an Additional $96 Billion U.S. Semiconductor Manufacturing Investment from Samsung",
+      "publisher": "U.S. Department of Commerce",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:48:50+09:00",
+      "locator": "全文。発表日2026-12-16（米国）で日本時間12月17日",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.reuters.com/technology/physical-intelligence-launches-new-model-after-raising-15-billion-new-round-2026-12-16/",
+      "title": "Physical Intelligence launches new model after raising $1.5 billion in new round, source says",
+      "publisher": "Reuters",
+      "kind": "secondary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:49:05+09:00",
+      "locator": "全文。報道日2026-12-16（米国）で日本時間12月17日",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S7",
+      "url": "https://replit.com/news/replit-acquires-cline",
+      "title": "Replit Acquires Cline to Accelerate Enterprise AI Software Development",
+      "publisher": "Replit",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:48:55+09:00",
+      "locator": "全文。発表日2026-12-16（米国）で日本時間12月17日",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S8",
+      "url": "https://github.com/google-deepmind/mujoco/releases",
+      "title": "Releases · google-deepmind/mujoco",
+      "publisher": "Google DeepMind",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:49:15+09:00",
+      "locator": "Version 4.2.0 (December 16, 2026) 節",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S9",
+      "url": "https://www.tech-quire.com/articles/google-deepmind-gemini-titanium-cybersecurity/",
+      "title": "Google DeepMind launches Gemini Titanium, a gated cybersecurity model that found 140 Chromium flaws",
+      "publisher": "TechQuire",
+      "kind": "secondary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:49:25+09:00",
+      "locator": "独立再現がない旨の確認",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.koreatimes.co.kr/business/companies/20261217/samsung-to-add-3-more-fabs-in-texas-investment-increases-to-133-bil",
+      "title": "Samsung to add 3 more fabs in Texas, investment increases to $133 bil.",
+      "publisher": "The Korea Times",
+      "kind": "secondary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:49:35+09:00",
+      "locator": "上限表現と時期の確認",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S11",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+      "title": "Cisco Secure Firewall ASA and FTD Software VPN Web Server Remote Code Execution Vulnerability",
+      "publisher": "Cisco",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:51:30+09:00",
+      "locator": "勧告タイトルと修正版案内（本文の一部のみ取得）",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S12",
+      "url": "https://censys.com/advisory/cve-2026-131524",
+      "title": "Dec 16 Advisory: Cisco ASA and FTD VPN Web Server Remote Code Execution [CVE-2026-131524]",
+      "publisher": "Censys",
+      "kind": "secondary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:51:45+09:00",
+      "locator": "CVSS v3.1 10.0、認証不要、root権限でのコード実行の確認（Cisco勧告の要約）",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S13",
+      "url": "https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf",
+      "title": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research",
+      "publisher": "Perplexity Frontier Research",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T21:51:50+09:00",
+      "locator": "Section 7.2（答えファイル参照傾向と監査）、Vals AI評価条件",
+      "accessStatus": "read-partial"
+    }
+  ]
+}

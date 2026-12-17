@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "id": "titanium-stats",
+  "type": "statCards",
+  "title": "Gemini TitaniumについてGoogleが報告した数値",
+  "description": "いずれもGoogle側の測定・報告。独立した再現は確認できていない。",
+  "altText": "未知の脆弱性140件、外部研究者が48時間で報告したゼロデイ100件超、SEC-bench Pro 92.2%の3枚のカード。",
+  "nature": "reported",
+  "sourceIds": [
+    "S1"
+  ],
+  "cards": [
+    {
+      "label": "Chromiumで発見した未知の脆弱性",
+      "value": "140",
+      "unit": "件",
+      "note": "CodeMender経由の評価",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "label": "外部研究者が48時間で報告したゼロデイ",
+      "value": "100超",
+      "unit": "件",
+      "note": "研究者5グループの早期テスト",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "label": "SEC-bench Pro（脆弱性発見）",
+      "value": "92.2",
+      "unit": "%",
+      "note": "pass@1、Google報告",
+      "sourceIds": [
+        "S1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "id": "hydra-peers",
+  "type": "flowchart",
+  "title": "Hydraの複数エージェント連携の概念図",
+  "description": "同じ重みを持つ複数のエージェントが検索とコード実行を分担し、共有メッセージボードで連携する概念図。",
+  "altText": "調査依頼から複数のエージェントが並行して検索し、共有メッセージボードで連携して引用付き回答を作る概念図。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S2"
+  ],
+  "direction": "LR",
+  "nodes": [
+    {
+      "id": "task",
+      "label": "調査依頼",
+      "kind": "start"
+    },
+    {
+      "id": "peers",
+      "label": "複数のエージェント（同じ重み）が検索・コード実行を分担",
+      "kind": "process"
+    },
+    {
+      "id": "board",
+      "label": "共有メッセージボードで非同期連携",
+      "kind": "process"
+    },
+    {
+      "id": "answer",
+      "label": "引用付き回答",
+      "kind": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "task",
+      "to": "peers"
+    },
+    {
+      "from": "peers",
+      "to": "board"
+    },
+    {
+      "from": "board",
+      "to": "answer"
+    }
+  ]
+}

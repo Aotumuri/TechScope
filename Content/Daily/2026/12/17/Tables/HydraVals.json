@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "id": "hydra-vals",
+  "title": "Vals AI Legal Research Bench v2の結果（独立評価）",
+  "description": "Vals AIの外部ハーネスと外部検索ツールによる、単独エージェント（K=1）での評価。誤差範囲は公表されていないため近接順位は断定できない。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデル",
+      "type": "string"
+    },
+    {
+      "key": "score",
+      "label": "精度（%）",
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "key": "cost",
+      "label": "タスクあたり費用（ドル）",
+      "type": "number",
+      "unit": "USD"
+    }
+  ],
+  "rows": [
+    {
+      "model": "Hydra 1 Flash",
+      "score": 55.77,
+      "cost": 0.09
+    },
+    {
+      "model": "GLM-5.3-Flash（土台）",
+      "score": 47.6,
+      "cost": 0.23
+    }
+  ],
+  "sourceIds": [
+    "S2"
+  ]
+}

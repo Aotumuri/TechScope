@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-17",
+  "reviewedAt": "2026-12-18T00:13:35+09:00",
+  "draftDigest": "sha256:802f782da4732877fe447443b465a66b2899f7ed36627ef7837dd7170b1c75d7",
+  "reviewMethod": "Three independent AI review runs (fact/source; technical, figures and licences; reader), each re-opening sources; major findings were fixed and re-reviewed to pass. AI review is not human verification and does not guarantee facts.",
+  "summaryJa": "事実・出典、技術・図表・ライセンス、読者の3系統で独立審査を実施。major指摘は修正し再審査でpassした。AI審査であり、人間による検証ではない。",
+  "checks": [
+    {
+      "name": "fact-source",
+      "nameJa": "事実・出典",
+      "result": "pass"
+    },
+    {
+      "name": "technical-figures-licenses",
+      "nameJa": "技術・図表・ライセンス",
+      "result": "pass"
+    },
+    {
+      "name": "reader",
+      "nameJa": "読者視点",
+      "result": "pass"
+    }
+  ],
+  "decision": "pass",
+  "unresolvedMajorCount": 0,
+  "reviewerCount": 3,
+  "reviewRoles": [
+    {
+      "role": "fact-source",
+      "decision": "pass",
+      "majorCount": 2,
+      "summaryJa": "初回はCISA記事の主張とHydraの自己監査出典に関するmajor 2件でfail。修正後の再審査でpass（minor 3件は非ブロッキング）。",
+      "improvementPoints": [
+        {
+          "target": "cisa-kev-22-additions",
+          "severity": "major",
+          "finding": "Claims about the CISA KEV additions needed correction against the primary source.",
+          "suggestion": "Correct the claims to match the CISA primary source.",
+          "findingJa": "CISAのKEV追加に関する主張が一次情報と一致していなかった。",
+          "suggestionJa": "CISAの一次情報に合わせて主張を修正する。",
+          "addressed": true
+        },
+        {
+          "target": "perplexity-hydra-1-flash",
+          "severity": "major",
+          "finding": "The source for Hydra self-audit claims was inadequate.",
+          "suggestion": "Ground or qualify the self-audit claims with an adequate source.",
+          "findingJa": "Hydraの自己監査に関する主張の出典が不十分だった。",
+          "suggestionJa": "十分な出典で裏付けるか、主張に留保を付ける。",
+          "addressed": true
+        }
+      ]
+    },
+    {
+      "role": "technical",
+      "decision": "pass",
+      "majorCount": 1,
+      "summaryJa": "初回はVals AI評価条件の扱いに関するmajor 1件でfail。修正後の再審査でpass（minor 4件は非ブロッキング）。",
+      "improvementPoints": [
+        {
+          "target": "perplexity-hydra-1-flash",
+          "severity": "major",
+          "finding": "Vals AI evaluation conditions were not presented accurately enough to interpret the scores.",
+          "suggestion": "State the Vals AI evaluation conditions so scores are not compared across differing conditions.",
+          "findingJa": "Vals AI評価の条件の提示が不十分で、スコアの解釈を誤らせるおそれがあった。",
+          "suggestionJa": "Vals AI評価の条件を明示し、条件の異なる結果を比較しないようにする。",
+          "addressed": true
+        }
+      ]
+    },
+    {
+      "role": "reader",
+      "decision": "pass",
+      "majorCount": 0,
+      "summaryJa": "読者視点の審査はpass。minor 14件のうち複数は修正時に反映した。",
+      "improvementPoints": []
+    }
+  ]
+}

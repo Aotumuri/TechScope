@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "samsung-stats",
+  "type": "statCards",
+  "title": "Samsungテキサス投資の内訳（発表値）",
+  "description": "米商務省発表の数値。総額は上限の表明。",
+  "altText": "追加投資960億ドル、総額最大1,330億ドル、新規工場向け750億ドルの3枚のカード。",
+  "nature": "reported",
+  "sourceIds": [
+    "S5",
+    "S10"
+  ],
+  "cards": [
+    {
+      "label": "追加投資",
+      "value": "960",
+      "unit": "億ドル",
+      "note": "米商務省発表",
+      "sourceIds": [
+        "S5"
+      ]
+    },
+    {
+      "label": "米国投資の総額（上限）",
+      "value": "1,330",
+      "unit": "億ドル",
+      "note": "従来370億ドル超から拡大",
+      "sourceIds": [
+        "S5",
+        "S10"
+      ]
+    },
+    {
+      "label": "新規工場3棟向け",
+      "value": "750",
+      "unit": "億ドル",
+      "note": "2nm以下プロセス、先進パッケージング対応",
+      "sourceIds": [
+        "S5"
+      ]
+    }
+  ]
+}
