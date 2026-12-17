@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-17",
+  "fixture": true,
+  "sources": [
+    { "id": "S1", "url": "https://example.com/fictional/fict-infer-2-announcement", "title": "Fictional Infer 2.0 Announcement", "publisher": "Fictional Infer Project (架空)", "kind": "primary", "announcedAt": "2026-12-17T10:00:00+09:00", "retrievedAt": "2026-12-18T00:10:00+09:00", "locator": "Announcement, Overview and Results", "license": "架空データ（権利なし）", "accessStatus": "read-full" },
+    { "id": "S2", "url": "https://example.com/fictional/fict-infer-2-design-doc", "title": "Fictional Infer 2.0 Design Document", "publisher": "Fictional Infer Project (架空)", "kind": "primary", "announcedAt": "2026-12-17", "retrievedAt": "2026-12-18T00:14:00+09:00", "locator": "Section 3, Scheduler", "accessStatus": "read-full" },
+    { "id": "S3", "url": "https://example.com/fictional/independent-infer-benchmark", "title": "Independent Benchmark of Inference Engines (fictional)", "publisher": "Fictional Eval Lab (架空)", "kind": "secondary", "announcedAt": "2026-12-17T20:00:00+09:00", "retrievedAt": "2026-12-18T00:19:00+09:00", "locator": "Table 1 and Methodology", "accessStatus": "read-full" },
+    { "id": "S4", "url": "https://example.com/fictional/advisory-fict-2026-0002", "title": "Fictional Browser Advisory FICT-2026-0002", "publisher": "Fictional CERT (架空)", "kind": "primary", "announcedAt": "2026-12-17T09:00:00+09:00", "retrievedAt": "2026-12-18T00:23:00+09:00", "locator": "Summary and Timeline", "accessStatus": "read-full" },
+    { "id": "S5", "url": "https://example.com/fictional/fict-browser-120-release-notes", "title": "Fictional Browser 120 Release Notes", "publisher": "Fictional Browser Project (架空)", "kind": "primary", "announcedAt": "2026-12-17T13:00:00+09:00", "retrievedAt": "2026-12-18T00:27:00+09:00", "locator": "Security fixes", "accessStatus": "read-partial" },
+    { "id": "S6", "url": "https://example.com/fictional/zero-test-chip-independent-test", "title": "Zero Test Chip Independent Measurement", "publisher": "Fictional Eval Lab (架空)", "kind": "secondary", "announcedAt": "2026-12-17T18:00:00+09:00", "retrievedAt": "2026-12-18T00:31:00+09:00", "locator": "Summary table", "accessStatus": "read-full" },
+    { "id": "S7", "url": "https://example.com/fictional/nova-one-report-erratum", "title": "Fictional Nova One Evaluation Report, Erratum 1", "publisher": "Fictional Labs (架空)", "kind": "primary", "announcedAt": "2026-12-17", "retrievedAt": "2026-12-18T00:34:00+09:00", "locator": "Erratum 1", "accessStatus": "read-full" }
+  ]
+}

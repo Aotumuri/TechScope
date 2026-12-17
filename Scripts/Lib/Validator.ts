@@ -4,11 +4,11 @@ import path from "node:path";
 import { LoadContentRoot } from "./ContentLoader.ts";
 import { GetIssuePeriod, GetIssueRelativeDir, ListWeekDates, ParseDayNumber, ParseIssueId, ParseOffsetDateTime } from "./DateUtil.ts";
 import { ComputeIssueDigest } from "./Digest.ts";
-import { BRIEF_ARTICLE_SECTIONS, CLAIM_KIND_HEADINGS, ExtractCitations, ExtractFigureDirectives, ExtractLinks, ExtractSectionHeadings, FindMarkdownProblems, FULL_ARTICLE_SECTIONS, V2_BRIEF_ARTICLE_SECTIONS, V2_FULL_ARTICLE_SECTIONS } from "./MarkdownCheck.ts";
+import { BRIEF_ARTICLE_SECTIONS, CLAIM_KIND_HEADINGS, ExtractCitations, ExtractClaimLabels, ExtractFigureDirectives, ExtractLinks, ExtractSectionHeadings, FindMarkdownProblems, FULL_ARTICLE_SECTIONS, V2_BRIEF_ARTICLE_SECTIONS, V2_FULL_ARTICLE_SECTIONS } from "./MarkdownCheck.ts";
 import { IsPlainFile, ListFilesRecursive, ResolveInsideDir } from "./PathSafety.ts";
 import { FormatSchemaErrors, IsSchemaVersion, LoadSchemaRegistry } from "./SchemaRegistry.ts";
 import type { SchemaVersion } from "./SchemaRegistry.ts";
-import type { ChartSpec, DiagramSpec, FixtureMode, LoadedIssue, Problem, ReviewRecord, SourcesFile, TableSpec, ValidationReport } from "./Types.ts";
+import type { ChartSpec, DiagramSpec, FixtureMode, LoadedIssue, Problem, ReviewRecord, SourcesFile, StatCard, TableSpec, ValidationReport } from "./Types.ts";
 import type { ValidateFunction } from "ajv/dist/2020.js";
 
 /** Size caps (bytes) applied during validation. */
@@ -27,6 +27,12 @@ export const SIZE_LIMITS = {
 
 const ALLOWED_ROOT_ENTRIES_V1 = new Set(["Index.md", "Metadata.json", "Sources.json", "Review.json", "Articles", "Charts", "Tables", "Assets"]);
 const ALLOWED_ROOT_ENTRIES_V2 = new Set([...ALLOWED_ROOT_ENTRIES_V1, "Diagrams"]);
+
+/** Highest editorial rules revision the validator knows; Metadata.json rulesRevision defaults to 1 and revision 2 turns on the stricter checks. */
+export const CURRENT_RULES_REVISION = 2;
+
+/** Shortest acceptable reasonNotAddressed text (characters). */
+const MIN_REASON_LENGTH = 10;
 
 /** Reviewer roles that every schema version 2 review must contain. */
 const REQUIRED_REVIEW_ROLES = ["fact-source", "technical", "reader"] as const;
@@ -261,7 +267,7 @@ interface FigureIdSets {
   diagrams: Set<string>;
 }
 
-function CheckArticleV2(c: Collector, file: string, article: LoadedIssue["articles"][number], headings: Set<string>, existing: FigureIdSets, listed: FigureIdSets): void {
+function CheckArticleV2(c: Collector, file: string, article: LoadedIssue["articles"][number], headings: Set<string>, existing: FigureIdSets, listed: FigureIdSets, rev: number): void {
   const a = article.meta;
   if (a.importance !== "brief" && article.summary === null) c.Error(file, "missing summary: major and notable articles need a front matter takeaway summary in schema version 2");
   CheckIdUnique(
@@ -271,9 +277,17 @@ function CheckArticleV2(c: Collector, file: string, article: LoadedIssue["articl
     file,
   );
   for (const g of article.glossary) if (!article.body.includes(g.term)) c.Warn(file, `glossary term "${g.term}" does not appear in the article body`);
+  const labels = ExtractClaimLabels(article.body);
   for (const kind of article.claimKinds) {
     const heading = CLAIM_KIND_HEADINGS[kind] as string;
-    if (!headings.has(heading)) c.Error(file, `claimKinds declares ${kind} but the section "## ${heading}" is missing`);
+    if (!headings.has(heading) && !labels.some((l) => l.kind === kind)) c.Error(file, `claimKinds declares ${kind} but the section "## ${heading}" is missing (an inline label at the start of a paragraph also satisfies it)`);
+  }
+  if (rev >= 2) for (const l of labels) if (!article.claimKinds.includes(l.kind)) c.Error(file, `line ${l.line}: inline claim label of kind ${l.kind} is not declared in claimKinds`);
+  const basis = a.timeBasis;
+  if (rev >= 2 && a.importance !== "brief" && basis === undefined) c.Error(file, "missing timeBasis: major and notable articles must state how the event time was established (rules revision 2)");
+  if (basis !== undefined && (basis.kind === "date-only-inference" || basis.kind === "unknown")) {
+    if (a.datePrecision === "datetime") c.Error(file, `timeBasis ${basis.kind} cannot support datePrecision datetime (use date or unknown)`);
+    if (basis.note === undefined || basis.note.trim().length === 0) c.Error(file, `timeBasis ${basis.kind} needs a note that states the limitation and the uncertainty of the date`);
   }
   if (a.importance === "major") {
     if (!article.claimKinds.includes("analysis")) c.Error(file, "major articles must declare claimKinds including analysis (keep vendor claims, independent verification and TechScope analysis apart)");
@@ -296,6 +310,33 @@ function CollectStrings(value: unknown, out: string[]): void {
   if (typeof value === "string") out.push(value);
   else if (Array.isArray(value)) for (const v of value) CollectStrings(v, out);
   else if (value !== null && typeof value === "object") for (const v of Object.values(value as Record<string, unknown>)) CollectStrings(v, out);
+}
+
+function CheckCardContainment(c: Collector, file: string, cards: StatCard[]): void {
+  CheckIdUnique(
+    c,
+    "card",
+    cards.flatMap((card) => (card.id === undefined ? [] : [card.id])),
+    file,
+  );
+  const parentOf = new Map<string, string>();
+  cards.forEach((card, i) => {
+    if (card.partOf === undefined) return;
+    if (card.id !== undefined && card.partOf === card.id) c.Error(file, `cards[${i}]: partOf points to the card itself (${card.id})`);
+    else if (!cards.some((other) => other.id === card.partOf)) c.Error(file, `cards[${i}]: partOf does not resolve to a card id: ${card.partOf}`);
+    else if (card.id !== undefined) parentOf.set(card.id, card.partOf);
+  });
+  for (const start of parentOf.keys()) {
+    const seen = new Set<string>([start]);
+    for (let at = parentOf.get(start); at !== undefined; at = parentOf.get(at)) {
+      if (at === start) {
+        c.Error(file, `cards: partOf forms a cycle through ${start}`);
+        break;
+      }
+      if (seen.has(at)) break;
+      seen.add(at);
+    }
+  }
 }
 
 function CheckDiagram(c: Collector, file: string, d: DiagramSpec, sourceIds: Set<string>, isFixture: boolean): void {
@@ -330,6 +371,7 @@ function CheckDiagram(c: Collector, file: string, d: DiagramSpec, sourceIds: Set
       for (const n of d.nodes) if (n.group !== undefined && !groupIds.has(n.group)) c.Error(file, `node ${n.id}: group does not resolve: ${n.group}`);
     } else if (d.nodes.some((n) => n.group !== undefined)) c.Error(file, "flowchart nodes cannot have a group (use an architecture diagram)");
   }
+  if (d.type === "statCards") CheckCardContainment(c, file, d.cards);
   if (d.type === "timeline") d.events.forEach((e, i) => !IsDateOrDateTime(e.date) && c.Error(file, `events[${i}]: date is not a valid date or offset date-time`));
 }
 
@@ -357,7 +399,12 @@ function CheckCorrections(c: Collector, issue: LoadedIssue, sourceIds: Set<strin
   });
 }
 
-function CheckReviewV2(c: Collector, r: ReviewRecord): void {
+/** True when a string looks like a URL or a file system path (not allowed in privateRecordNote). */
+function LooksLikeUrlOrPath(text: string): boolean {
+  return /:\/\/|\bwww\.|(^|\s)(~|\.{1,2})?\/[\w.-]|[A-Za-z]:\\|\\\\/.test(text);
+}
+
+function CheckReviewV2(c: Collector, r: ReviewRecord, rev: number, majorArticleIds: string[], allArticleIds: Set<string>): void {
   if (r.reviewerCount < 3) c.Error("Review.json", `reviewerCount is ${r.reviewerCount}; at least 3 independent review runs are required (fact-source, technical, reader)`);
   const roles = r.reviewRoles ?? [];
   for (const required of REQUIRED_REVIEW_ROLES) if (!roles.some((x) => x.role === required)) c.Error("Review.json", `missing required review role: ${required}`);
@@ -373,6 +420,7 @@ function CheckReviewV2(c: Collector, r: ReviewRecord): void {
   for (const role of roles) {
     if (role.decision !== "pass") c.Error("Review.json", `review role ${role.role} did not pass`);
     const majors = role.improvementPoints.filter((p) => p.severity === "major");
+    const listedMinors = role.improvementPoints.length - majors.length;
     if (role.majorCount !== majors.length) c.Error("Review.json", `review role ${role.role}: majorCount ${role.majorCount} does not match ${majors.length} major improvement point(s)`);
     for (const point of majors) {
       if (!point.addressed) {
@@ -380,7 +428,37 @@ function CheckReviewV2(c: Collector, r: ReviewRecord): void {
         c.Error("Review.json", `review role ${role.role}: major improvement point is not addressed (${point.target})`);
       }
     }
+    // minor counts: mandatory from rules revision 2, always consistent when given
+    if (rev >= 2 && (role.minorCount === undefined || role.minorOmittedCount === undefined)) c.Error("Review.json", `review role ${role.role}: minorCount and minorOmittedCount are required (rules revision 2)`);
+    if (role.minorCount !== undefined || role.minorOmittedCount !== undefined) {
+      const total = listedMinors + (role.minorOmittedCount ?? 0);
+      if (role.minorCount !== undefined && role.minorCount !== total) c.Error("Review.json", `review role ${role.role}: minorCount ${role.minorCount} does not equal ${listedMinors} listed minor point(s) plus minorOmittedCount ${role.minorOmittedCount ?? 0}`);
+      if (role.minorCount === undefined) c.Error("Review.json", `review role ${role.role}: minorOmittedCount needs minorCount`);
+    }
+    if (rev >= 2) {
+      for (const point of role.improvementPoints) {
+        if (!point.addressed && (point.reasonNotAddressed === undefined || point.reasonNotAddressed.trim().length < MIN_REASON_LENGTH)) c.Error("Review.json", `review role ${role.role}: unaddressed point needs reasonNotAddressed of at least ${MIN_REASON_LENGTH} characters (${point.target})`);
+      }
+    }
+    // comprehension checks (reader role)
+    if (role.comprehensionChecks !== undefined && role.role !== "reader") c.Error("Review.json", `review role ${role.role}: comprehensionChecks belong to the reader role only`);
+    if (role.role === "reader") {
+      const checks = role.comprehensionChecks ?? [];
+      if (rev >= 2 && majorArticleIds.length > 0 && role.comprehensionChecks === undefined) c.Error("Review.json", "reader role needs comprehensionChecks with one entry per major article (rules revision 2)");
+      CheckIdUnique(
+        c,
+        "comprehension check target",
+        checks.map((x) => x.target),
+        "Review.json",
+      );
+      for (const check of checks) {
+        if (!allArticleIds.has(check.target)) c.Error("Review.json", `comprehensionChecks target does not resolve to an article of this issue: ${check.target}`);
+        for (const key of ["whatIsNew", "differenceFromBefore", "uses"] as const) if (check[key].trim().length === 0) c.Error("Review.json", `comprehensionChecks ${check.target}: ${key} is blank`);
+      }
+      if (rev >= 2 && role.comprehensionChecks !== undefined) for (const id of majorArticleIds) if (!checks.some((x) => x.target === id)) c.Error("Review.json", `comprehensionChecks has no entry for major article ${id}`);
+    }
   }
+  if (r.privateRecordNote !== undefined && LooksLikeUrlOrPath(r.privateRecordNote)) c.Error("Review.json", "privateRecordNote must describe the private records in words, without paths or URLs");
   if (r.unresolvedMajorCount !== unaddressed) c.Error("Review.json", `unresolvedMajorCount ${r.unresolvedMajorCount} does not match ${unaddressed} unaddressed major point(s)`);
 }
 
@@ -420,7 +498,17 @@ function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, ctx: ValidationCon
     const v = meta[key];
     if (v !== undefined && ParseOffsetDateTime(v) === null) c.Error("Metadata.json", `${key} is not a valid offset date-time`);
   }
+  const rev = meta.rulesRevision ?? 1;
   const preparedMs = ParseOffsetDateTime(meta.preparedAt);
+  if (rev >= 2 && meta.finalCheckedAt === undefined) c.Error("Metadata.json", "finalCheckedAt is required (rules revision 2): record the last re-check of the sources after the period ended");
+  if (meta.finalCheckedAt !== undefined) {
+    const finalMs = ParseOffsetDateTime(meta.finalCheckedAt);
+    if (finalMs === null) c.Error("Metadata.json", "finalCheckedAt is not a valid offset date-time");
+    else {
+      if (finalMs < period.endMs) c.Error("Metadata.json", "finalCheckedAt is before the end of the period (the final re-check must happen after the period ended)");
+      if (preparedMs !== null && finalMs > preparedMs) c.Error("Metadata.json", "finalCheckedAt is later than preparedAt");
+    }
+  }
   if (preparedMs !== null && preparedMs < period.endMs) c.Error("Metadata.json", "preparedAt is before the end of the period (the issue cannot be prepared before its period ends)");
   const scheduledMs = ParseOffsetDateTime(meta.scheduledAt);
   if (mode === "forbid" && preparedMs !== null && scheduledMs !== null && preparedMs > scheduledMs) c.Warn("Metadata.json", "preparedAt is later than scheduledAt (the issue missed its publication target)");
@@ -500,7 +588,7 @@ function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, ctx: ValidationCon
     const headings = new Set(ExtractSectionHeadings(article.body));
     const required = version === 2 ? (a.importance === "brief" ? V2_BRIEF_ARTICLE_SECTIONS : V2_FULL_ARTICLE_SECTIONS) : a.importance === "brief" ? BRIEF_ARTICLE_SECTIONS : FULL_ARTICLE_SECTIONS;
     for (const section of required) if (!headings.has(section)) c.Error(file, `missing required section "## ${section}"`);
-    if (version === 2) CheckArticleV2(c, file, article, headings, { charts: chartIds, tables: tableIds, diagrams: diagramIds }, { charts: new Set(a.chartRefs), tables: new Set(a.tableRefs), diagrams: new Set(a.diagramRefs ?? []) });
+    if (version === 2) CheckArticleV2(c, file, article, headings, { charts: chartIds, tables: tableIds, diagrams: diagramIds }, { charts: new Set(a.chartRefs), tables: new Set(a.tableRefs), diagrams: new Set(a.diagramRefs ?? []) }, rev);
     const cited = CheckMarkdownBody(c, file, issue, article.body, sourceIds, new Set(a.sourceIds), accessMap, globalArticleIds, version === 2);
     if (cited.size === 0) c.Error(file, "article has no [S1]-style citations");
     for (const sid of a.sourceIds) if (!cited.has(sid)) c.Warn(file, `sourceId ${sid} is listed but never cited in the body`);
@@ -593,7 +681,14 @@ function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, ctx: ValidationCon
       if (r.decision !== "pass") c.Error("Review.json", "review decision is not pass");
       if (r.unresolvedMajorCount !== 0) c.Error("Review.json", `unresolvedMajorCount is ${r.unresolvedMajorCount}, must be 0`);
       if (version === 1 && r.reviewerCount < 2) c.Error("Review.json", `reviewerCount is ${r.reviewerCount}; at least 2 independent review runs are required`);
-      if (version === 2) CheckReviewV2(c, r);
+      if (version === 2)
+        CheckReviewV2(
+          c,
+          r,
+          rev,
+          meta.articles.filter((a) => a.importance === "major").map((a) => a.id),
+          new Set(articleIds),
+        );
       for (const check of r.checks) if (check.result !== "pass") c.Error("Review.json", `check failed: ${check.name}`);
       const reviewedMs = ParseOffsetDateTime(r.reviewedAt);
       if (reviewedMs === null) c.Error("Review.json", "reviewedAt is not a valid offset date-time");

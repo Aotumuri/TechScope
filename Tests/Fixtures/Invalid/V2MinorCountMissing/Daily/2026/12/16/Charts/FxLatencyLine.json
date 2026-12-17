@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "fx-latency-line",
+  "fixture": true,
+  "type": "line",
+  "title": "フィクト DB のクエリ遅延の推移（架空データ）",
+  "description": "架空のバージョン別の中央値遅延。実際の測定ではない。",
+  "altText": "バージョン 4.0 から 4.2 にかけて中央値遅延が 12.0 ms から 9.5 ms へ下がる折れ線グラフ（架空）。",
+  "conditions": "架空の合成ワークロード W1、単一ノード。",
+  "valueOrigin": "reported",
+  "x": { "key": "releasedOn", "label": "リリース日", "kind": "temporal" },
+  "y": { "key": "medianLatency", "label": "中央値遅延", "unit": "ms", "min": 0 },
+  "rows": [
+    { "releasedOn": "2026-06-01", "medianLatency": 12.0 },
+    { "releasedOn": "2026-09-01", "medianLatency": 10.8 },
+    { "releasedOn": "2026-12-16", "medianLatency": 9.5 }
+  ],
+  "sourceIds": ["S2"]
+}

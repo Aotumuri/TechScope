@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "target does not resolve to an article of this issue"
+}

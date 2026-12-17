@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "rulesRevision": 2,
+  "issueId": "daily-2026-12-17",
+  "edition": "daily",
+  "fixture": true,
+  "periodStart": "2026-12-17T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-18T00:00:00+09:00",
+  "scheduledAt": "2026-12-18T07:00:00+09:00",
+  "preparedAt": "2026-12-18T00:40:00+09:00",
+  "finalCheckedAt": "2026-12-17T23:00:00+09:00",
+  "title": "【架空】TechScope 日刊 2026-12-17（スキーマ v2 テスト用フィクスチャ）",
+  "summary": "架空データによるスキーマ v2 のテスト用日刊号。要約、用語集、図、訂正を含む。",
+  "articles": [
+    {
+      "id": "fx-20261217-fict-infer",
+      "path": "Articles/FictInferEngine.md",
+      "titleJa": "【架空】推論エンジン「フィクト・インファー 2.0」はキャッシュ共有で何を変えたか",
+      "originalTitle": "Fictional Infer 2.0 Announcement",
+      "category": "ai-ml",
+      "tags": [
+        "架空",
+        "推論",
+        "キャッシュ"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-17T10:00:00+09:00",
+      "announcedAt": "2026-12-17T10:00:00+09:00",
+      "datePrecision": "datetime",
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "発表元のブログの公開時刻（架空）。日本時間 10:00 に相当し、時刻付きで確認した。"
+      },
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "relatedArticleIds": [
+        "fx-20261216-fictdb-42"
+      ],
+      "chartRefs": [
+        "fx-infer-throughput"
+      ],
+      "tableRefs": [
+        "fx-infer-conditions"
+      ],
+      "diagramRefs": [
+        "fx-infer-before-after",
+        "fx-infer-pipeline",
+        "fx-infer-architecture",
+        "fx-infer-stats",
+        "fx-infer-investment"
+      ],
+      "correctionRefs": []
+    },
+    {
+      "id": "fx-20261217-fict-patch",
+      "path": "Articles/FictBrowserPatch.md",
+      "titleJa": "【架空】ブラウザの脆弱性 FICT-2026-0002 が修正された",
+      "originalTitle": "Fictional Browser Advisory FICT-2026-0002",
+      "category": "security",
+      "tags": [
+        "架空",
+        "脆弱性",
+        "ブラウザ"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-17T09:00:00+09:00",
+      "announcedAt": "2026-12-17T09:00:00+09:00",
+      "datePrecision": "datetime",
+      "timeBasis": {
+        "kind": "page-metadata",
+        "note": "勧告ページのメタデータにある公開時刻（架空）。"
+      },
+      "sourceIds": [
+        "S4",
+        "S5"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "fx-patch-timeline",
+        "fx-patch-example"
+      ],
+      "correctionRefs": []
+    },
+    {
+      "id": "fx-20261217-fict-board-chip",
+      "path": "Articles/FictBoardChip.md",
+      "titleJa": "【架空】「ゼロ・テスト」チップの独立測定が公表",
+      "category": "hardware",
+      "tags": [
+        "架空",
+        "半導体"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-17T18:00:00+09:00",
+      "announcedAt": "2026-12-17T18:00:00+09:00",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S6"
+      ],
+      "relatedArticleIds": [
+        "fx-20261216-fict-chip"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    }
+  ],
+  "corrections": [
+    {
+      "targetArticleId": "fx-20261216-fict-chip",
+      "kind": "supplement",
+      "date": "2026-12-18",
+      "summary": "第三者機関による独立測定が公表された。発表資料の性能値は参考情報という評価に、独立測定の存在を補足する。",
+      "reason": "掲載後に新しい根拠が公開されたため。",
+      "sourceIds": [
+        "S6"
+      ]
+    },
+    {
+      "targetArticleId": "fx-20261216-nova-one-eval",
+      "kind": "minor",
+      "date": "2026-12-18",
+      "summary": "評価報告書の正誤表で、遅延の単位表記が訂正された。結論は変わらない。",
+      "reason": "発表元が正誤表を出したため。",
+      "sourceIds": [
+        "S7"
+      ]
+    }
+  ],
+  "reviewRef": "Review.json"
+}

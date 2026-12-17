@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-17",
+  "fixture": true,
+  "reviewedAt": "2026-12-18T01:30:00+09:00",
+  "draftDigest": "sha256:b7eecdb63edf3bbc8471d962396ee238d9eedc033b0c75314ed43a8fa696e32e",
+  "reviewMethod": "架空のテスト用レビュー（3 役割）。実際の審査ではない。",
+  "summaryJa": "架空の審査結果。事実・出典、技術、読者の 3 役割がそれぞれ独立に確認し、指摘は修正済み。",
+  "checks": [
+    {
+      "name": "Facts and sources (fictional)",
+      "nameJa": "事実・出典の検証（架空）",
+      "result": "pass"
+    },
+    {
+      "name": "Technical interpretation, figures and rights (fictional)",
+      "nameJa": "技術的解釈・図表・権利の検証（架空）",
+      "result": "pass"
+    },
+    {
+      "name": "Reader review (fictional)",
+      "nameJa": "読者としての評価（架空）",
+      "result": "pass"
+    }
+  ],
+  "decision": "pass",
+  "unresolvedMajorCount": 0,
+  "reviewerCount": 3,
+  "reviewRoles": [
+    {
+      "role": "fact-source",
+      "reviewerRunId": "fixture-run-a",
+      "decision": "pass",
+      "majorCount": 0,
+      "minorCount": 2,
+      "minorOmittedCount": 2,
+      "summaryJa": "出典と数値に問題なし（架空）。",
+      "improvementPoints": []
+    },
+    {
+      "role": "technical",
+      "reviewerRunId": "fixture-run-b",
+      "decision": "pass",
+      "majorCount": 0,
+      "minorCount": 3,
+      "minorOmittedCount": 2,
+      "summaryJa": "比較条件の扱いは適切（架空）。",
+      "improvementPoints": [
+        {
+          "target": "fx-infer-throughput",
+          "severity": "minor",
+          "finding": "The chart title did not mention the independent source.",
+          "suggestion": "Say that the values come from the independent measurement.",
+          "findingJa": "図の題名に独立測定である旨がなかった。",
+          "suggestionJa": "独立測定の値であることを題名に入れる。",
+          "addressed": true
+        }
+      ]
+    },
+    {
+      "role": "reader",
+      "reviewerRunId": "fixture-run-c",
+      "decision": "pass",
+      "majorCount": 1,
+      "minorCount": 4,
+      "minorOmittedCount": 2,
+      "summaryJa": "専門外でも読める水準（架空）。",
+      "improvementPoints": [
+        {
+          "target": "fx-20261217-fict-infer",
+          "severity": "major",
+          "finding": "KV cache was used before it was explained.",
+          "suggestion": "Add a glossary entry and place the before/after figure right after the change section.",
+          "findingJa": "KV キャッシュが説明前に使われていた。",
+          "suggestionJa": "用語集に追加し、変化の節の直後に比較図を置く。",
+          "addressed": true
+        },
+        {
+          "target": "fx-infer-investment",
+          "severity": "minor",
+          "finding": "The unit note of the nested figure was easy to overlook.",
+          "suggestion": "Say in the note that the factory cost is included in the additional investment.",
+          "findingJa": "内数であることが注記だけでは見落としやすい。",
+          "suggestionJa": "注記で「追加投資に含まれる」と明記する。",
+          "addressed": true
+        },
+        {
+          "target": "fx-20261217-fict-board-chip",
+          "severity": "minor",
+          "finding": "The fixture would benefit from another independent measurement of the chip.",
+          "suggestion": "Add another independent measurement.",
+          "findingJa": "チップの独立測定がもう 1 件あるとよい。",
+          "suggestionJa": "独立測定を追加する。",
+          "addressed": false,
+          "reasonNotAddressed": "Out of scope: no further independent measurement exists yet (fictional); noted as a candidate for the next issue."
+        }
+      ]
+    }
+  ],
+  "privateRecordNote": "候補・採否記録と、公開しない軽微な指摘の詳細を、非公開の運営記録に保管している（架空）。"
+}

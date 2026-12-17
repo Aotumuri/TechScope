@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "fx-infer-investment",
+  "fixture": true,
+  "type": "statCards",
+  "title": "投資額の内訳（包含関係・架空）",
+  "description": "発表元が報告した架空の投資額。工場建設費は追加投資の一部であり、独立した金額ではない。",
+  "altText": "従来の投資 2 兆円、追加投資 5 兆円、追加投資に含まれる工場建設費 3 兆円のカード。工場建設費は追加投資の内数。",
+  "nature": "reported",
+  "sourceIds": [
+    "S1"
+  ],
+  "cards": [
+    {
+      "id": "before",
+      "label": "従来の投資",
+      "value": "2",
+      "unit": "兆円",
+      "note": "架空の既存計画",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "additional",
+      "label": "追加投資",
+      "value": "5",
+      "unit": "兆円",
+      "note": "従来の投資とは別枠の追加分",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "factory",
+      "partOf": "nowhere",
+      "label": "うち工場建設費",
+      "value": "3",
+      "unit": "兆円",
+      "note": "追加投資に含まれる。合計には足さない",
+      "sourceIds": [
+        "S1"
+      ]
+    }
+  ]
+}

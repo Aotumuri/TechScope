@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "issueId": "daily-2026-12-16",
+  "fixture": true,
+  "sources": [
+    { "id": "S1", "url": "https://example.com/fictional/nova-one-report", "title": "Fictional Nova One Evaluation Report", "publisher": "Fictional Labs (架空)", "kind": "primary", "announcedAt": "2026-12-16T10:00:00+09:00", "retrievedAt": "2026-12-17T00:20:00+09:00", "locator": "Section 4, Table 2", "license": "架空データ（権利なし）", "accessStatus": "read-full" },
+    { "id": "S2", "url": "https://example.com/fictional/fictdb-4.2-release-notes", "title": "Fictional DB 4.2 Release Notes", "publisher": "Fictional DB Project (架空)", "kind": "primary", "announcedAt": "2026-12-16", "retrievedAt": "2026-12-17T00:21:00+09:00", "locator": "Highlights", "accessStatus": "read-full" },
+    { "id": "S3", "url": "https://example.com/fictional/advisory-fict-2026-0001", "title": "Fictional Security Advisory FICT-2026-0001", "publisher": "Fictional CERT (架空)", "kind": "primary", "announcedAt": "2026-12-16T15:30:00+09:00", "retrievedAt": "2026-12-17T00:22:00+09:00", "locator": "Summary and Affected Versions", "accessStatus": "read-partial" },
+    { "id": "S4", "url": "https://example.com/fictional/zero-test-chip", "title": "Zero Test Chip Announcement", "publisher": "Fictional Semiconductor (架空)", "kind": "primary", "announcedAt": "2026-12-16T09:00:00+09:00", "retrievedAt": "2026-12-17T00:23:00+09:00", "locator": "Press release", "accessStatus": "read-full" },
+    { "id": "S5", "url": "https://example.com/fictional/draft-fict-07", "title": "Draft-Fict-07", "publisher": "Fictional Standards Body (架空)", "kind": "secondary", "announcedAt": "2026-12-16", "retrievedAt": "2026-12-17T00:24:00+09:00", "locator": "Abstract", "accessStatus": "read-partial" }
+  ]
+}

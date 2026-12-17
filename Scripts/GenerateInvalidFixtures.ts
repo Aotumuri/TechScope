@@ -111,6 +111,39 @@ const CASES: InvalidCase[] = [
   { name: "V2CorrectionTargetMissing", mode: "require", expected: "does not resolve to any known article", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => (v.corrections[0].targetArticleId = "fx-20990101-no-such-article")) },
   { name: "V2CorrectionTargetSameIssue", mode: "require", expected: "must point to articles of past issues", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => (v.corrections[0].targetArticleId = "fx-20261217-fict-patch")) },
   { name: "V2CorrectionWithoutSource", mode: "require", expected: "schema", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => (v.corrections[0].sourceIds = [])) },
+  { name: "V2FinalCheckedAtMissing", mode: "require", expected: "finalCheckedAt is required", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => delete v.finalCheckedAt) },
+  { name: "V2FinalCheckedAtBeforePeriodEnd", mode: "require", expected: "finalCheckedAt is before the end of the period", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => (v.finalCheckedAt = "2026-12-17T23:00:00+09:00")) },
+  { name: "V2FinalCheckedAtAfterPrepared", mode: "require", expected: "finalCheckedAt is later than preparedAt", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => (v.finalCheckedAt = "2026-12-18T01:00:00+09:00")) },
+  { name: "V2UnsupportedRulesRevision", mode: "require", expected: "schema", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => (v.rulesRevision = 3)) },
+  { name: "V2MissingTimeBasis", mode: "require", expected: "missing timeBasis", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => delete v.articles[0].timeBasis) },
+  { name: "V2TimeBasisInferenceWithDatetime", mode: "require", expected: "cannot support datePrecision datetime", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => (v.articles[0].timeBasis = { kind: "date-only-inference", note: "米国の日付から推定した。" })) },
+  {
+    name: "V2TimeBasisUnknownWithoutNote",
+    mode: "require",
+    expected: "needs a note that states the limitation",
+    issue: "dailyV2",
+    seal: true,
+    mutate: (r) =>
+      EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => {
+        v.articles[0].timeBasis = { kind: "unknown" };
+        v.articles[0].datePrecision = "date";
+        v.articles[0].eventAt = "2026-12-17";
+        v.articles[0].announcedAt = "2026-12-17";
+      }),
+  },
+  { name: "V2UndeclaredInlineLabel", mode: "require", expected: "inline claim label of kind independent-verification is not declared", issue: "dailyV2", seal: true, mutate: (r) => EditText(r, `${DAILY_V2}/Articles/FictBrowserPatch.md`, "## 限界・不確実性", "【独立評価】第三者による確認は見つかっていない。\n\n## 限界・不確実性") },
+  { name: "V2MinorCountMismatch", mode: "require", expected: "minorCount 7 does not equal", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, REVIEW_V2, (v) => (v.reviewRoles[2].minorCount = 7)) },
+  { name: "V2MinorCountMissing", mode: "require", expected: "minorCount and minorOmittedCount are required", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, REVIEW_V2, (v) => delete v.reviewRoles[0].minorCount) },
+  { name: "V2UnaddressedWithoutReason", mode: "require", expected: "unaddressed point needs reasonNotAddressed", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, REVIEW_V2, (v) => delete v.reviewRoles[2].improvementPoints[2].reasonNotAddressed) },
+  { name: "V2ComprehensionChecksMissing", mode: "require", expected: "reader role needs comprehensionChecks", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, REVIEW_V2, (v) => delete v.reviewRoles[2].comprehensionChecks) },
+  { name: "V2ComprehensionCheckMajorMissing", mode: "require", expected: "has no entry for major article fx-20261217-fict-infer", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, REVIEW_V2, (v) => (v.reviewRoles[2].comprehensionChecks = [])) },
+  { name: "V2ComprehensionCheckUnknownTarget", mode: "require", expected: "target does not resolve to an article of this issue", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, REVIEW_V2, (v) => (v.reviewRoles[2].comprehensionChecks[0].target = "fx-20261217-no-such-article")) },
+  { name: "V2PrivateRecordNoteWithUrl", mode: "require", expected: "privateRecordNote must describe", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, REVIEW_V2, (v) => (v.privateRecordNote = "候補記録は https://private.test/log にある")) },
+  { name: "V2CardPartOfCycle", mode: "require", expected: "partOf forms a cycle", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Diagrams/FxInferInvestment.json`, (v) => (v.cards[1].partOf = "factory")) },
+  { name: "V2CardPartOfUnknown", mode: "require", expected: "partOf does not resolve to a card id", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Diagrams/FxInferInvestment.json`, (v) => (v.cards[2].partOf = "nowhere")) },
+  { name: "V2CardPartOfSelf", mode: "require", expected: "partOf points to the card itself", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Diagrams/FxInferInvestment.json`, (v) => (v.cards[2].partOf = "factory")) },
+  { name: "V2CardDuplicateId", mode: "require", expected: "duplicate card id", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Diagrams/FxInferInvestment.json`, (v) => (v.cards[1].id = "before")) },
+  { name: "V2BidirectionalOnWrongType", mode: "require", expected: "schema", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Diagrams/FxInferInvestment.json`, (v) => (v.edges = [{ from: "a", to: "b", bidirectional: true }])) },
   {
     name: "V2DiagramsInV1Issue",
     mode: "require",

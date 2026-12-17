@@ -217,7 +217,7 @@ describe("schema version 2", () => {
   it("loads summary, glossary, claim kinds and diagrams for the UI", () => {
     const issue = LoadContentOrThrow(FIXTURES).find((i) => i.issueId === "daily-2026-12-17")!;
     expect(issue.metadata?.schemaVersion).toBe(2);
-    expect(issue.diagrams.map((d) => d.type).sort()).toEqual(["architecture", "beforeAfter", "beforeAfter", "flowchart", "statCards", "timeline"]);
+    expect(issue.diagrams.map((d) => d.type).sort()).toEqual(["architecture", "beforeAfter", "beforeAfter", "flowchart", "statCards", "statCards", "timeline"]);
     expect(issue.diagrams.find((d) => d.nature === "illustrative")?.id).toBe("fx-patch-example");
     const major = issue.articles[0]!;
     expect(major.summary).toContain("架空の推論エンジン");
@@ -281,5 +281,62 @@ describe("schema version 2", () => {
     const past = issues.find((i) => i.issueId === "daily-2026-12-16")!;
     expect(past.metadata?.schemaVersion).toBe(1);
     expect(past.metadata?.corrections).toBeUndefined();
+  });
+
+  describe("rules revision 2", () => {
+    const WithEditedIssue = (edit: (issueDir: string) => void): ReturnType<typeof ValidateContentRoot> => {
+      const dir = CopyFixtures();
+      edit(path.join(dir, "Daily", "2026", "12", "17"));
+      const report = ValidateContentRoot(dir, { fixtureMode: "require" });
+      fs.rmSync(dir, { recursive: true, force: true });
+      return report;
+    };
+    const EditJsonFile = (file: string, fn: (v: any) => void): void => {
+      const value = JSON.parse(fs.readFileSync(file, "utf8"));
+      fn(value);
+      fs.writeFileSync(file, JSON.stringify(value, null, 2));
+    };
+
+    it("loads the revision and the new fields from the fixture issue", () => {
+      const issue = LoadContentOrThrow(FIXTURES).find((i) => i.issueId === "daily-2026-12-17")!;
+      expect(issue.metadata?.rulesRevision).toBe(2);
+      expect(issue.metadata?.finalCheckedAt).toBe("2026-12-18T00:30:00+09:00");
+      expect(issue.articles[0]!.meta.timeBasis?.kind).toBe("timestamped-publication");
+      const reader = issue.review?.reviewRoles?.find((r) => r.role === "reader");
+      expect(reader?.comprehensionChecks?.[0]?.target).toBe("fx-20261217-fict-infer");
+      const architecture = issue.diagrams.find((d) => d.id === "fx-infer-architecture");
+      expect(architecture?.type === "architecture" && architecture.edges.some((e) => e.bidirectional === true)).toBe(true);
+      const nested = issue.diagrams.find((d) => d.id === "fx-infer-investment");
+      expect(nested?.type === "statCards" && nested.cards.find((c) => c.id === "factory")?.partOf).toBe("additional");
+    });
+
+    it("keeps revision 1 content valid: the stricter rules are gated on rulesRevision", () => {
+      const report = WithEditedIssue((dir) => {
+        EditJsonFile(path.join(dir, "Metadata.json"), (v) => {
+          delete v.rulesRevision;
+          delete v.finalCheckedAt;
+          for (const a of v.articles) delete a.timeBasis;
+        });
+        EditJsonFile(path.join(dir, "Review.json"), (v) => {
+          for (const role of v.reviewRoles) {
+            delete role.minorCount;
+            delete role.minorOmittedCount;
+            delete role.comprehensionChecks;
+            for (const p of role.improvementPoints) delete p.reasonNotAddressed;
+          }
+        });
+        const file = path.join(dir, "Articles", "FictBrowserPatch.md");
+        fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("## 限界・不確実性", "【独立評価】未宣言のラベル。\n\n## 限界・不確実性"));
+      });
+      expect(report.errors.filter((e) => !e.message.includes("draftDigest mismatch"))).toEqual([]);
+    });
+
+    it("lets an inline label satisfy a declared claim kind without its heading", () => {
+      const report = WithEditedIssue((dir) => {
+        const file = path.join(dir, "Articles", "FictBrowserPatch.md");
+        fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("## 発表元の主張\n\n", ""));
+      });
+      expect(report.errors.filter((e) => !e.message.includes("draftDigest mismatch"))).toEqual([]);
+    });
   });
 });

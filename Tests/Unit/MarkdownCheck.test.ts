@@ -1,6 +1,6 @@
 // Unit tests for Markdown analysis: citations, headings, link allow list, raw HTML and MDX rejection.
 import { describe, expect, it } from "vitest";
-import { ExtractCitations, ExtractFigureDirectives, ExtractLinks, ExtractSectionHeadings, FindMarkdownProblems, StripCode } from "../../Scripts/Lib/MarkdownCheck.ts";
+import { ExtractCitations, ExtractClaimLabels, ExtractFigureDirectives, ExtractLinks, ExtractSectionHeadings, FindMarkdownProblems, StripCode } from "../../Scripts/Lib/MarkdownCheck.ts";
 
 describe("Markdown extraction", () => {
   it("ignores code when extracting citations and headings", () => {
@@ -79,5 +79,16 @@ describe("figure directives (schema version 2)", () => {
     expect(FindMarkdownProblems("{{chart:a}}\n", { allowFigureDirectives: true })).toEqual([]);
     expect(FindMarkdownProblems("{{figure:a}}\n", { allowFigureDirectives: true })).toHaveLength(1);
     expect(FindMarkdownProblems("<b>x</b>\n", { allowFigureDirectives: true })).toHaveLength(1);
+  });
+});
+
+describe("inline claim labels (schema version 2)", () => {
+  it("finds labels at the start of paragraphs and list items only", () => {
+    const body = ["【発表元の主張】速くなったと述べる [S1]。", "", "文中の【独立評価】は数えない。", "", "- 【独立評価】第三者が測定した [S2]。", "1. 【TechScopeの考察】条件が違う。", "", "続きの行", "【発表元の主張】段落途中は数えない。", "", "```", "【独立評価】コード内", "```"].join("\n");
+    expect(ExtractClaimLabels(body)).toEqual([
+      { kind: "vendor-claim", line: 1 },
+      { kind: "independent-verification", line: 5 },
+      { kind: "analysis", line: 6 },
+    ]);
   });
 });

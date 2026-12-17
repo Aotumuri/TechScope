@@ -1,5 +1,6 @@
 {
   "schemaVersion": 2,
+  "rulesRevision": 2,
   "issueId": "daily-2026-12-17",
   "edition": "daily",
   "fixture": true,
@@ -7,6 +8,7 @@
   "periodEndExclusive": "2026-12-18T00:00:00+09:00",
   "scheduledAt": "2026-12-18T07:00:00+09:00",
   "preparedAt": "2026-12-18T00:40:00+09:00",
+  "finalCheckedAt": "2026-12-18T00:30:00+09:00",
   "title": "【架空】TechScope 日刊 2026-12-17（スキーマ v2 テスト用フィクスチャ）",
   "summary": "架空データによるスキーマ v2 のテスト用日刊号。要約、用語集、図、訂正を含む。",
   "articles": [
@@ -25,6 +27,10 @@
       "eventAt": "2026-12-17T10:00:00+09:00",
       "announcedAt": "2026-12-17T10:00:00+09:00",
       "datePrecision": "datetime",
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "発表元のブログの公開時刻（架空）。日本時間 10:00 に相当し、時刻付きで確認した。"
+      },
       "sourceIds": [
         "S1",
         "S2",
@@ -43,7 +49,8 @@
         "fx-infer-before-after",
         "fx-infer-pipeline",
         "fx-infer-architecture",
-        "fx-infer-stats"
+        "fx-infer-stats",
+        "fx-infer-investment"
       ],
       "correctionRefs": []
     },
@@ -62,6 +69,10 @@
       "eventAt": "2026-12-17T09:00:00+09:00",
       "announcedAt": "2026-12-17T09:00:00+09:00",
       "datePrecision": "datetime",
+      "timeBasis": {
+        "kind": "page-metadata",
+        "note": "勧告ページのメタデータにある公開時刻（架空）。"
+      },
       "sourceIds": [
         "S4",
         "S5"

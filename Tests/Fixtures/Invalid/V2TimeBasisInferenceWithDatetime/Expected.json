@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "cannot support datePrecision datetime"
+}

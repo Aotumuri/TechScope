@@ -79,6 +79,16 @@
       "items": {
         "$ref": "#/$defs/correction"
       }
+    },
+    "rulesRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2,
+      "description": "Editorial rules revision the issue was written under; 1 when absent. Revision 2 makes the stricter checks mandatory (finalCheckedAt, timeBasis, review minor counts, comprehension checks, inline claim label consistency)."
+    },
+    "finalCheckedAt": {
+      "$ref": "#/$defs/offsetDateTime",
+      "description": "Last re-check of the sources after the period ended; at rules revision 2 it is required and lies between periodEndExclusive and preparedAt."
     }
   },
   "allOf": [
@@ -252,6 +262,23 @@
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/stableId"
+          }
+        },
+        "timeBasis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "description": "How eventAt was established. Required for major and notable articles at rules revision 2.",
+          "properties": {
+            "kind": {
+              "enum": ["official-api", "page-metadata", "timestamped-publication", "secondary-report", "date-only-inference", "unknown"]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "pattern": "^[^<>]+$"
+            }
           }
         }
       }

@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "finalCheckedAt is required"
+}

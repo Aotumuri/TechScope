@@ -106,6 +106,10 @@
             "minLength": 1,
             "maxLength": 80,
             "pattern": "^[^<>]+$"
+          },
+          "bidirectional": {
+            "type": "boolean",
+            "description": "True for a two-way exchange between the two nodes (double-headed arrow)."
           }
         }
       }
@@ -174,6 +178,16 @@
         "additionalProperties": false,
         "required": ["label", "value"],
         "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,39}$",
+            "description": "Identifier unique within the diagram."
+          },
+          "partOf": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,39}$",
+            "description": "Id of the card whose quantity includes this one (containment, not an independent number)."
+          },
           "label": {
             "type": "string",
             "minLength": 1,

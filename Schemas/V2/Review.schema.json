@@ -102,6 +102,16 @@
             "minimum": 0,
             "description": "Number of improvementPoints with severity major raised by this role."
           },
+          "minorCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total minor findings raised by this role (listed plus omitted). Required at rules revision 2."
+          },
+          "minorOmittedCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minor findings not listed in improvementPoints; their details stay in the private operations record. Required at rules revision 2."
+          },
           "summaryJa": {
             "type": "string",
             "minLength": 1,
@@ -146,12 +156,55 @@
                 },
                 "addressed": {
                   "type": "boolean"
+                },
+                "reasonNotAddressed": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600,
+                  "description": "Why the point was not addressed; required when addressed is false at rules revision 2."
+                }
+              }
+            }
+          },
+          "comprehensionChecks": {
+            "type": "array",
+            "maxItems": 20,
+            "description": "Reader role only: one entry per major article, in the reader reviewer's own words.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["target", "whatIsNew", "differenceFromBefore", "uses"],
+              "properties": {
+                "target": {
+                  "$ref": "Issue.schema.json#/$defs/stableId"
+                },
+                "whatIsNew": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400
+                },
+                "differenceFromBefore": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400
+                },
+                "uses": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400
                 }
               }
             }
           }
         }
       }
+    },
+    "privateRecordNote": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[^<>\\n\\r]+$",
+      "description": "Which private operations records exist (candidate and adoption log, omitted minor findings). Describes them in words; never contains paths or URLs."
     }
   }
 }

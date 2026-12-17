@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "unaddressed point needs reasonNotAddressed"
+}

@@ -1,4 +1,6 @@
-// Markdown analysis for issue content: strips code, extracts headings/citations/links/figure directives and rejects raw HTML, MDX and dangerous links.
+// Markdown analysis for issue content: strips code, extracts headings/citations/links/figure directives/inline claim labels and rejects raw HTML, MDX and dangerous links.
+import { CLAIM_LABELS } from "./Types.ts";
+import type { ClaimKind } from "./Types.ts";
 
 /** A problem found in Markdown. */
 export interface MarkdownProblem {
@@ -31,6 +33,12 @@ export const CLAIM_KIND_HEADINGS: Readonly<Record<string, string>> = {
   "independent-verification": "独立した検証・反証",
   analysis: "TechScopeの考察",
 };
+
+/** An inline claim label found at the start of a paragraph or list item. */
+export interface ClaimLabel {
+  kind: ClaimKind;
+  line: number;
+}
 
 /** Kinds of figures that can be placed inline with a directive. */
 export type FigureKind = "chart" | "table" | "diagram";
@@ -88,6 +96,25 @@ export function ExtractSectionHeadings(body: string): string[] {
     const m = /^ {0,3}##\s+(.+?)\s*#*\s*$/.exec(line);
     if (m) result.push((m[1] as string).trim());
   }
+  return result;
+}
+
+/**
+ * Extracts inline claim labels (【発表元の主張】, 【独立評価】, 【TechScopeの考察】) that start a paragraph or a list item. Code is ignored.
+ *
+ * @param body - Markdown text.
+ * @returns The labels in order with their 1-based line numbers.
+ */
+export function ExtractClaimLabels(body: string): ClaimLabel[] {
+  const result: ClaimLabel[] = [];
+  const lines = StripCode(body);
+  lines.forEach((line, i) => {
+    const listItem = /^\s{0,6}(?:[-*+]|\d+[.)])\s+/.exec(line);
+    const startsParagraph = i === 0 || (lines[i - 1] as string).trim() === "";
+    if (!listItem && !startsParagraph) return;
+    const text = line.slice(listItem ? listItem[0].length : 0).trimStart();
+    for (const [prefix, kind] of Object.entries(CLAIM_LABELS)) if (text.startsWith(prefix)) result.push({ kind, line: i + 1 });
+  });
   return result;
 }
 

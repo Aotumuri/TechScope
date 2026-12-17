@@ -9,6 +9,16 @@ export type Importance = "major" | "notable" | "brief";
 /** Precision of an article's eventAt value. */
 export type DatePrecision = "datetime" | "date" | "unknown";
 
+/** Basis of an article's event time (schema version 2): how the date or time was established. */
+export type TimeBasisKind = "official-api" | "page-metadata" | "timestamped-publication" | "secondary-report" | "date-only-inference" | "unknown";
+
+/** How the event time of an article was established, with an optional note on limits and uncertainty (schema version 2). */
+export interface TimeBasis {
+  kind: TimeBasisKind;
+  /** Required (non-empty) when kind is date-only-inference or unknown at rules revision 2: states the limitation. */
+  note?: string;
+}
+
 /** Metadata of one article, as listed in Metadata.json. */
 export interface ArticleMetadata {
   id: string;
@@ -29,6 +39,8 @@ export interface ArticleMetadata {
   correctionRefs: string[];
   /** Schema version 2: diagrams of the issue that this article uses. Absent in version 1. */
   diagramRefs?: string[];
+  /** Schema version 2: how eventAt was established; required for major and notable articles from rules revision 2. */
+  timeBasis?: TimeBasis;
 }
 
 /** Schema version of an issue; every file of the issue carries the same value. */
@@ -50,6 +62,13 @@ export interface CorrectionEntry {
 
 /** Kinds of claims an article may separate into labeled sections (schema version 2). */
 export type ClaimKind = "vendor-claim" | "independent-verification" | "analysis";
+
+/** Inline claim label prefixes: the exact text at the start of a paragraph or list item and the claim kind each maps to. */
+export const CLAIM_LABELS: Readonly<Record<string, ClaimKind>> = {
+  "【発表元の主張】": "vendor-claim",
+  "【独立評価】": "independent-verification",
+  "【TechScopeの考察】": "analysis",
+};
 
 /** A term explained at its first use (schema version 2 front matter). */
 export interface GlossaryEntry {
@@ -81,6 +100,10 @@ export interface IssueMetadata {
   /** Schema version 2: corrections pointing to past articles; the past issue files stay untouched. */
   corrections?: CorrectionEntry[];
   reviewRef: "Review.json";
+  /** Schema version 2: editorial rules revision the issue was written under (default 1 when absent); revision 2 enables the stricter checks. */
+  rulesRevision?: number;
+  /** Schema version 2, required from rules revision 2: last re-check of the sources after the period ended (offset date-time, between periodEndExclusive and preparedAt). */
+  finalCheckedAt?: string;
 }
 
 /** One source entry of Sources.json. */
@@ -166,6 +189,17 @@ export interface ImprovementPoint {
   findingJa?: string;
   suggestionJa?: string;
   addressed: boolean;
+  /** Why the point was not addressed; required when addressed is false from rules revision 2. */
+  reasonNotAddressed?: string;
+}
+
+/** The reader reviewer's own-words check that one major article can be understood (schema version 2, rules revision 2). */
+export interface ComprehensionCheck {
+  /** Article id of a major article. */
+  target: string;
+  whatIsNew: string;
+  differenceFromBefore: string;
+  uses: string;
 }
 
 /** Result of one reviewer role (schema version 2). */
@@ -174,8 +208,14 @@ export interface ReviewRoleResult {
   reviewerRunId?: string;
   decision: "pass" | "fail";
   majorCount: number;
+  /** Total number of minor findings raised, listed or not; required from rules revision 2. */
+  minorCount?: number;
+  /** Minor findings that are not listed in improvementPoints (kept in the private operations record); required from rules revision 2. */
+  minorOmittedCount?: number;
   summaryJa?: string;
   improvementPoints: ImprovementPoint[];
+  /** Reader role only: one entry per major article, required from rules revision 2. */
+  comprehensionChecks?: ComprehensionCheck[];
 }
 
 /** Node of a flowchart or architecture diagram. */
@@ -193,6 +233,8 @@ export interface DiagramEdge {
   from: string;
   to: string;
   label?: string;
+  /** True for a two-way exchange: drawn double-headed. Flowchart and architecture only. */
+  bidirectional?: boolean;
 }
 
 /** One side of a before/after diagram. */
@@ -203,6 +245,10 @@ export interface DiagramSide {
 
 /** One card of a statCards diagram; value is a string so no number formatting is implied. */
 export interface StatCard {
+  /** Identifier unique within the diagram; lets other cards point to this one with partOf. */
+  id?: string;
+  /** Id of the card whose quantity contains this one (this value is included in that value, not an independent number). */
+  partOf?: string;
   label: string;
   value: string;
   unit?: string;
@@ -277,6 +323,8 @@ export interface ReviewRecord {
   summaryJa?: string;
   /** Schema version 2: the three mandatory reviewer roles. */
   reviewRoles?: ReviewRoleResult[];
+  /** Schema version 2: short description of the private records that exist (candidate log, omitted minor findings); no paths or URLs. */
+  privateRecordNote?: string;
 }
 
 /** A single validation or loading problem. */

@@ -3,7 +3,7 @@
   "issueId": "daily-2026-12-17",
   "fixture": true,
   "reviewedAt": "2026-12-18T01:30:00+09:00",
-  "draftDigest": "sha256:6489455b25c602e8bf7e15618fa11dbcbce3319be3d6bb4e00bc28ba089c8d0c",
+  "draftDigest": "sha256:b7eecdb63edf3bbc8471d962396ee238d9eedc033b0c75314ed43a8fa696e32e",
   "reviewMethod": "架空のテスト用レビュー（3 役割）。実際の審査ではない。",
   "summaryJa": "架空の審査結果。事実・出典、技術、読者の 3 役割がそれぞれ独立に確認し、指摘は修正済み。",
   "checks": [
@@ -32,6 +32,8 @@
       "reviewerRunId": "fixture-run-a",
       "decision": "pass",
       "majorCount": 0,
+      "minorCount": 2,
+      "minorOmittedCount": 2,
       "summaryJa": "出典と数値に問題なし（架空）。",
       "improvementPoints": []
     },
@@ -40,6 +42,8 @@
       "reviewerRunId": "fixture-run-b",
       "decision": "pass",
       "majorCount": 0,
+      "minorCount": 3,
+      "minorOmittedCount": 2,
       "summaryJa": "比較条件の扱いは適切（架空）。",
       "improvementPoints": [
         {
@@ -53,5 +57,6 @@
         }
       ]
     }
-  ]
+  ],
+  "privateRecordNote": "候補・採否記録と、公開しない軽微な指摘の詳細を、非公開の運営記録に保管している（架空）。"
 }

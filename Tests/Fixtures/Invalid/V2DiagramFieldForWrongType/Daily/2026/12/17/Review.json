@@ -3,7 +3,7 @@
   "issueId": "daily-2026-12-17",
   "fixture": true,
   "reviewedAt": "2026-12-18T01:30:00+09:00",
-  "draftDigest": "sha256:2edeb3a9b77ba68d62211e4c8b5c3c31ce00cc57032bc4de04ecd735682bd85b",
+  "draftDigest": "sha256:4fddde16e8202c8f8474aac25deb8ea2fc095fa31433d3f988fa66f316986047",
   "reviewMethod": "架空のテスト用レビュー（3 役割）。実際の審査ではない。",
   "summaryJa": "架空の審査結果。事実・出典、技術、読者の 3 役割がそれぞれ独立に確認し、指摘は修正済み。",
   "checks": [
@@ -32,6 +32,8 @@
       "reviewerRunId": "fixture-run-a",
       "decision": "pass",
       "majorCount": 0,
+      "minorCount": 2,
+      "minorOmittedCount": 2,
       "summaryJa": "出典と数値に問題なし（架空）。",
       "improvementPoints": []
     },
@@ -40,6 +42,8 @@
       "reviewerRunId": "fixture-run-b",
       "decision": "pass",
       "majorCount": 0,
+      "minorCount": 3,
+      "minorOmittedCount": 2,
       "summaryJa": "比較条件の扱いは適切（架空）。",
       "improvementPoints": [
         {
@@ -58,6 +62,8 @@
       "reviewerRunId": "fixture-run-c",
       "decision": "pass",
       "majorCount": 1,
+      "minorCount": 4,
+      "minorOmittedCount": 2,
       "summaryJa": "専門外でも読める水準（架空）。",
       "improvementPoints": [
         {
@@ -68,8 +74,36 @@
           "findingJa": "KV キャッシュが説明前に使われていた。",
           "suggestionJa": "用語集に追加し、変化の節の直後に比較図を置く。",
           "addressed": true
+        },
+        {
+          "target": "fx-infer-investment",
+          "severity": "minor",
+          "finding": "The unit note of the nested figure was easy to overlook.",
+          "suggestion": "Say in the note that the factory cost is included in the additional investment.",
+          "findingJa": "内数であることが注記だけでは見落としやすい。",
+          "suggestionJa": "注記で「追加投資に含まれる」と明記する。",
+          "addressed": true
+        },
+        {
+          "target": "fx-20261217-fict-board-chip",
+          "severity": "minor",
+          "finding": "The fixture would benefit from another independent measurement of the chip.",
+          "suggestion": "Add another independent measurement.",
+          "findingJa": "チップの独立測定がもう 1 件あるとよい。",
+          "suggestionJa": "独立測定を追加する。",
+          "addressed": false,
+          "reasonNotAddressed": "Out of scope: no further independent measurement exists yet (fictional); noted as a candidate for the next issue."
+        }
+      ],
+      "comprehensionChecks": [
+        {
+          "target": "fx-20261217-fict-infer",
+          "whatIsNew": "リクエスト間で KV キャッシュを共有し、前置き文が同じなら計算済みの部分を再利用するようになった。",
+          "differenceFromBefore": "1.0 ではリクエストごとにキャッシュを持ち、同じ前置き文でも毎回計算していた。",
+          "uses": "同じ指示文を多くの人が使う社内の質問応答などで、応答の速さと処理量の向上を期待できる。"
         }
       ]
     }
-  ]
+  ],
+  "privateRecordNote": "候補・採否記録と、公開しない軽微な指摘の詳細を、非公開の運営記録に保管している（架空）。"
 }

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "id": "fx-infer-throughput",
+  "fixture": true,
+  "type": "bar",
+  "title": "独立測定のスループット比較（架空データ）",
+  "description": "同一条件で測定された 2 バージョンのスループット。架空の値であり実際の性能ではない。",
+  "altText": "Infer 2.0 が 1240 tokens/s、Infer 1.0 が 820 tokens/s の棒グラフ（架空）。",
+  "conditions": "第三者機関の同一ハードウェア、バッチサイズ 32、同一プロンプト集合。発表元の自己測定値とは比較しない。",
+  "valueOrigin": "reported",
+  "nature": "reported",
+  "x": { "key": "engine", "label": "エンジン", "kind": "category" },
+  "y": { "key": "tokensPerSec", "label": "スループット", "unit": "tokens/s", "min": 0 },
+  "tableRef": "fx-infer-conditions",
+  "sourceIds": ["S3"]
+}

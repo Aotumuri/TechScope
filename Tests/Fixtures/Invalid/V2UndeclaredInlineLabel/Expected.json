@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "inline claim label of kind independent-verification is not declared"
+}

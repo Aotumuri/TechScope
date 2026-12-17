@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "partOf does not resolve to a card id"
+}
