@@ -74,7 +74,7 @@ export function BuildVegaLiteSpec(chart: ChartSpec, rows: ChartRow[]): VegaLiteS
   if (chart.type !== "bar" && chart.y.min === undefined) scale.zero = false;
 
   const encoding: Record<string, unknown> = {
-    x: { field: xKey, type: xType, title: xTitle, ...(xType === "nominal" ? { sort: null, axis: { labelAngle: 0, labelLimit: 140 } } : {}) },
+    x: { field: xKey, type: xType, title: xTitle, ...(xType === "nominal" ? { sort: null, axis: { labelAngle: -35, labelAlign: "right", labelBaseline: "middle", labelLimit: 160 } } : {}) },
     y: { field: yKey, type: "quantitative", title: yTitle, scale },
     tooltip: [{ field: xKey, type: xType, title: chart.x.label }, { field: yKey, type: "quantitative", title: AxisTitle(chart.y.label, chart.y.unit) }, ...(seriesKey ? [{ field: seriesKey, type: "nominal", title: seriesKey }] : [])],
   };
