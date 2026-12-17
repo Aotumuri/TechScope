@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "issueId": "daily-2026-12-16",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.pennylane.ai/blog/2026/12/pennylane2-release-2.0.0b1",
+      "title": "Introducing PennyLane 2.0: The next generation of quantum software for utility-scale FTQC",
+      "publisher": "PennyLane (Xanadu)",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T14:46:40+09:00",
+      "locator": "What is PennyLane 2.0? / resource profiling sections; 配信時刻は2026-12-16 12:00 GMT（日本時間21:00）と確認",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S2",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "publisher": "Google",
+      "kind": "primary",
+      "announcedAt": "2026-12-15",
+      "retrievedAt": "2026-12-17T14:45:20+09:00",
+      "locator": "Faster and more accurate / Start building today; 発表時刻は二次情報で2026-12-15夕方〜夜UTC（日本時間12月16日）と確認",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S3",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "title": "Lyria 4: AI music generation and co-production",
+      "publisher": "Google DeepMind",
+      "kind": "primary",
+      "announcedAt": "2026-12-15",
+      "retrievedAt": "2026-12-17T14:45:55+09:00",
+      "locator": "A song plan before the first note / Availability; 発表時刻は二次情報で2026-12-15T18:00Z（日本時間12月16日03:00）と確認",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S4",
+      "url": "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai",
+      "title": "Introducing Unity Ontology: the open, governed context layer for enterprise AI",
+      "publisher": "Databricks",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T14:47:15+09:00",
+      "locator": "Open standards and open source sections; ページのメタデータで2026-12-16T13:30Z（日本時間22:30）と確認",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S5",
+      "url": "https://huggingface.co/blog/diffusersjs",
+      "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+      "publisher": "Hugging Face",
+      "kind": "primary",
+      "announcedAt": "2026-12-15",
+      "retrievedAt": "2026-12-17T14:46:05+09:00",
+      "locator": "TL;DR / What you can build table; 発表時刻は二次情報で2026-12-15 17:33〜18:05 UTC頃（日本時間12月16日）と確認",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S6",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+      "title": "Release v1.2.0 · ggml-org/llama.cpp",
+      "publisher": "ggml-org",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T14:51:00+09:00",
+      "locator": "Overview / API changes / Core changes; 公開時刻は2026-12-16 10:52 UTC（日本時間19:52）と確認",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S7",
+      "url": "https://canadianbusinesstoday.com/article/962943677-xanadu-accelerates-its-path-to-utility-scale-with-a-major-upgrade-to-pennylane-its-open-source-quantum-software-development-platform",
+      "title": "Xanadu Accelerates Its Path to Utility Scale with a Major Upgrade to PennyLane (GlobeNewswire syndication)",
+      "publisher": "Canadian Business Today (GlobeNewswire)",
+      "kind": "secondary",
+      "announcedAt": "2026-12-16T21:00:00+09:00",
+      "retrievedAt": "2026-12-17T15:52:00+09:00",
+      "locator": "S1の発表時刻確認用: December 16, 2026, 12:00 GMTと明記",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S8",
+      "url": "https://9to5google.com/2026/12/15/lyria-4-music/",
+      "title": "Google's new Lyria 4 lets you start a song with hummed melody",
+      "publisher": "9to5Google",
+      "kind": "secondary",
+      "announcedAt": "2026-12-16T03:00:00+09:00",
+      "retrievedAt": "2026-12-17T15:52:00+09:00",
+      "locator": "S3の発表時刻確認用: Published 2026-12-15T18:00:00Z",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S9",
+      "url": "https://rubric.hrih.si/editions/2026-12-16/129/",
+      "title": "Diffusers.js: local image, video and music generation in your browser (Rubric edition 2026-12-16)",
+      "publisher": "Rubric",
+      "kind": "secondary",
+      "announcedAt": "2026-12-16T03:05:00+09:00",
+      "retrievedAt": "2026-12-17T14:53:00+09:00",
+      "locator": "S5の発表時刻確認用: GitHub published 15 Dec 2026, 18:05 UTCと明記",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S10",
+      "url": "https://onthewire.ai/article/google-releases-gemini-decision-2-saying-it-ties-for-the-top-spot-on-artificial-",
+      "title": "Google releases Gemini Decision 2 (On The Wire)",
+      "publisher": "On The Wire",
+      "kind": "secondary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T14:53:00+09:00",
+      "locator": "S2が日本時間2026-12-16に対象期間内として報じられたことの確認用",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S11",
+      "url": "https://fosswire.org/news/llamacpp-v120-adds-nemotron-35-decision-8b-cohere-transcribe",
+      "title": "llama.cpp v1.2.0 adds Nemotron 3.5 Decision 8B, Cohere Transcribe 2.0 and a reworked MoE cache",
+      "publisher": "FOSS Wire",
+      "kind": "secondary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-17T14:51:00+09:00",
+      "locator": "S6の公開日確認用: December 16, 2026と明記、公式リリースへのリンクあり",
+      "accessStatus": "read-full"
+    }
+  ]
+}

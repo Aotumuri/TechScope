@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "diffusers-download-sizes",
+  "type": "bar",
+  "title": "Diffusers.js初期対応モデルのダウンロード量",
+  "description": "既定リポジトリの初回ダウンロード量。形式・量子化がモデルごとに異なる。",
+  "altText": "8モデル分のダウンロード量の棒グラフ。最小はDreamLiteの3.6GB、最大はFLUX.3 Kleinの13.1GB。",
+  "x": {
+    "key": "model",
+    "label": "モデル",
+    "kind": "category"
+  },
+  "y": {
+    "key": "downloadGb",
+    "label": "ダウンロード量",
+    "unit": "GB",
+    "min": 0
+  },
+  "valueOrigin": "reported",
+  "conditions": "公式発表の表の既定リポジトリ・形式における値。モデル、形式、量子化が異なるため性能比較ではない。",
+  "tableRef": "diffusers-models",
+  "sourceIds": [
+    "S5"
+  ]
+}

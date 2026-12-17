@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "issueId": "daily-2026-12-16",
+  "edition": "daily",
+  "periodStart": "2026-12-16T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-17T00:00:00+09:00",
+  "scheduledAt": "2026-12-17T07:00:00+09:00",
+  "preparedAt": "2026-12-17T14:52:39+09:00",
+  "title": "TechScope 日刊 2026-12-16",
+  "summary": "PennyLane 2.0のオープンベータ、Gemini Decision 2、Lyria 4、Unity Ontology、Diffusers.js、llama.cpp v1.2.0を取り上げる。",
+  "articles": [
+    {
+      "id": "pennylane-2-open-beta",
+      "path": "Articles/PennyLane2.md",
+      "titleJa": "PennyLane 2.0がオープンベータに、誤り耐性量子計算向けに資源推定とコンパイルを統合",
+      "category": "software-oss",
+      "tags": [
+        "quantum",
+        "pennylane",
+        "ftqc",
+        "oss"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S1"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Introducing PennyLane 2.0: The next generation of quantum software for utility-scale FTQC"
+    },
+    {
+      "id": "gemini-decision-2",
+      "path": "Articles/GeminiDecision2.md",
+      "titleJa": "Google、判定特化モデルGemini Decision 2を公開",
+      "category": "ai-ml",
+      "tags": [
+        "google",
+        "gemini",
+        "decision-model",
+        "api"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S2"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Gemini Decision 2: A frontier decision model"
+    },
+    {
+      "id": "lyria-4-music-model",
+      "path": "Articles/Lyria4.md",
+      "titleJa": "Google DeepMind、編集可能な音楽生成モデルLyria 4を公開",
+      "category": "ai-ml",
+      "tags": [
+        "google",
+        "music-generation",
+        "lyria"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S3"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Lyria 4: AI music generation and co-production"
+    },
+    {
+      "id": "databricks-unity-ontology",
+      "path": "Articles/UnityOntology.md",
+      "titleJa": "Databricks、企業コンテキスト層Unity Ontologyを発表し初期実装をオープンソース化",
+      "category": "software-oss",
+      "tags": [
+        "databricks",
+        "ontology",
+        "mcp",
+        "oss"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S4"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Introducing Unity Ontology: the open, governed context layer for enterprise AI"
+    },
+    {
+      "id": "diffusers-js-preview",
+      "path": "Articles/DiffusersJs.md",
+      "titleJa": "Hugging Face、ブラウザ内で拡散モデルを動かすDiffusers.jsをプレビュー公開",
+      "category": "software-oss",
+      "tags": [
+        "hugging-face",
+        "webgpu",
+        "diffusion",
+        "oss"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S5"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [
+        "diffusers-download-sizes"
+      ],
+      "tableRefs": [
+        "diffusers-models"
+      ],
+      "correctionRefs": [],
+      "originalTitle": "Introducing Diffusers.js: local image, video and music generation in your browser"
+    },
+    {
+      "id": "llama-cpp-v1-2-0",
+      "path": "Articles/LlamaCpp120.md",
+      "titleJa": "llama.cpp v1.2.0、MoEキャッシュ改修とサーバーのサービスモードを追加",
+      "category": "software-oss",
+      "tags": [
+        "llama.cpp",
+        "ggml",
+        "local-inference",
+        "oss"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S6"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Release v1.2.0 · ggml-org/llama.cpp"
+    }
+  ],
+  "reviewRef": "Review.json"
+}

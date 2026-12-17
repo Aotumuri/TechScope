@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "issueId": "daily-2026-12-16",
+  "reviewedAt": "2026-12-17T15:53:06+09:00",
+  "draftDigest": "sha256:b31b6d1e92ce2ed8f91e8a22e08cc60def14b149372d7e3428a4f948cec054f6",
+  "reviewMethod": "Two independent AI review runs (facts/sources; technical interpretation/charts/licenses), each re-opening primary sources; fixes re-reviewed by both tracks. A further independent re-review checked retrievedAt corrections and secondary sources S7-S11 added before publication. AI review is not human verification.",
+  "checks": [
+    {
+      "name": "facts-and-sources",
+      "result": "pass"
+    },
+    {
+      "name": "technical-charts-licenses",
+      "result": "pass"
+    }
+  ],
+  "decision": "pass",
+  "unresolvedMajorCount": 0,
+  "reviewerCount": 2
+}

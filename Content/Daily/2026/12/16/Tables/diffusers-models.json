@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "diffusers-models",
+  "title": "Diffusers.js初期対応モデルのダウンロード量とライセンス",
+  "description": "公式発表の表に載る既定リポジトリのダウンロード量とライセンス。モデルごとに形式と条件が異なるため、量の大小は性能の順位ではない。",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデル",
+      "type": "string"
+    },
+    {
+      "key": "downloadGb",
+      "label": "ダウンロード量",
+      "type": "number",
+      "unit": "GB"
+    },
+    {
+      "key": "license",
+      "label": "ライセンス",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "model": "DreamLite",
+      "downloadGb": 3.6,
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "model": "Bonsai Image",
+      "downloadGb": 3.9,
+      "license": "Apache 2.0"
+    },
+    {
+      "model": "Kandinsky ImageSR 2.0",
+      "downloadGb": 4.4,
+      "license": "MIT"
+    },
+    {
+      "model": "Wan 2.1 1.3B",
+      "downloadGb": 6.7,
+      "license": "Apache 2.0"
+    },
+    {
+      "model": "Qwen-Image 2.1",
+      "downloadGb": 9.3,
+      "license": "Qwen research"
+    },
+    {
+      "model": "Ideogram 4.6",
+      "downloadGb": 9.7,
+      "license": "Non-commercial (gated)"
+    },
+    {
+      "model": "ACE-Step 1.5 XL Turbo",
+      "downloadGb": 10.8,
+      "license": "MIT"
+    },
+    {
+      "model": "FLUX.3 Klein",
+      "downloadGb": 13.1,
+      "license": "FLUX Kommunity License"
+    }
+  ],
+  "sort": {
+    "key": "downloadGb",
+    "direction": "asc"
+  },
+  "sourceIds": [
+    "S5"
+  ]
+}
