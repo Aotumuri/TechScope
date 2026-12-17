@@ -29,6 +29,15 @@ pnpm test:e2e         # builds both, serves under /TechScope/, runs Playwright
 
 `pnpm serve:fixtures` / `pnpm serve` serve `dist-fixtures/` / `dist/` at `http://127.0.0.1:4331/TechScope/` / `4321/TechScope/` the way GitHub Pages does. E2E needs a Chromium: Playwright's own (`pnpm exec playwright install chromium`) or `PW_CHROMIUM_EXECUTABLE=/path/to/chrome`.
 
+## Publishing through the GitHub connector
+
+When the editorial environment cannot `git push` (no Git credentials) but has a GitHub connector with write access, one issue may be published as a single commit through the connector. Local hooks and `pnpm publish:issue` are bypassed in that case, so CI is the gate:
+
+1. Prepare and independently review the issue in a private directory. Seal the review with `pnpm exec tsx Scripts/SealReview.ts <issue directory>` as the very last step, then run `pnpm validate --content <parent directory>` (against a clone of this repository, so the latest schemas apply).
+2. Make exactly one commit on `main` that adds every file of the issue directory under `Content/` and nothing else. Subject `news: publish daily YYYY-MM-DD` or `news: publish weekly YYYY-Www`, followed by a blank line and the `Co-Authored-By` trailer from `.claude/settings.json`. Never write to other branches or other paths, and never retry by committing the same issue again.
+3. `Verify` and `Deploy` run on the push. `pnpm check-commits` rejects a commit without the trailer, a publication commit that touches anything but the new issue directory (or modifies or deletes files), and any non-news commit that changes `Content/`. A failed deploy is re-run, not recommitted.
+4. If CI rejects the commit, the editor stops and reports; a human decides whether to repair or revert. Do not rewrite history.
+
 ## Pre-production Muse trial (Phase 4)
 
 Run entirely privately; do not commit trial output to `Content/`.

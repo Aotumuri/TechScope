@@ -8,6 +8,7 @@
 
 ### Commands
 
+- Commit scope: CI (`pnpm check-commits`) rejects `Content/` changes outside `news: publish` (add-only, one issue) and `fix: correct material error in <id>` commits.
 - Verify: `pnpm typecheck && pnpm test && pnpm validate`; build: `pnpm build` (real content, may be empty) and `pnpm build:fixtures` (fictional demo, `dist-fixtures/`).
 - E2E: `pnpm test:e2e` (Playwright; builds both sites, serves them with `Tests/E2E/StaticServer.ts` under `/TechScope/`). One spec: `pnpm exec playwright test --project=desktop Tests/E2E/Search.spec.ts`. Needs Chromium: set `PW_CHROMIUM_EXECUTABLE` if Playwright's own build is not installed.
 - Unit test one file: `pnpm vitest run Tests/Unit/SiteLib.test.ts`. Screenshots go to `SHOTS_DIR` (default `/tmp/shots`).

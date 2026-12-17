@@ -29,6 +29,15 @@ pnpm test:e2e         # 両方をビルドし /TechScope/ 配下で配信して 
 
 `pnpm serve:fixtures` / `pnpm serve` は `dist-fixtures/` / `dist/` を GitHub Pages と同様に `http://127.0.0.1:4331/TechScope/` / `4321/TechScope/` で配信します。E2E には Chromium が必要です（`pnpm exec playwright install chromium` または `PW_CHROMIUM_EXECUTABLE=/path/to/chrome`）。
 
+## GitHubコネクタ経由の発行
+
+編集環境が `git push` できない（Git認証がない）が、書き込み可能なGitHubコネクタがある場合は、コネクタで1号を1コミットとして発行できます。この場合、ローカルhookと `pnpm publish:issue` を通らないため、CIが関所になります。
+
+1. 非公開ディレクトリで作成し、独立審査を行います。最後に `pnpm exec tsx Scripts/SealReview.ts <号のディレクトリ>` でダイジェストを確定し、このリポジトリのクローンで `pnpm validate --content <親ディレクトリ>` を通します（最新のスキーマで検証するため）。
+2. `main` に、`Content/` 配下の号ディレクトリの全ファイルを追加するだけの1コミットを作ります。件名は `news: publish daily YYYY-MM-DD` または `news: publish weekly YYYY-Www`、空行のあと `.claude/settings.json` の `Co-Authored-By` トレーラーを付けます。他のブランチ・他のパスには書かず、同じ号を再コミットして再試行しません。
+3. pushで `Verify` と `Deploy` が動きます。`pnpm check-commits` は、トレーラー欠落、新規の号ディレクトリ以外に触れる（または既存ファイルの変更・削除を含む）発行コミット、`Content/` を変更する非ニュースのコミットを拒否します。デプロイ失敗は再コミットではなく再実行します。
+4. CIが拒否した場合、編集側は止まって報告し、修復か取り消しは人が判断します。履歴の書き換えはしません。
+
 ## 本番前のMuse試験運用（Phase 4）
 
 すべて非公開で行い、試験結果を `Content/` にコミットしません。
