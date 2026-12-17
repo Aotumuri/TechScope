@@ -57,7 +57,13 @@ export function CheckCommitScope(subject: string, changes: ChangedPath[]): strin
   if (ParseIssueId(issueId) === null) return [`invalid issue ID in subject: ${issueId}`];
   const dir = `${CONTENT_PREFIX}${GetIssueRelativeDir(issueId)}/`;
   const outside = changes.filter((c) => !c.path.startsWith(dir));
-  if (outside.length > 0) problems.push(`commit changes files outside ${dir}: ${outside.slice(0, 3).map((c) => c.path).join(", ")}`);
+  if (outside.length > 0)
+    problems.push(
+      `commit changes files outside ${dir}: ${outside
+        .slice(0, 3)
+        .map((c) => c.path)
+        .join(", ")}`,
+    );
   if (changes.length === 0) problems.push("commit changes no files");
 
   if (publishId !== null) {

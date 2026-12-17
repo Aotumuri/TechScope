@@ -25,7 +25,12 @@ describe("CheckCommitScope", () => {
 
   it("rejects publication commits that modify, delete or omit required files", () => {
     expect(CheckCommitScope("news: publish daily 2026-12-16", [{ status: "M", path: DIR + "Index.md" }])).not.toEqual([]);
-    expect(CheckCommitScope("news: publish daily 2026-12-16", ISSUE_FILES.filter((f) => !f.path.endsWith("Review.json")))).toEqual(["publication commit does not add Review.json"]);
+    expect(
+      CheckCommitScope(
+        "news: publish daily 2026-12-16",
+        ISSUE_FILES.filter((f) => !f.path.endsWith("Review.json")),
+      ),
+    ).toEqual(["publication commit does not add Review.json"]);
   });
 
   it("allows corrections of the named issue only, without deletions", () => {
