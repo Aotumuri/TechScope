@@ -42,6 +42,12 @@ Minor corrections and supplements (new evidence, a follow-up that changes how an
 - The site computes backlinks at build time and shows a notice on the past article's page (reason, summary, date, link to the issue that carries it). The past issue's files, digest and review stay unchanged.
 - The new issue should also say the correction in an article or in `Index.md` when readers benefit; `corrections[]` is the machine-readable record.
 
+## Deciding between a supplement or minor correction and a material fix
+
+Ask: would the corrected fact have changed what a reasonable reader decides or concludes? If yes, it is material (`fix:` commit). If the error is a likely-wrong statement of fact that does not change the reader's judgement, or if new evidence merely adds to the story, it goes into `corrections[]` of the next issue (`minor` for a wrong detail, `supplement` for new or newly readable information). Wording or comparison-only improvements (a clearer phrasing, a better comparison form, a nicer figure) never rewrite a published article; if they matter, an improved treatment appears in a later issue.
+
+Worked example (a pattern, not a verdict on any real case): an article says an independent evaluator "publishes no error margin", and after publication the evaluator's page is found to show a ± value. The editor reads the page, records the retrieval time and compares. If the statement was wrong and the corrected fact would not change the reader's judgement of the result, add a `corrections[]` entry in the next issue (`minor`, or `supplement` if the new content adds the margin, sample size and cost) citing the evaluator's page. If the error leads to a different conclusion (for example the article ranked results or called a gap meaningful because of the missing margin), treat it as material and use the `fix:` commit. The project owner decides in doubtful cases. Whether the page showed the ± at the time of publication is often unknowable; say so instead of asserting it.
+
 ## Material errors: an extra fix commit
 
 A material error may get one extraordinary commit: `fix: correct material error in <ID>` (the issue ID, for example `daily-2026-12-16`, or the weekly ID), with the required `Co-Authored-By` trailer, as a normal fast-forward push. It modifies only that issue. Never force push or rewrite history. CI (`pnpm check-commits`) allows `Content/` changes outside `news: publish` only in such commits.

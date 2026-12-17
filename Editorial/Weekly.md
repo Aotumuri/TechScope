@@ -13,7 +13,8 @@ Rules for the TechScope weekly issue. English only; articles are Japanese. Bindi
 - The weekly issue is not a copy of the dailies. Run an independent research pass from primary sources; do not start from the daily article list.
 - Re-evaluate the dailies of the week: look for important items that were missed, counter-evidence, corrections, and relations between several developments.
 - Include: important items, technical analysis, a summary by field, and "next week's watch points". Predictions must be labelled as predictions and kept apart from facts.
-- Cover every field (AI/ML, computer science, software/OSS, semiconductors, hardware, security, networking) in the independent pass and keep the private candidate and adopt/reject record per field, as for dailies. Do not force a count per field.
+- Cover every field (AI/ML, computer science fundamentals and papers, software/OSS, programming languages, semiconductors, hardware, security, networking) in the independent pass and keep the private candidate and adopt/reject record per field, as for dailies (that record is reviewed independently, see `Editorial/Review.md`). Choose by technical importance, not by scale or fame. Do not force a count per field.
+- Set `rulesRevision: 2` and `finalCheckedAt` (the last re-check after the week ended) as for dailies, record `timeBasis` for major and notable articles, and apply the research-depth, structure, language, figure and reader-need rules of `Editorial/Daily.md` unchanged. If a primary source that was blocked during the week became readable, say what it adds.
 - Weekly articles add understanding: connect developments, explain what changed over the week and why, and use figures (timelines, comparison tables, before/after) where they help.
 
 ## References to dailies

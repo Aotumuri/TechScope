@@ -24,7 +24,7 @@ Technical review:
 
 - Technical interpretation, comparisons, charts, tables and diagrams: units, ranges, conditions, no invented values, no unfair ranking, illustrative/conceptual figures labeled as such.
 
-Reader review (mandatory). Check, and give grounded findings for each:
+Reader review (mandatory). The reader reviewer must be able to state, in their own words and for every major article, what is new, how it differs from before, and what it can be used for. These statements are recorded in `reviewRoles[reader].comprehensionChecks[]` (`target` = article id, `whatIsNew`, `differenceFromBefore`, `uses`). The existence of headings or figures is not a pass condition. Check, and give grounded findings for each:
 
 - Can a reader who is not a specialist in this subfield understand the article?
 - Is the difference from before clear?
@@ -38,7 +38,11 @@ Reader review (mandatory). Check, and give grounded findings for each:
 
 ## Findings, not just a verdict
 
-- Every reviewer returns concrete improvement points: `target` (article, figure or file), `severity` (`major` or `minor`), `finding`, `suggestion`, and whether it was `addressed`. A bare pass or fail is not a review.
+- Every reviewer returns concrete improvement points: `target` (article, figure or file), `severity` (`major` or `minor`), `finding` (the problem), `suggestion`, whether it was `addressed`, and, when it was not, `reasonNotAddressed`. A bare pass or fail is not a review. Minor findings count as much as major ones: they are recorded, not only counted.
+- Public `Review.json` need not list every minor finding. Each role records `minorCount` (all minor findings it raised) and `minorOmittedCount` (those not listed in `improvementPoints`), so that `minorCount` = listed minor points + `minorOmittedCount`. The omitted details (target, problem, suggestion, addressed or not, reason) are kept in a private operations record, and the top-level `privateRecordNote` says in words which private records exist (candidate and adoption log, omitted minor findings; no paths or URLs).
+- A finding that recurs across articles or issues is a candidate change to the editorial rules: note it in the private operations record and raise it with the rule owners instead of fixing only the single article.
+- Reviewers also check these, with grounded findings: figure quality (parallel processes not drawn as a serial flow; two-way exchange not drawn one-way; the novelty visible; included quantities not listed as independent; the figure does not just repeat the text); headings that state the concrete phenomenon, not only product names and jargon; repeated content or repeated vendor numbers across sections; whether independent evaluations were read at the evaluator, with sample size, scoring, uncertainty, cost and duration, and no significance claimed from gaps; whether blocked primary sources were replaced by other official channels and the limit disclosed; whether the date and its basis (`timeBasis`) are justified; whether the reader-need profile of the article type is met.
+- Reviewers of coverage get a pointer to, or a summary of, the private candidate and adoption log and judge it: were computer science fundamentals, important papers, networking, programming languages and the like looked at, and were choices made by technical importance? The log itself stays private.
 - Major articles that fail the criteria are revised and reviewed again by an independent run. Every `major` improvement point must be addressed before publication.
 - Optional Japanese display strings (`summaryJa`, `findingJa`, `suggestionJa`, `nameJa`, `noteJa`) let the site show review information in Japanese. Write them for Japanese articles.
 
@@ -48,8 +52,9 @@ Unchanged and not relaxed: any unresolved major problem forbids publication. Maj
 
 ## Review.json and the digest
 
-- Version 2 fields: `schemaVersion`, `issueId`, `reviewedAt`, `draftDigest`, `reviewMethod`, `summaryJa` (optional), `checks[]`, `decision` (`pass|fail`), `unresolvedMajorCount`, `reviewerCount`, `reviewRoles[]` (`role`, `reviewerRunId` optional, `decision`, `majorCount`, `summaryJa`, `improvementPoints[]`). Keep it short and public; do not store private reasoning or logs.
+- Version 2 fields: `schemaVersion`, `issueId`, `reviewedAt`, `draftDigest`, `reviewMethod`, `summaryJa` (optional), `checks[]`, `decision` (`pass|fail`), `unresolvedMajorCount`, `reviewerCount`, `privateRecordNote` (optional), `reviewRoles[]` (`role`, `reviewerRunId` optional, `decision`, `majorCount`, `minorCount`, `minorOmittedCount`, `summaryJa`, `improvementPoints[]` with optional `reasonNotAddressed`, and for the reader role `comprehensionChecks[]`). Keep it short and public; do not store private reasoning or logs.
 - Pass conditions the validator enforces: decision `pass`; all three roles present exactly once and passing; each `reviewerRunId` (if given) used by one role only; `reviewerCount >= 3`; `unresolvedMajorCount` equals the number of unaddressed major points and is 0; `majorCount` of a role equals its number of major points; every check passes.
+- Additionally with `rulesRevision >= 2`: every role has `minorCount` and `minorOmittedCount` and `minorCount` = listed minor points + `minorOmittedCount` (the counts must also reconcile whenever given); every unaddressed point has a `reasonNotAddressed` of at least 10 characters (Japanese or English); the reader role has `comprehensionChecks` with one entry per major article (each `target` is an article of the issue; the three statements are not blank); `privateRecordNote` (if given) contains no path or URL.
 - `draftDigest` is the SHA-256 digest computed by `Scripts/Lib/Digest.ts` over every file of the issue directory (including `Diagrams/`) except `Review.json`, with `publishedAt` removed from `Metadata.json`; JSON is canonicalized and Markdown line endings normalized. After the last independent review run `pnpm exec tsx Scripts/SealReview.ts <issue directory>` to write the digest, then `pnpm validate`.
 - If any reviewed file changes after a pass, the digest no longer matches and the issue must be reviewed again. The validator and the publisher both reject a mismatch.
 
