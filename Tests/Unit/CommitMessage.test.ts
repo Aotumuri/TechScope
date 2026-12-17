@@ -1,4 +1,5 @@
 // Unit tests for the commit message rules (TypeScript implementation and the shared shell hook script).
+import { CanRunLocalHooks } from "./GitHookProbe.ts";
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -74,7 +75,7 @@ describe("CheckCommitMessage.sh", () => {
     expect(run("")).toBe(1);
   });
 
-  it("works as the commit-msg hook of a real repository", () => {
+  it.skipIf(!CanRunLocalHooks())("works as the commit-msg hook of a real repository (skipped when git hooks cannot run here)", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hook-"));
     const git = (...args: string[]): string => execFileSync("git", args, { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, CLAUDE_COAUTHOR: COAUTHOR } });
     git("init", "-q", "-b", "main");

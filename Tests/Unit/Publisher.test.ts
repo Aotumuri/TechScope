@@ -1,4 +1,5 @@
 // Unit tests for the publisher and the CI commit-range check, using throwaway git repositories and a local bare remote.
+import { CanRunRemoteHooks } from "./GitHookProbe.ts";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -171,7 +172,7 @@ describe("PublishIssue", () => {
     expect(() => PublishIssue({ repoDir: work, issueId: "daily-2026-12-16", coauthor: "" })).toThrow(/co-author/);
   });
 
-  it("undoes its commit and keeps the files when the push is rejected", () => {
+  it.skipIf(!CanRunRemoteHooks())("undoes its commit and keeps the files when the push is rejected (skipped when remote hooks cannot run here)", () => {
     const { remote, work } = CreateRepos();
     AddFixture(work, "Daily/2026/12/16");
     // a pre-receive hook on the remote rejects every push
