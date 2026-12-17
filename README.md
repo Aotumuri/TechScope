@@ -28,17 +28,17 @@ pnpm build:fixtures && pnpm serve:fixtures
 
 ## Important commands
 
-| Command                              | Purpose                                             |
-| ------------------------------------ | --------------------------------------------------- |
-| `pnpm typecheck`                     | `tsc --noEmit`                                      |
-| `pnpm test`                          | unit tests (Vitest)                                 |
+| Command                              | Purpose                                                |
+| ------------------------------------ | ------------------------------------------------------ |
+| `pnpm typecheck`                     | `tsc --noEmit`                                         |
+| `pnpm test`                          | unit tests (Vitest)                                    |
 | `pnpm validate`                      | validate `Content/`, `Tests/Fixtures`, `Tests/Samples` |
-| `pnpm build`                         | real-content build, then `pagefind --site dist`     |
-| `pnpm build:fixtures`                | fictional fixture build into `dist-fixtures/`       |
-| `pnpm serve` / `pnpm serve:fixtures` | serve a build under `/TechScope/` like GitHub Pages |
-| `pnpm test:e2e`                      | Playwright E2E (builds both sites; needs Chromium)  |
-| `pnpm publish:issue`                 | publish a reviewed issue (one commit per issue)     |
-| `pnpm format`                        | Prettier                                            |
+| `pnpm build`                         | real-content build, then `pagefind --site dist`        |
+| `pnpm build:fixtures`                | fictional fixture build into `dist-fixtures/`          |
+| `pnpm serve` / `pnpm serve:fixtures` | serve a build under `/TechScope/` like GitHub Pages    |
+| `pnpm test:e2e`                      | Playwright E2E (builds both sites; needs Chromium)     |
+| `pnpm publish:issue`                 | publish a reviewed issue (one commit per issue)        |
+| `pnpm format`                        | Prettier                                               |
 
 Environment: `TECHSCOPE_CONTENT_DIR` (default `Content`), `SITE_BASE` (default `/TechScope/`), `SITE_URL`, `SITE_LOCALE` (`ja`/`en`), `SITE_OUT_DIR`.
 

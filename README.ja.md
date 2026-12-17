@@ -28,17 +28,17 @@ pnpm build:fixtures && pnpm serve:fixtures
 
 ## 主なコマンド
 
-| コマンド                             | 用途                                                |
-| ------------------------------------ | --------------------------------------------------- |
-| `pnpm typecheck`                     | `tsc --noEmit`                                      |
-| `pnpm test`                          | 単体テスト（Vitest）                                |
+| コマンド                             | 用途                                                 |
+| ------------------------------------ | ---------------------------------------------------- |
+| `pnpm typecheck`                     | `tsc --noEmit`                                       |
+| `pnpm test`                          | 単体テスト（Vitest）                                 |
 | `pnpm validate`                      | `Content/`・`Tests/Fixtures`・`Tests/Samples` の検証 |
-| `pnpm build`                         | 実コンテンツのビルド後 `pagefind --site dist`       |
-| `pnpm build:fixtures`                | 架空フィクスチャを `dist-fixtures/` にビルド        |
-| `pnpm serve` / `pnpm serve:fixtures` | GitHub Pages と同様に `/TechScope/` 配下で配信      |
-| `pnpm test:e2e`                      | Playwright E2E（両サイトをビルド。Chromium が必要） |
-| `pnpm publish:issue`                 | 審査済みの号を発行（1号1コミット）                  |
-| `pnpm format`                        | Prettier                                            |
+| `pnpm build`                         | 実コンテンツのビルド後 `pagefind --site dist`        |
+| `pnpm build:fixtures`                | 架空フィクスチャを `dist-fixtures/` にビルド         |
+| `pnpm serve` / `pnpm serve:fixtures` | GitHub Pages と同様に `/TechScope/` 配下で配信       |
+| `pnpm test:e2e`                      | Playwright E2E（両サイトをビルド。Chromium が必要）  |
+| `pnpm publish:issue`                 | 審査済みの号を発行（1号1コミット）                   |
+| `pnpm format`                        | Prettier                                             |
 
 環境変数: `TECHSCOPE_CONTENT_DIR`（既定 `Content`）、`SITE_BASE`（既定 `/TechScope/`）、`SITE_URL`、`SITE_LOCALE`（`ja`/`en`）、`SITE_OUT_DIR`。
 
