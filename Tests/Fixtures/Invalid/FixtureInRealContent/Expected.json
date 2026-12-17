@@ -1,0 +1,4 @@
+{
+  "mode": "forbid",
+  "messageIncludes": "fixture data is not allowed in real content"
+}

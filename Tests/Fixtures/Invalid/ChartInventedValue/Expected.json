@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "y must be a finite number or null"
+}

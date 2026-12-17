@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "MDX import/export is not allowed"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "fx-accuracy-bar",
+  "type": "bar",
+  "title": "正答率の比較（架空データ）",
+  "description": "架空モデルの仮想比較。実際の性能ではない。欠測はグラフに描かない。",
+  "altText": "Nova One が84%、Nova Mini が76%、Baseline X は欠測の棒グラフ（すべて架空）。",
+  "conditions": "評価セット FictQA v1、ゼロショット、架空の設定。",
+  "valueOrigin": "reported",
+  "x": {
+    "key": "model",
+    "label": "モデル",
+    "kind": "category"
+  },
+  "y": {
+    "key": "accuracy",
+    "label": "正答率",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  },
+  "tableRef": "fx-benchmark-scores",
+  "sourceIds": [
+    "S1"
+  ]
+}

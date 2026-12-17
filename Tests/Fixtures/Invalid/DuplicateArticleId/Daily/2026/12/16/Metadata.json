@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "issueId": "daily-2026-12-16",
+  "edition": "daily",
+  "fixture": true,
+  "periodStart": "2026-12-16T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-17T00:00:00+09:00",
+  "scheduledAt": "2026-12-17T07:00:00+09:00",
+  "preparedAt": "2026-12-17T00:45:00+09:00",
+  "title": "【架空】TechScope 日刊 2026-12-16（テスト用フィクスチャ）",
+  "summary": "架空データによるテスト用の日刊号。実際のニュースではない。",
+  "articles": [
+    {
+      "id": "fx-20261216-nova-one-eval",
+      "path": "Articles/NovaOneEval.md",
+      "titleJa": "【架空】ノーヴァ・ワンの評価結果が公開",
+      "originalTitle": "Fictional Nova One Evaluation Report",
+      "category": "ai-ml",
+      "tags": [
+        "架空",
+        "LLM",
+        "評価"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-16T10:00:00+09:00",
+      "announcedAt": "2026-12-16T10:00:00+09:00",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S1"
+      ],
+      "relatedArticleIds": [
+        "fx-20261216-fictdb-42"
+      ],
+      "chartRefs": [
+        "fx-accuracy-bar"
+      ],
+      "tableRefs": [
+        "fx-benchmark-scores"
+      ],
+      "correctionRefs": []
+    },
+    {
+      "id": "fx-20261216-fictdb-42",
+      "path": "Articles/FictDb42.md",
+      "titleJa": "【架空】フィクト DB 4.2 がリリース",
+      "originalTitle": "Fictional DB 4.2 Release Notes",
+      "category": "software-oss",
+      "tags": [
+        "架空",
+        "データベース",
+        "OSS"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S2"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [
+        "fx-latency-line"
+      ],
+      "tableRefs": [],
+      "correctionRefs": []
+    },
+    {
+      "id": "fx-20261216-fict-advisory",
+      "path": "Articles/FictAdvisory.md",
+      "titleJa": "【架空】架空の勧告 FICT-2026-0001 が公表",
+      "originalTitle": "Fictional Security Advisory FICT-2026-0001",
+      "category": "security",
+      "tags": [
+        "架空",
+        "脆弱性",
+        "勧告"
+      ],
+      "importance": "major",
+      "eventAt": null,
+      "announcedAt": "2026-12-16T15:30:00+09:00",
+      "datePrecision": "unknown",
+      "firstReportedLate": true,
+      "sourceIds": [
+        "S3"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": []
+    },
+    {
+      "id": "fx-20261216-fict-chip",
+      "path": "Articles/FictChip.md",
+      "titleJa": "【架空】架空のAIチップ「ゼロ・テスト」が発表",
+      "category": "hardware",
+      "tags": [
+        "架空",
+        "半導体"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-16T09:00:00+09:00",
+      "announcedAt": "2026-12-16T09:00:00+09:00",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S4"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": []
+    },
+    {
+      "id": "fx-20261216-fict-chip",
+      "path": "Articles/FictProtocol.md",
+      "titleJa": "【架空】架空のプロトコル草案 Draft-Fict-07",
+      "category": "networking",
+      "tags": [
+        "架空",
+        "標準化"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S5"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": []
+    }
+  ],
+  "reviewRef": "Review.json"
+}

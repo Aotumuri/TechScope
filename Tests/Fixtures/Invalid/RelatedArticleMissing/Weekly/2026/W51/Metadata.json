@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "issueId": "weekly-2026-W51",
+  "edition": "weekly",
+  "fixture": true,
+  "periodStart": "2026-12-14T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-21T00:00:00+09:00",
+  "scheduledAt": "2026-12-21T07:00:00+09:00",
+  "preparedAt": "2026-12-21T00:50:00+09:00",
+  "title": "【架空】TechScope 週刊 2026-W51（テスト用フィクスチャ）",
+  "summary": "架空データによるテスト用の週刊号。",
+  "dailyRefs": ["daily-2026-12-16"],
+  "missingDailyDates": ["2026-12-14", "2026-12-15", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"],
+  "articles": [
+    {
+      "id": "fx-2026w51-eval-trends",
+      "path": "Articles/EvalTrends.md",
+      "titleJa": "【架空】評価条件の違いが比較を難しくする",
+      "originalTitle": "Fictional Notes on Evaluation Conditions",
+      "category": "ai-ml",
+      "tags": ["架空", "評価", "分析"],
+      "importance": "major",
+      "eventAt": null,
+      "announcedAt": "2026-12-18",
+      "datePrecision": "unknown",
+      "sourceIds": ["S1"],
+      "relatedArticleIds": ["fx-20261216-nova-one-eval"],
+      "chartRefs": [],
+      "tableRefs": ["fx-condition-table"],
+      "correctionRefs": []
+    },
+    {
+      "id": "fx-2026w51-outlook",
+      "path": "Articles/Outlook.md",
+      "titleJa": "【架空】来週の注目点（予測）",
+      "category": "other",
+      "tags": ["架空", "予測"],
+      "importance": "brief",
+      "eventAt": null,
+      "announcedAt": null,
+      "datePrecision": "unknown",
+      "sourceIds": ["S2"],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": []
+    }
+  ],
+  "reviewRef": "Review.json"
+}

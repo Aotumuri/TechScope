@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "fx-benchmark-scores",
+  "fixture": true,
+  "title": "評価結果の一覧（架空データ）",
+  "description": "架空の評価セット FictQA v1 における架空モデルの結果。実際の性能ではない。",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデル",
+      "type": "string"
+    },
+    {
+      "key": "accuracy",
+      "label": "正答率",
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "key": "latencyMs",
+      "label": "応答遅延",
+      "type": "integer",
+      "unit": "ms"
+    },
+    {
+      "key": "measuredOn",
+      "label": "測定日",
+      "type": "date"
+    }
+  ],
+  "rows": [
+    {
+      "model": "Nova One",
+      "accuracy": 184,
+      "latencyMs": 420,
+      "measuredOn": "2026-12-15"
+    },
+    {
+      "model": "Nova Mini",
+      "accuracy": 76,
+      "latencyMs": 180,
+      "measuredOn": "2026-12-15"
+    },
+    {
+      "model": "Baseline X",
+      "accuracy": null,
+      "latencyMs": 300,
+      "measuredOn": "2026-12-14"
+    }
+  ],
+  "sort": {
+    "key": "accuracy",
+    "direction": "desc"
+  },
+  "sourceIds": [
+    "S1"
+  ]
+}

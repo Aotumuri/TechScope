@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "issueId": "daily-2026-12-16",
+  "fixture": true,
+  "reviewedAt": "2026-12-17T01:30:00+09:00",
+  "draftDigest": "sha256:036b699a0bc190653acfd90d53d4e780da8cd03753fdcb969ec33bf1f8ee5270",
+  "reviewMethod": "架空のテスト用レビュー。実際の審査ではない。",
+  "checks": [
+    {
+      "name": "事実・出典の検証（架空）",
+      "result": "pass"
+    },
+    {
+      "name": "技術的解釈・図表・権利の検証（架空）",
+      "result": "pass"
+    }
+  ],
+  "decision": "pass",
+  "unresolvedMajorCount": 0,
+  "reviewerCount": 2
+}

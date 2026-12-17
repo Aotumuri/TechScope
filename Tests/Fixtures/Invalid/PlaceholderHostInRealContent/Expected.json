@@ -1,0 +1,4 @@
+{
+  "mode": "forbid",
+  "messageIncludes": "placeholder host \"example.com\""
+}

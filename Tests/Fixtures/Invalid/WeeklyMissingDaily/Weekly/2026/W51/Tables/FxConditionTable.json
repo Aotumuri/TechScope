@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "fx-condition-table",
+  "fixture": true,
+  "title": "評価条件の比較（架空データ）",
+  "description": "条件が異なる評価結果は同じ順位にしない例。すべて架空。",
+  "columns": [
+    { "key": "report", "label": "報告", "type": "string" },
+    { "key": "evalSet", "label": "評価セット", "type": "string" },
+    { "key": "shots", "label": "ショット数", "type": "integer", "unit": "shots" },
+    { "key": "score", "label": "スコア", "type": "number", "unit": "%" }
+  ],
+  "rows": [
+    { "report": "報告 A", "evalSet": "FictQA v1", "shots": 0, "score": 84 },
+    { "report": "報告 B", "evalSet": "FictQA v2", "shots": 5, "score": 79 }
+  ],
+  "sourceIds": ["S1"]
+}

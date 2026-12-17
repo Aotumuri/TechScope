@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "fixture data must set fixture: true"
+}
