@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "figure directive must be alone on its line"
+}

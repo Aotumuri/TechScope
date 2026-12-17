@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "fx-infer-conditions",
+  "fixture": true,
+  "title": "推論エンジンの独立測定結果と条件（架空データ）",
+  "description": "架空の第三者機関が同一ハードウェア・同一バッチ条件で測定した結果。実際の性能ではない。",
+  "nature": "reported",
+  "columns": [
+    { "key": "engine", "label": "エンジン", "type": "string", "format": "badge" },
+    { "key": "tokensPerSec", "label": "スループット", "type": "number", "unit": "tokens/s" },
+    { "key": "batchSize", "label": "バッチサイズ", "type": "integer", "unit": "件" },
+    { "key": "streaming", "label": "ストリーミング出力", "type": "boolean", "format": "check" },
+    { "key": "setting", "label": "測定時の設定", "type": "string", "format": "code" }
+  ],
+  "rows": [
+    { "engine": "Infer 2.0", "tokensPerSec": 1240, "batchSize": 32, "streaming": true, "setting": "kv_cache=shared" },
+    { "engine": "Infer 1.0", "tokensPerSec": 820, "batchSize": 32, "streaming": true, "setting": "kv_cache=private" }
+  ],
+  "sort": { "key": "tokensPerSec", "direction": "desc" },
+  "sourceIds": ["S3"]
+}

@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import type { ArticleMetadata, ChartSpec, Edition, IssueMetadata, LoadedArticle, LoadedIssue, LoadResult, Problem, ReviewRecord, SourcesFile, TableSpec } from "./Types.ts";
+import type { ArticleMetadata, ChartSpec, ClaimKind, DiagramSpec, Edition, GlossaryEntry, IssueMetadata, LoadedArticle, LoadedIssue, LoadResult, Problem, ReviewRecord, SourcesFile, TableSpec } from "./Types.ts";
 import { ParseIssueRelativeDir } from "./DateUtil.ts";
 import { IsPlainFile, ResolveInsideDir } from "./PathSafety.ts";
 
@@ -122,6 +122,34 @@ function ReadJsonDir<T>(issueDir: string, sub: string, relDir: string, issueId: 
     });
 }
 
+const CLAIM_KINDS: readonly string[] = ["vendor-claim", "independent-verification", "analysis"];
+
+/**
+ * Reads the schema version 2 front matter fields leniently; invalid shapes are ignored here and reported by the validator.
+ *
+ * @param fm - Parsed front matter, or null.
+ * @returns summary, audienceNote, glossary and claimKinds with empty defaults.
+ */
+export function ReadArticleExtras(fm: Record<string, unknown> | null): Pick<LoadedArticle, "summary" | "audienceNote" | "glossary" | "claimKinds"> {
+  const text = (v: unknown): string | null => (typeof v === "string" && v.length > 0 ? v : null);
+  const glossary: GlossaryEntry[] = Array.isArray(fm?.glossary)
+    ? (fm.glossary as unknown[]).flatMap((g) => {
+        const r = g !== null && typeof g === "object" ? (g as Record<string, unknown>) : {};
+        const term = text(r.term);
+        const definition = text(r.definition);
+        if (term === null || definition === null) return [];
+        const entry: GlossaryEntry = { term, definition };
+        const reading = text(r.reading);
+        const originalTerm = text(r.originalTerm);
+        if (reading !== null) entry.reading = reading;
+        if (originalTerm !== null) entry.originalTerm = originalTerm;
+        return [entry];
+      })
+    : [];
+  const claimKinds = Array.isArray(fm?.claimKinds) ? (fm.claimKinds as unknown[]).filter((k): k is ClaimKind => typeof k === "string" && CLAIM_KINDS.includes(k)) : [];
+  return { summary: text(fm?.summary), audienceNote: text(fm?.audienceNote), glossary, claimKinds };
+}
+
 /**
  * Loads one issue directory.
  *
@@ -139,7 +167,8 @@ export function LoadIssue(root: string, relDir: string, problems: Problem[]): Lo
   const articleEntries: ArticleMetadata[] = Array.isArray(metadata?.articles) ? metadata.articles.filter((a): a is ArticleMetadata => a !== null && typeof a === "object") : [];
   const articles: LoadedArticle[] = articleEntries.map((meta) => {
     const md = typeof meta.path === "string" ? ReadMarkdown(issueDir, meta.path, relDir, issueId, problems) : null;
-    return { meta, body: md?.body ?? "", frontmatter: md?.frontmatter ?? null };
+    const fm = md?.frontmatter ?? null;
+    return { meta, body: md?.body ?? "", frontmatter: fm, ...ReadArticleExtras(fm) };
   });
   return {
     issueId,
@@ -153,6 +182,7 @@ export function LoadIssue(root: string, relDir: string, problems: Problem[]): Lo
     sources: ReadJson<SourcesFile>(issueDir, "Sources.json", relDir, issueId, problems),
     charts: ReadJsonDir<ChartSpec>(issueDir, "Charts", relDir, issueId, problems),
     tables: ReadJsonDir<TableSpec>(issueDir, "Tables", relDir, issueId, problems),
+    diagrams: ReadJsonDir<DiagramSpec>(issueDir, "Diagrams", relDir, issueId, problems),
     review: ReadJson<ReviewRecord>(issueDir, "Review.json", relDir, issueId, problems),
   };
 }

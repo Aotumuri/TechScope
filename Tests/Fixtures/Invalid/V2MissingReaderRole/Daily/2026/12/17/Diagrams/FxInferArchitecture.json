@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "fx-infer-architecture",
+  "fixture": true,
+  "type": "architecture",
+  "title": "構成の概観（設計文書に基づく・架空）",
+  "description": "設計文書が述べる 3 層構成。層の分け方は設計文書の記述に従う。",
+  "altText": "受付層のゲートウェイ、制御層のスケジューラ、計算層のワーカーと共有キャッシュからなる構成図。",
+  "nature": "reported",
+  "sourceIds": ["S2"],
+  "direction": "TB",
+  "groups": [
+    { "id": "front", "label": "受付層" },
+    { "id": "control", "label": "制御層" },
+    { "id": "compute", "label": "計算層" }
+  ],
+  "nodes": [
+    { "id": "gateway", "label": "ゲートウェイ", "kind": "component", "group": "front" },
+    { "id": "scheduler", "label": "スケジューラ", "kind": "component", "group": "control", "note": "リクエストをまとめてワーカーへ割り当てる" },
+    { "id": "worker", "label": "ワーカー", "kind": "component", "group": "compute" },
+    { "id": "cache", "label": "共有 KV キャッシュ", "kind": "data", "group": "compute" }
+  ],
+  "edges": [
+    { "from": "gateway", "to": "scheduler" },
+    { "from": "scheduler", "to": "worker", "label": "割り当て" },
+    { "from": "worker", "to": "cache", "label": "読み書き" }
+  ]
+}

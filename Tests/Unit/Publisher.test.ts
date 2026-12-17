@@ -96,10 +96,23 @@ describe("PublishIssue", () => {
     const { work } = CreateRepos();
     AddFixture(work, "Daily/2026/12/16");
     PublishIssue(Options(work, "daily-2026-12-16", true));
+    AddFixture(work, "Daily/2026/12/17");
+    PublishIssue(Options(work, "daily-2026-12-17", true));
     AddFixture(work, "Weekly/2026/W51");
     const result = PublishIssue(Options(work, "weekly-2026-W51", true));
     expect(result.status).toBe("published");
     expect(Git(work, "log", "-1", "--format=%s")).toBe("news: publish weekly 2026-W51");
+  });
+
+  it("publishes a schema version 2 issue whose corrections point to a published issue, and refuses it without the target", () => {
+    const { work } = CreateRepos();
+    AddFixture(work, "Daily/2026/12/17");
+    expect(() => PublishIssue(Options(work, "daily-2026-12-17", true))).toThrow(/does not resolve to any known article/);
+    fs.rmSync(path.join(work, "Content", "Daily", "2026", "12", "17"), { recursive: true });
+    AddFixture(work, "Daily/2026/12/16");
+    PublishIssue(Options(work, "daily-2026-12-16", true));
+    AddFixture(work, "Daily/2026/12/17");
+    expect(PublishIssue(Options(work, "daily-2026-12-17", true)).status).toBe("published");
   });
 
   it("refuses a weekly issue whose referenced daily issue is missing", () => {

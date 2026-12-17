@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "reviewerRunId is shared by several roles"
+}

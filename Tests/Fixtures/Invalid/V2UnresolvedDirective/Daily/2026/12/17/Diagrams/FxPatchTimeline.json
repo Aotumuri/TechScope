@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "id": "fx-patch-timeline",
+  "fixture": true,
+  "type": "timeline",
+  "title": "脆弱性の公表から修正版公開まで（架空）",
+  "description": "勧告と修正版リリースノートに記された時刻の整理。",
+  "altText": "勧告の公表、修正版の公開の順に並ぶ 2 点の時系列。",
+  "nature": "reported",
+  "sourceIds": ["S4", "S5"],
+  "events": [
+    { "date": "2026-12-17T09:00:00+09:00", "label": "勧告 FICT-2026-0002 公表", "description": "影響範囲と回避策が示された" },
+    { "date": "2026-12-17T13:00:00+09:00", "label": "Fictional Browser 120 公開", "description": "修正を含む版" }
+  ]
+}

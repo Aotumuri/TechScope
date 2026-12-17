@@ -1,13 +1,14 @@
-// Content validator: schema, identifiers, references, Markdown safety, chart/table typing, fixture isolation, review digest, size caps and weekly-to-daily references.
+// Content validator: schema (dispatched by Metadata.schemaVersion), identifiers, references, Markdown safety, figure directives, chart/table/diagram typing, corrections, fixture isolation, review digest, size caps and weekly-to-daily references.
 import fs from "node:fs";
 import path from "node:path";
 import { LoadContentRoot } from "./ContentLoader.ts";
 import { GetIssuePeriod, GetIssueRelativeDir, ListWeekDates, ParseDayNumber, ParseIssueId, ParseOffsetDateTime } from "./DateUtil.ts";
 import { ComputeIssueDigest } from "./Digest.ts";
-import { BRIEF_ARTICLE_SECTIONS, ExtractCitations, ExtractLinks, ExtractSectionHeadings, FindMarkdownProblems, FULL_ARTICLE_SECTIONS } from "./MarkdownCheck.ts";
+import { BRIEF_ARTICLE_SECTIONS, CLAIM_KIND_HEADINGS, ExtractCitations, ExtractFigureDirectives, ExtractLinks, ExtractSectionHeadings, FindMarkdownProblems, FULL_ARTICLE_SECTIONS, V2_BRIEF_ARTICLE_SECTIONS, V2_FULL_ARTICLE_SECTIONS } from "./MarkdownCheck.ts";
 import { IsPlainFile, ListFilesRecursive, ResolveInsideDir } from "./PathSafety.ts";
-import { FormatSchemaErrors, LoadSchemaRegistry } from "./SchemaRegistry.ts";
-import type { ChartSpec, FixtureMode, LoadedIssue, Problem, SourcesFile, TableSpec, ValidationReport } from "./Types.ts";
+import { FormatSchemaErrors, IsSchemaVersion, LoadSchemaRegistry } from "./SchemaRegistry.ts";
+import type { SchemaVersion } from "./SchemaRegistry.ts";
+import type { ChartSpec, DiagramSpec, FixtureMode, LoadedIssue, Problem, ReviewRecord, SourcesFile, TableSpec, ValidationReport } from "./Types.ts";
 import type { ValidateFunction } from "ajv/dist/2020.js";
 
 /** Size caps (bytes) applied during validation. */
@@ -24,7 +25,11 @@ export const SIZE_LIMITS = {
   dailyArticleRange: [5, 15],
 } as const;
 
-const ALLOWED_ROOT_ENTRIES = new Set(["Index.md", "Metadata.json", "Sources.json", "Review.json", "Articles", "Charts", "Tables", "Assets"]);
+const ALLOWED_ROOT_ENTRIES_V1 = new Set(["Index.md", "Metadata.json", "Sources.json", "Review.json", "Articles", "Charts", "Tables", "Assets"]);
+const ALLOWED_ROOT_ENTRIES_V2 = new Set([...ALLOWED_ROOT_ENTRIES_V1, "Diagrams"]);
+
+/** Reviewer roles that every schema version 2 review must contain. */
+const REQUIRED_REVIEW_ROLES = ["fact-source", "technical", "reader"] as const;
 const ASSET_EXTENSIONS = new Set([".svg", ".webp", ".png", ".jpg", ".jpeg"]);
 const PLACEHOLDER_HOST = /(^|\.)(example\.(com|org|net)|example|invalid|test|localhost)$/i;
 
@@ -32,6 +37,8 @@ const PLACEHOLDER_HOST = /(^|\.)(example\.(com|org|net)|example|invalid|test|loc
 export interface ValidateOptions {
   /** "forbid" for real Content/, "require" for fixture trees. */
   fixtureMode: FixtureMode;
+  /** True when the root holds only part of the repository content (single-issue check): unresolved correction targets then only warn. */
+  partial?: boolean;
 }
 
 class Collector {
@@ -86,7 +93,8 @@ function CheckChart(c: Collector, file: string, chart: ChartSpec, tables: TableS
   if (chart.type === "scatter" && !x.unit) c.Error(file, "scatter charts need x.unit");
   if (chart.type === "bar" && x.kind === "quantitative") c.Error(file, "bar charts need a category or temporal x axis");
   if (x.kind === "quantitative" && !x.unit && chart.type !== "scatter") c.Warn(file, "quantitative x axis has no unit");
-  if (!isFixture && chart.sourceIds.length === 0) c.Error(file, "charts in real content need at least one source");
+  if (!isFixture && chart.sourceIds.length === 0 && chart.nature !== "illustrative") c.Error(file, "charts in real content need at least one source");
+  if (chart.nature === "illustrative" && chart.valueOrigin === "reported") c.Error(file, "illustrative charts cannot have valueOrigin reported (invented values are not reported values)");
 
   let rows = chart.rows;
   if (chart.tableRef !== undefined) {
@@ -134,8 +142,10 @@ function CheckTable(c: Collector, file: string, table: TableSpec, isFixture: boo
     table.columns.map((col) => col.key),
     file,
   );
-  if (!isFixture && table.sourceIds.length === 0) c.Error(file, "tables in real content need at least one source");
+  if (!isFixture && table.sourceIds.length === 0 && table.nature !== "illustrative") c.Error(file, "tables in real content need at least one source");
   for (const col of table.columns) {
+    if (col.format === "check" && col.type !== "boolean") c.Error(file, `column ${col.key}: format "check" needs a boolean column`);
+    if ((col.format === "code" || col.format === "badge") && col.type !== "string") c.Error(file, `column ${col.key}: format "${col.format}" needs a string column`);
     if ((col.type === "number" || col.type === "integer") && !col.unit) c.Error(file, `column ${col.key}: numeric columns need a unit`);
   }
   if (table.sort && !table.columns.some((col) => col.key === table.sort?.key)) c.Error(file, `sort key does not exist: ${table.sort.key}`);
@@ -178,7 +188,8 @@ function CheckSources(c: Collector, issue: LoadedIssue, sources: SourcesFile, mo
   }
 }
 
-function CheckFiles(c: Collector, issue: LoadedIssue): void {
+function CheckFiles(c: Collector, issue: LoadedIssue, version: SchemaVersion): void {
+  const allowedRoots = version === 2 ? ALLOWED_ROOT_ENTRIES_V2 : ALLOWED_ROOT_ENTRIES_V1;
   const fsProblems: string[] = [];
   const files = ListFilesRecursive(issue.dir, fsProblems);
   for (const p of fsProblems) c.Error("", p);
@@ -189,9 +200,9 @@ function CheckFiles(c: Collector, issue: LoadedIssue): void {
     total += size;
     const top = rel.split("/")[0] as string;
     const ext = path.extname(rel).toLowerCase();
-    if (!ALLOWED_ROOT_ENTRIES.has(top)) c.Error(rel, "unexpected file or directory in issue directory");
+    if (!allowedRoots.has(top)) c.Error(rel, "unexpected file or directory in issue directory");
     else if (top === "Articles" && !(rel.split("/").length === 2 && ext === ".md")) c.Error(rel, "only Markdown files are allowed in Articles/");
-    else if ((top === "Charts" || top === "Tables") && !(rel.split("/").length === 2 && ext === ".json")) c.Error(rel, `only JSON files are allowed in ${top}/`);
+    else if ((top === "Charts" || top === "Tables" || top === "Diagrams") && !(rel.split("/").length === 2 && ext === ".json")) c.Error(rel, `only JSON files are allowed in ${top}/`);
     else if (top === "Assets") {
       if (rel === "Assets/Rights.json") continue;
       if (!ASSET_EXTENSIONS.has(ext)) c.Error(rel, "unsupported asset type");
@@ -223,8 +234,8 @@ function CheckFiles(c: Collector, issue: LoadedIssue): void {
   }
 }
 
-function CheckMarkdownBody(c: Collector, file: string, issue: LoadedIssue, body: string, validSourceIds: Set<string>, allowedCitations: Set<string> | null, accessMap: Map<string, string>, allArticleIds: Set<string>): Set<string> {
-  for (const p of FindMarkdownProblems(body)) c.Error(file, `line ${p.line}: ${p.message}`);
+function CheckMarkdownBody(c: Collector, file: string, issue: LoadedIssue, body: string, validSourceIds: Set<string>, allowedCitations: Set<string> | null, accessMap: Map<string, string>, allArticleIds: Set<string>, allowDirectives = false): Set<string> {
+  for (const p of FindMarkdownProblems(body, { allowFigureDirectives: allowDirectives })) c.Error(file, `line ${p.line}: ${p.message}`);
   for (const link of ExtractLinks(body)) {
     if (link.isImage && /^Assets\//.test(link.url)) {
       const abs = ResolveInsideDir(issue.dir, link.url);
@@ -243,13 +254,159 @@ function CheckMarkdownBody(c: Collector, file: string, issue: LoadedIssue, body:
   return cited;
 }
 
-function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, all: LoadedIssue[], globalArticleIds: Set<string>): Problem[] {
+/** Figure IDs grouped by kind. */
+interface FigureIdSets {
+  charts: Set<string>;
+  tables: Set<string>;
+  diagrams: Set<string>;
+}
+
+function CheckArticleV2(c: Collector, file: string, article: LoadedIssue["articles"][number], headings: Set<string>, existing: FigureIdSets, listed: FigureIdSets): void {
+  const a = article.meta;
+  if (a.importance !== "brief" && article.summary === null) c.Error(file, "missing summary: major and notable articles need a front matter takeaway summary in schema version 2");
+  CheckIdUnique(
+    c,
+    "glossary term",
+    article.glossary.map((g) => g.term),
+    file,
+  );
+  for (const g of article.glossary) if (!article.body.includes(g.term)) c.Warn(file, `glossary term "${g.term}" does not appear in the article body`);
+  for (const kind of article.claimKinds) {
+    const heading = CLAIM_KIND_HEADINGS[kind] as string;
+    if (!headings.has(heading)) c.Error(file, `claimKinds declares ${kind} but the section "## ${heading}" is missing`);
+  }
+  if (a.importance === "major") {
+    if (!article.claimKinds.includes("analysis")) c.Error(file, "major articles must declare claimKinds including analysis (keep vendor claims, independent verification and TechScope analysis apart)");
+    if (!article.claimKinds.includes("independent-verification")) c.Warn(file, "major article declares no independent-verification section; research beyond the announcement is expected");
+  }
+  const { directives } = ExtractFigureDirectives(article.body);
+  const sets: Record<string, [string, Set<string>, Set<string>]> = { chart: ["chartRefs", existing.charts, listed.charts], table: ["tableRefs", existing.tables, listed.tables], diagram: ["diagramRefs", existing.diagrams, listed.diagrams] };
+  const placed = new Set<string>();
+  for (const d of directives) {
+    const [refsName, ids, refs] = sets[d.kind] as [string, Set<string>, Set<string>];
+    const key = `${d.kind}:${d.id}`;
+    if (!ids.has(d.id)) c.Error(file, `line ${d.line}: directive {{${key}}} does not resolve to a ${d.kind} of this issue`);
+    else if (!refs.has(d.id)) c.Error(file, `line ${d.line}: directive {{${key}}} is placed but not listed in ${refsName}`);
+    if (placed.has(key)) c.Error(file, `line ${d.line}: figure {{${key}}} is placed more than once`);
+    placed.add(key);
+  }
+}
+
+function CollectStrings(value: unknown, out: string[]): void {
+  if (typeof value === "string") out.push(value);
+  else if (Array.isArray(value)) for (const v of value) CollectStrings(v, out);
+  else if (value !== null && typeof value === "object") for (const v of Object.values(value as Record<string, unknown>)) CollectStrings(v, out);
+}
+
+function CheckDiagram(c: Collector, file: string, d: DiagramSpec, sourceIds: Set<string>, isFixture: boolean): void {
+  for (const sid of d.sourceIds) if (!sourceIds.has(sid)) c.Error(file, `sourceId ${sid} does not resolve in Sources.json`);
+  if (d.type === "statCards") for (const card of d.cards) for (const sid of card.sourceIds ?? []) if (!sourceIds.has(sid)) c.Error(file, `sourceId ${sid} does not resolve in Sources.json`);
+  const sourced = d.nature === "measured" || d.nature === "reported";
+  if (!isFixture && sourced && d.sourceIds.length === 0) c.Error(file, `${d.nature} diagrams in real content need at least one source`);
+  if (d.type === "statCards" && !sourced) c.Error(file, `statCards must be measured or reported (found ${d.nature}): invented numbers are forbidden`);
+  const strings: string[] = [];
+  CollectStrings({ ...d, id: undefined, type: undefined, nature: undefined }, strings);
+  if (strings.some((t) => /:\/\/|javascript:|data:|[<>]/i.test(t))) c.Error(file, "diagram text must not contain URLs, HTML or code");
+  if (d.type === "flowchart" || d.type === "architecture") {
+    CheckIdUnique(
+      c,
+      "node",
+      d.nodes.map((n) => n.id),
+      file,
+    );
+    const nodeIds = new Set(d.nodes.map((n) => n.id));
+    d.edges.forEach((e, i) => {
+      if (!nodeIds.has(e.from)) c.Error(file, `edges[${i}]: edge source does not resolve to a node: ${e.from}`);
+      if (!nodeIds.has(e.to)) c.Error(file, `edges[${i}]: edge target does not resolve to a node: ${e.to}`);
+    });
+    if (d.type === "architecture") {
+      CheckIdUnique(
+        c,
+        "group",
+        d.groups.map((g) => g.id),
+        file,
+      );
+      const groupIds = new Set(d.groups.map((g) => g.id));
+      for (const n of d.nodes) if (n.group !== undefined && !groupIds.has(n.group)) c.Error(file, `node ${n.id}: group does not resolve: ${n.group}`);
+    } else if (d.nodes.some((n) => n.group !== undefined)) c.Error(file, "flowchart nodes cannot have a group (use an architecture diagram)");
+  }
+  if (d.type === "timeline") d.events.forEach((e, i) => !IsDateOrDateTime(e.date) && c.Error(file, `events[${i}]: date is not a valid date or offset date-time`));
+}
+
+function CheckCorrections(c: Collector, issue: LoadedIssue, sourceIds: Set<string>, ctx: ValidationContext): void {
+  const corrections = issue.metadata?.corrections ?? [];
+  const ownScheduled = ParseOffsetDateTime(issue.metadata?.scheduledAt ?? "");
+  corrections.forEach((corr, i) => {
+    const where = `corrections[${i}]`;
+    for (const sid of corr.sourceIds) if (!sourceIds.has(sid)) c.Error("Metadata.json", `${where}: sourceId ${sid} does not resolve in Sources.json`);
+    if (!IsDateOrDateTime(corr.date)) c.Error("Metadata.json", `${where}: date is not a valid date or offset date-time`);
+    const targetIssueId = ctx.articleOwner.get(corr.targetArticleId);
+    if (targetIssueId === undefined) {
+      const message = `${where}: correction targetArticleId ${corr.targetArticleId} does not resolve to any known article`;
+      if (ctx.partial) c.Warn("Metadata.json", `${message} (partial validation: checked against the whole repository on CI)`);
+      else c.Error("Metadata.json", message);
+      return;
+    }
+    if (targetIssueId === issue.issueId) {
+      c.Error("Metadata.json", `${where}: corrections must point to articles of past issues, not of this issue (${corr.targetArticleId})`);
+      return;
+    }
+    const target = ctx.all.find((x) => x.issueId === targetIssueId);
+    const targetScheduled = target?.metadata ? ParseOffsetDateTime(target.metadata.scheduledAt) : null;
+    if (ownScheduled !== null && targetScheduled !== null && targetScheduled > ownScheduled) c.Error("Metadata.json", `${where}: target article ${corr.targetArticleId} belongs to a later issue (${targetIssueId})`);
+  });
+}
+
+function CheckReviewV2(c: Collector, r: ReviewRecord): void {
+  if (r.reviewerCount < 3) c.Error("Review.json", `reviewerCount is ${r.reviewerCount}; at least 3 independent review runs are required (fact-source, technical, reader)`);
+  const roles = r.reviewRoles ?? [];
+  for (const required of REQUIRED_REVIEW_ROLES) if (!roles.some((x) => x.role === required)) c.Error("Review.json", `missing required review role: ${required}`);
+  CheckIdUnique(
+    c,
+    "review role",
+    roles.map((x) => x.role),
+    "Review.json",
+  );
+  const runIds = roles.flatMap((x) => (x.reviewerRunId === undefined ? [] : [x.reviewerRunId]));
+  if (new Set(runIds).size !== runIds.length) c.Error("Review.json", "reviewerRunId is shared by several roles; each role needs its own independent run");
+  let unaddressed = 0;
+  for (const role of roles) {
+    if (role.decision !== "pass") c.Error("Review.json", `review role ${role.role} did not pass`);
+    const majors = role.improvementPoints.filter((p) => p.severity === "major");
+    if (role.majorCount !== majors.length) c.Error("Review.json", `review role ${role.role}: majorCount ${role.majorCount} does not match ${majors.length} major improvement point(s)`);
+    for (const point of majors) {
+      if (!point.addressed) {
+        unaddressed++;
+        c.Error("Review.json", `review role ${role.role}: major improvement point is not addressed (${point.target})`);
+      }
+    }
+  }
+  if (r.unresolvedMajorCount !== unaddressed) c.Error("Review.json", `unresolvedMajorCount ${r.unresolvedMajorCount} does not match ${unaddressed} unaddressed major point(s)`);
+}
+
+/** Cross-issue lookup data shared by the per-issue checks. */
+interface ValidationContext {
+  all: LoadedIssue[];
+  globalArticleIds: Set<string>;
+  /** Maps an article ID to the issue ID that owns it. */
+  articleOwner: Map<string, string>;
+  partial: boolean;
+}
+
+function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, ctx: ValidationContext): Problem[] {
+  const { all, globalArticleIds } = ctx;
   const c = new Collector(issue.issueId, issue.relDir);
-  const registry = LoadSchemaRegistry();
   const meta = issue.metadata;
-  CheckFiles(c, issue);
+  const declaredVersion = (meta as { schemaVersion?: unknown } | null)?.schemaVersion;
+  const version: SchemaVersion = IsSchemaVersion(declaredVersion) ? declaredVersion : 1;
+  const registry = LoadSchemaRegistry(version);
+  CheckFiles(c, issue, version);
 
   if (meta === null) return c.problems;
+  if (!IsSchemaVersion(declaredVersion)) {
+    c.Error("Metadata.json", `unsupported schemaVersion ${JSON.stringify(declaredVersion)} (supported: 1, 2)`);
+    return c.problems;
+  }
   const metaOk = CheckSchema(c, "Metadata.json", registry.issue, meta);
   CheckFixtureFlag(c, "Metadata.json", meta, mode);
   if (!metaOk) return c.problems;
@@ -294,13 +451,15 @@ function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, all: LoadedIssue[]
     meta.articles.map((a) => a.path),
     "Metadata.json",
   );
-  if (issue.edition === "daily") {
+  if (version === 1 && issue.edition === "daily") {
     const [lo, hi] = SIZE_LIMITS.dailyArticleRange;
     if (meta.articles.length < lo || meta.articles.length > hi) c.Warn("Metadata.json", `daily issue has ${meta.articles.length} articles; guidance is ${lo}-${hi} (do not pad)`);
   }
 
   const usedCharts = new Set<string>();
   const usedTables = new Set<string>();
+  const usedDiagrams = new Set<string>();
+  const diagramIds = new Set(issue.diagrams.map((x) => x.id));
   for (const article of issue.articles) {
     const a = article.meta;
     const file = a.path;
@@ -313,7 +472,7 @@ function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, all: LoadedIssue[]
     for (const sid of a.sourceIds) if (!sourceIds.has(sid)) c.Error(file, `sourceId ${sid} does not resolve in Sources.json`);
     for (const rid of a.relatedArticleIds) {
       if (rid === a.id) c.Error(file, "article lists itself in relatedArticleIds");
-      else if (!globalArticleIds.has(rid)) c.Error(file, `relatedArticleId ${rid} does not resolve to any known article`);
+      else if (!globalArticleIds.has(rid)) (ctx.partial ? c.Warn : c.Error).call(c, file, `relatedArticleId ${rid} does not resolve to any known article${ctx.partial ? " (partial validation)" : ""}`);
     }
     for (const id of a.chartRefs) {
       usedCharts.add(id);
@@ -323,6 +482,12 @@ function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, all: LoadedIssue[]
       usedTables.add(id);
       if (!tableIds.has(id)) c.Error(file, `tableRef ${id} does not resolve`);
     }
+    if (version === 2) {
+      for (const id of a.diagramRefs ?? []) {
+        usedDiagrams.add(id);
+        if (!diagramIds.has(id)) c.Error(file, `diagramRef ${id} does not resolve`);
+      }
+    } else if (a.diagramRefs !== undefined) c.Error(file, "diagramRefs requires schema version 2");
     // date precision
     if (a.datePrecision === "unknown" && a.eventAt !== null) c.Error(file, "datePrecision unknown requires eventAt null");
     if (a.datePrecision === "datetime" && !(a.eventAt !== null && ParseOffsetDateTime(a.eventAt) !== null)) c.Error(file, "datePrecision datetime requires an offset date-time eventAt");
@@ -333,9 +498,10 @@ function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, all: LoadedIssue[]
     }
     // sections
     const headings = new Set(ExtractSectionHeadings(article.body));
-    const required = a.importance === "brief" ? BRIEF_ARTICLE_SECTIONS : FULL_ARTICLE_SECTIONS;
+    const required = version === 2 ? (a.importance === "brief" ? V2_BRIEF_ARTICLE_SECTIONS : V2_FULL_ARTICLE_SECTIONS) : a.importance === "brief" ? BRIEF_ARTICLE_SECTIONS : FULL_ARTICLE_SECTIONS;
     for (const section of required) if (!headings.has(section)) c.Error(file, `missing required section "## ${section}"`);
-    const cited = CheckMarkdownBody(c, file, issue, article.body, sourceIds, new Set(a.sourceIds), accessMap, globalArticleIds);
+    if (version === 2) CheckArticleV2(c, file, article, headings, { charts: chartIds, tables: tableIds, diagrams: diagramIds }, { charts: new Set(a.chartRefs), tables: new Set(a.tableRefs), diagrams: new Set(a.diagramRefs ?? []) });
+    const cited = CheckMarkdownBody(c, file, issue, article.body, sourceIds, new Set(a.sourceIds), accessMap, globalArticleIds, version === 2);
     if (cited.size === 0) c.Error(file, "article has no [S1]-style citations");
     for (const sid of a.sourceIds) if (!cited.has(sid)) c.Warn(file, `sourceId ${sid} is listed but never cited in the body`);
   }
@@ -380,6 +546,23 @@ function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, all: LoadedIssue[]
     if (!usedTables.has(table.id) && !issue.charts.some((x) => x.tableRef === table.id)) c.Warn(file, "table is not referenced by any article or chart");
   }
 
+  if (version === 2) {
+    CheckIdUnique(
+      c,
+      "diagram",
+      issue.diagrams.map((x) => x.id),
+      "Diagrams/",
+    );
+    for (const d of issue.diagrams) {
+      const file = `Diagrams/${d.id}.json`;
+      if (!CheckSchema(c, file, registry.diagram as ValidateFunction, d)) continue;
+      CheckFixtureFlag(c, file, d, mode);
+      CheckDiagram(c, file, d, sourceIds, d.fixture === true);
+      if (!usedDiagrams.has(d.id)) c.Warn(file, "diagram is not referenced by any article");
+    }
+    CheckCorrections(c, issue, sourceIds, ctx);
+  }
+
   // weekly -> daily references
   if (issue.edition === "weekly") {
     const parsed = ParseIssueId(issue.issueId);
@@ -409,7 +592,8 @@ function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, all: LoadedIssue[]
       if (r.issueId !== issue.issueId) c.Error("Review.json", `issueId ${r.issueId} does not match ${issue.issueId}`);
       if (r.decision !== "pass") c.Error("Review.json", "review decision is not pass");
       if (r.unresolvedMajorCount !== 0) c.Error("Review.json", `unresolvedMajorCount is ${r.unresolvedMajorCount}, must be 0`);
-      if (r.reviewerCount < 2) c.Error("Review.json", `reviewerCount is ${r.reviewerCount}; at least 2 independent review runs are required`);
+      if (version === 1 && r.reviewerCount < 2) c.Error("Review.json", `reviewerCount is ${r.reviewerCount}; at least 2 independent review runs are required`);
+      if (version === 2) CheckReviewV2(c, r);
       for (const check of r.checks) if (check.result !== "pass") c.Error("Review.json", `check failed: ${check.name}`);
       const reviewedMs = ParseOffsetDateTime(r.reviewedAt);
       if (reviewedMs === null) c.Error("Review.json", "reviewedAt is not a valid offset date-time");
@@ -440,6 +624,7 @@ export function ValidateContentRoot(root: string, options: ValidateOptions): Val
   // Article ids are global: known ids come from every loaded issue.
   const globalArticleIds = new Set<string>();
   const owner = new Map<string, string>();
+  const partial = options.partial === true;
   for (const issue of loaded.issues) {
     for (const a of Array.isArray(issue.metadata?.articles) ? issue.metadata.articles : []) {
       if (typeof a?.id !== "string") continue;
@@ -450,7 +635,7 @@ export function ValidateContentRoot(root: string, options: ValidateOptions): Val
     }
   }
   for (const issue of loaded.issues) {
-    for (const p of ValidateIssue(issue, options.fixtureMode, loaded.issues, globalArticleIds)) (p.level === "error" ? errors : warnings).push(p);
+    for (const p of ValidateIssue(issue, options.fixtureMode, { all: loaded.issues, globalArticleIds, articleOwner: owner, partial })) (p.level === "error" ? errors : warnings).push(p);
   }
   return { ok: errors.length === 0, errors, warnings, issues: loaded.issues };
 }

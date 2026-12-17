@@ -7,6 +7,7 @@ import type { FixtureMode } from "./Lib/Types.ts";
 
 const FIXTURES = path.join(REPOSITORY_ROOT, "Tests", "Fixtures");
 const DAILY = "Daily/2026/12/16";
+const DAILY_V2 = "Daily/2026/12/17";
 const WEEKLY = "Weekly/2026/W51";
 
 /** One negative fixture: a defect applied to a copy of the valid fixtures. */
@@ -15,8 +16,8 @@ interface InvalidCase {
   mode: FixtureMode;
   /** Substring that must appear in at least one validation error. */
   expected: string;
-  /** Issue directory kept in the case (the other edition is dropped unless keepBoth). */
-  issue: "daily" | "weekly";
+  /** Issue directories kept in the case: the schema v1 daily, the weekly, or the schema v2 daily together with the v1 daily it corrects. */
+  issue: "daily" | "weekly" | "dailyV2";
   /** Re-seal Review.json after the mutation so only the intended defect remains. */
   seal: boolean;
   /** Applies the defect; receives the case root. */
@@ -36,6 +37,9 @@ const EditJson = (root: string, rel: string, fn: (value: any) => void): void => 
   fn(value);
   WriteText(root, rel, `${JSON.stringify(value, null, 2)}\n`);
 };
+
+const FIGURE = `${DAILY_V2}/Articles/FictInferEngine.md`;
+const REVIEW_V2 = `${DAILY_V2}/Review.json`;
 
 const CASES: InvalidCase[] = [
   { name: "MissingSource", mode: "require", expected: "sourceId S2 does not resolve", issue: "daily", seal: true, mutate: (r) => EditJson(r, `${DAILY}/Sources.json`, (v) => (v.sources = v.sources.filter((s: { id: string }) => s.id !== "S2"))) },
@@ -74,6 +78,50 @@ const CASES: InvalidCase[] = [
   { name: "ChartMissingUnit", mode: "require", expected: "schema", issue: "daily", seal: true, mutate: (r) => EditJson(r, `${DAILY}/Charts/FxLatencyLine.json`, (v) => delete v.y.unit) },
   { name: "ChartInventedValue", mode: "require", expected: "y must be a finite number or null", issue: "daily", seal: true, mutate: (r) => EditJson(r, `${DAILY}/Charts/FxLatencyLine.json`, (v) => (v.rows[1].medianLatency = "約11")) },
   { name: "TableTypeMismatch", mode: "require", expected: "not a valid integer", issue: "daily", seal: true, mutate: (r) => EditJson(r, `${DAILY}/Tables/FxBenchmarkScores.json`, (v) => (v.rows[0].latencyMs = 420.5)) },
+  { name: "V2UnresolvedDirective", mode: "require", expected: "does not resolve to a chart of this issue", issue: "dailyV2", seal: true, mutate: (r) => EditText(r, FIGURE, "{{chart:fx-infer-throughput}}", "{{chart:fx-no-such-chart}}") },
+  { name: "V2DirectiveNotListed", mode: "require", expected: "is placed but not listed in diagramRefs", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => (v.articles[0].diagramRefs = v.articles[0].diagramRefs.filter((id: string) => id !== "fx-infer-stats"))) },
+  { name: "V2DirectiveInline", mode: "require", expected: "figure directive must be alone on its line", issue: "dailyV2", seal: true, mutate: (r) => EditText(r, FIGURE, "次の図に示す（概念図）。", "次の図 {{diagram:fx-infer-pipeline}} に示す（概念図）。") },
+  { name: "V2UnknownDirective", mode: "require", expected: "unknown directive", issue: "dailyV2", seal: true, mutate: (r) => EditText(r, FIGURE, "{{table:fx-infer-conditions}}", "{{figure:fx-infer-conditions}}") },
+  { name: "V2DirectivePlacedTwice", mode: "require", expected: "is placed more than once", issue: "dailyV2", seal: true, mutate: (r) => EditText(r, FIGURE, "{{chart:fx-infer-throughput}}", "{{chart:fx-infer-throughput}}\n\n{{chart:fx-infer-throughput}}") },
+  { name: "V2MissingSummary", mode: "require", expected: "missing summary", issue: "dailyV2", seal: true, mutate: (r) => EditText(r, FIGURE, /summary: .*\n/, "") },
+  { name: "V2ClaimSectionMissing", mode: "require", expected: 'the section "## 独立した検証・反証" is missing', issue: "dailyV2", seal: true, mutate: (r) => EditText(r, FIGURE, "## 独立した検証・反証", "## 第三者の測定") },
+  { name: "V2MajorWithoutAnalysis", mode: "require", expected: "must declare claimKinds including analysis", issue: "dailyV2", seal: true, mutate: (r) => EditText(r, FIGURE, "  - analysis\n", "") },
+  { name: "V2MissingReaderRole", mode: "require", expected: "missing required review role: reader", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, REVIEW_V2, (v) => (v.reviewRoles = v.reviewRoles.filter((x: { role: string }) => x.role !== "reader"))) },
+  { name: "V2OnlyTwoReviewers", mode: "require", expected: "at least 3 independent review runs", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, REVIEW_V2, (v) => (v.reviewerCount = 2)) },
+  { name: "V2SharedReviewerRun", mode: "require", expected: "reviewerRunId is shared by several roles", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, REVIEW_V2, (v) => (v.reviewRoles[2].reviewerRunId = v.reviewRoles[0].reviewerRunId)) },
+  {
+    name: "V2MajorPointUnaddressed",
+    mode: "require",
+    expected: "major improvement point is not addressed",
+    issue: "dailyV2",
+    seal: true,
+    mutate: (r) =>
+      EditJson(r, REVIEW_V2, (v) => {
+        v.reviewRoles[2].improvementPoints[0].addressed = false;
+        v.unresolvedMajorCount = 1;
+      }),
+  },
+  { name: "V2IllustrativeWithoutNature", mode: "require", expected: "must have required property 'nature'", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Diagrams/FxPatchExample.json`, (v) => delete v.nature) },
+  { name: "V2IllustrativeStatCards", mode: "require", expected: "statCards must be measured or reported", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Diagrams/FxInferStats.json`, (v) => (v.nature = "illustrative")) },
+  { name: "V2DiagramEdgeUnknownNode", mode: "require", expected: "edge target does not resolve to a node", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Diagrams/FxInferPipeline.json`, (v) => (v.edges[0].to = "nowhere")) },
+  { name: "V2DiagramUrlInText", mode: "require", expected: "must not contain URLs, HTML or code", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Diagrams/FxInferArchitecture.json`, (v) => (v.nodes[0].note = "詳細は https://evil.test/x を参照")) },
+  { name: "V2DiagramHtmlInText", mode: "require", expected: "schema", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Diagrams/FxInferPipeline.json`, (v) => (v.nodes[0].label = "<b>受信</b>")) },
+  { name: "V2DiagramFieldForWrongType", mode: "require", expected: "schema", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Diagrams/FxInferBeforeAfter.json`, (v) => (v.nodes = [{ id: "a", label: "x" }])) },
+  { name: "V2DiagramUnresolvedRef", mode: "require", expected: "diagramRef fx-no-such-diagram does not resolve", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => v.articles[2].diagramRefs.push("fx-no-such-diagram")) },
+  { name: "V2CorrectionTargetMissing", mode: "require", expected: "does not resolve to any known article", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => (v.corrections[0].targetArticleId = "fx-20990101-no-such-article")) },
+  { name: "V2CorrectionTargetSameIssue", mode: "require", expected: "must point to articles of past issues", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => (v.corrections[0].targetArticleId = "fx-20261217-fict-patch")) },
+  { name: "V2CorrectionWithoutSource", mode: "require", expected: "schema", issue: "dailyV2", seal: true, mutate: (r) => EditJson(r, `${DAILY_V2}/Metadata.json`, (v) => (v.corrections[0].sourceIds = [])) },
+  {
+    name: "V2DiagramsInV1Issue",
+    mode: "require",
+    expected: "unexpected file or directory in issue directory",
+    issue: "daily",
+    seal: true,
+    mutate: (r) => {
+      fs.mkdirSync(path.join(r, `${DAILY}/Diagrams`));
+      fs.copyFileSync(path.join(FIXTURES, `${DAILY_V2}/Diagrams/FxInferStats.json`), path.join(r, `${DAILY}/Diagrams/FxInferStats.json`));
+    },
+  },
   { name: "WeeklyMissingDaily", mode: "require", expected: "dailyRef daily-2026-12-16 does not exist", issue: "weekly", seal: true, mutate: () => undefined },
   { name: "WeeklyBadWeekDate", mode: "require", expected: "outside weekly-2026-W51", issue: "weekly", seal: true, mutate: (r) => EditJson(r, `${WEEKLY}/Metadata.json`, (v) => (v.missingDailyDates[0] = "2026-12-21")) },
   { name: "RelatedArticleMissing", mode: "require", expected: "does not resolve to any known article", issue: "weekly", seal: true, mutate: () => undefined },
@@ -87,11 +135,13 @@ export function GenerateInvalidFixtures(): void {
   fs.rmSync(invalidRoot, { recursive: true, force: true });
   for (const c of CASES) {
     const root = path.join(invalidRoot, c.name);
-    const rel = c.issue === "daily" ? DAILY : WEEKLY;
-    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
-    fs.cpSync(path.join(FIXTURES, rel), path.join(root, rel), { recursive: true });
+    const kept = c.issue === "daily" ? [DAILY] : c.issue === "weekly" ? [WEEKLY] : [DAILY, DAILY_V2];
+    for (const rel of kept) {
+      fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+      fs.cpSync(path.join(FIXTURES, rel), path.join(root, rel), { recursive: true });
+    }
     c.mutate(root);
-    if (c.seal) SealReview(path.join(root, rel));
+    if (c.seal) for (const rel of kept) SealReview(path.join(root, rel));
     fs.writeFileSync(path.join(root, "Expected.json"), `${JSON.stringify({ mode: c.mode, messageIncludes: c.expected }, null, 2)}\n`);
   }
 }

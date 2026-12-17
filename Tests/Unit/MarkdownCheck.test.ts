@@ -1,6 +1,6 @@
 // Unit tests for Markdown analysis: citations, headings, link allow list, raw HTML and MDX rejection.
 import { describe, expect, it } from "vitest";
-import { ExtractCitations, ExtractLinks, ExtractSectionHeadings, FindMarkdownProblems, StripCode } from "../../Scripts/Lib/MarkdownCheck.ts";
+import { ExtractCitations, ExtractFigureDirectives, ExtractLinks, ExtractSectionHeadings, FindMarkdownProblems, StripCode } from "../../Scripts/Lib/MarkdownCheck.ts";
 
 describe("Markdown extraction", () => {
   it("ignores code when extracting citations and headings", () => {
@@ -44,5 +44,40 @@ describe("Markdown safety", () => {
     ["reference javascript", "[r]: javascript:alert(1)"],
   ])("rejects %s", (_name, body) => {
     expect(FindMarkdownProblems(body).length).toBeGreaterThan(0);
+  });
+});
+
+describe("figure directives (schema version 2)", () => {
+  it("extracts well-formed directives alone on their lines", () => {
+    const body = "text\n\n{{chart:my-chart}}\n  {{table:t1}}  \n{{diagram:flow-a}}\n";
+    const { directives, problems } = ExtractFigureDirectives(body);
+    expect(problems).toEqual([]);
+    expect(directives).toEqual([
+      { kind: "chart", id: "my-chart", line: 3 },
+      { kind: "table", id: "t1", line: 4 },
+      { kind: "diagram", id: "flow-a", line: 5 },
+    ]);
+  });
+
+  it("ignores directives inside code fences and inline code", () => {
+    const body = "```\n{{chart:in-fence}}\n```\n\nUse `{{chart:inline}}` to place a chart.\n";
+    expect(ExtractFigureDirectives(body)).toEqual({ directives: [], problems: [] });
+  });
+
+  it("reports unknown, malformed and non-standalone directives", () => {
+    const messages = ExtractFigureDirectives("{{figure:a}}\n{{chart: spaced}}\n{{chart:Upper}}\nsee {{chart:a}} here\n> {{table:b}}\nsee {{video:x}} too\n").problems.map((p) => p.message);
+    expect(messages).toHaveLength(6);
+    expect(messages[0]).toContain("unknown directive");
+    expect(messages[1]).toContain("malformed figure directive");
+    expect(messages[2]).toContain("malformed figure directive");
+    expect(messages[3]).toContain("alone on its line");
+    expect(messages[4]).toContain("alone on its line");
+    expect(messages[5]).toContain("unknown directive");
+  });
+
+  it("is only enabled through the option", () => {
+    expect(FindMarkdownProblems("{{chart:a}}\n", { allowFigureDirectives: true })).toEqual([]);
+    expect(FindMarkdownProblems("{{figure:a}}\n", { allowFigureDirectives: true })).toHaveLength(1);
+    expect(FindMarkdownProblems("<b>x</b>\n", { allowFigureDirectives: true })).toHaveLength(1);
   });
 });

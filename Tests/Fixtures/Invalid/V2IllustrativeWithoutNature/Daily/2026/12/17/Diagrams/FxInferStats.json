@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "id": "fx-infer-stats",
+  "fixture": true,
+  "type": "statCards",
+  "title": "発表元が報告した主な数値（架空）",
+  "description": "発表元の自己測定による報告値。独立測定とは条件が異なるため、順位付けには使わない。",
+  "altText": "発表元の報告値のカード。スループット向上 1.6 倍、メモリ使用量 30 パーセント減。",
+  "nature": "reported",
+  "sourceIds": ["S1"],
+  "cards": [
+    { "label": "スループット（発表元の自己測定）", "value": "約1.6", "unit": "倍", "note": "1.0 比、発表元の社内ワークロード", "sourceIds": ["S1"] },
+    { "label": "メモリ使用量", "value": "30", "unit": "%減", "note": "共有キャッシュによる削減と説明", "sourceIds": ["S1"] }
+  ]
+}

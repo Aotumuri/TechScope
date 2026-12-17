@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "statCards must be measured or reported"
+}

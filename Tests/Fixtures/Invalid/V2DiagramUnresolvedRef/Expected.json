@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "diagramRef fx-no-such-diagram does not resolve"
+}

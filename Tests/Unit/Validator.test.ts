@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { LoadContentOrThrow, ContentLoadError, LoadContentRoot, ParseMarkdownFile } from "../../Scripts/Lib/ContentLoader.ts";
+import { CollectCorrectionNotices } from "../../Scripts/Lib/Corrections.ts";
 import { CanonicalizeJson, ComputeIssueDigest } from "../../Scripts/Lib/Digest.ts";
 import { REPOSITORY_ROOT } from "../../Scripts/Lib/SchemaRegistry.ts";
 import type { FixtureMode } from "../../Scripts/Lib/Types.ts";
@@ -24,7 +25,7 @@ describe("valid fixtures", () => {
     const report = ValidateContentRoot(FIXTURES, { fixtureMode: "require" });
     expect(report.errors).toEqual([]);
     expect(report.ok).toBe(true);
-    expect(report.issues.map((i) => i.issueId)).toEqual(["daily-2026-12-16", "weekly-2026-W51"]);
+    expect(report.issues.map((i) => i.issueId)).toEqual(["daily-2026-12-16", "daily-2026-12-17", "weekly-2026-W51"]);
     expect(report.warnings).toEqual([]);
   });
 
@@ -207,5 +208,78 @@ describe("size caps", () => {
 
   it("uses the daily fixture path as documented", () => {
     expect(fs.existsSync(path.join(DAILY, "Metadata.json"))).toBe(true);
+  });
+});
+
+describe("schema version 2", () => {
+  const V2_DIR = path.join(FIXTURES, "Daily", "2026", "12", "17");
+
+  it("loads summary, glossary, claim kinds and diagrams for the UI", () => {
+    const issue = LoadContentOrThrow(FIXTURES).find((i) => i.issueId === "daily-2026-12-17")!;
+    expect(issue.metadata?.schemaVersion).toBe(2);
+    expect(issue.diagrams.map((d) => d.type).sort()).toEqual(["architecture", "beforeAfter", "beforeAfter", "flowchart", "statCards", "timeline"]);
+    expect(issue.diagrams.find((d) => d.nature === "illustrative")?.id).toBe("fx-patch-example");
+    const major = issue.articles[0]!;
+    expect(major.summary).toContain("架空の推論エンジン");
+    expect(major.glossary.map((g) => g.term)).toEqual(["KV キャッシュ", "バッチ処理"]);
+    expect(major.claimKinds).toEqual(["vendor-claim", "independent-verification", "analysis"]);
+    expect(issue.articles[2]!.glossary).toEqual([]);
+    expect(issue.review?.reviewRoles?.map((r) => r.role)).toEqual(["fact-source", "technical", "reader"]);
+    // version 1 issues expose the same fields with empty defaults
+    const v1 = LoadContentOrThrow(FIXTURES).find((i) => i.issueId === "daily-2026-12-16")!;
+    expect(v1.diagrams).toEqual([]);
+    expect(v1.articles[0]!.summary).toBeNull();
+  });
+
+  it("includes Diagrams/ in the review digest", () => {
+    const dir = CopyFixtures();
+    const issueDir = path.join(dir, "Daily", "2026", "12", "17");
+    const base = ComputeIssueDigest(issueDir);
+    expect(base).toBe(JSON.parse(fs.readFileSync(path.join(issueDir, "Review.json"), "utf8")).draftDigest);
+    const file = path.join(issueDir, "Diagrams", "FxInferStats.json");
+    fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("約1.6", "約1.7"));
+    expect(ComputeIssueDigest(issueDir)).not.toBe(base);
+    expect(ValidateContentRoot(dir, { fixtureMode: "require" }).errors.some((e) => e.message.includes("draftDigest mismatch"))).toBe(true);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("allows a figure to be referenced without being placed, and renders none of its own", () => {
+    const issue = LoadContentOrThrow(FIXTURES).find((i) => i.issueId === "daily-2026-12-17")!;
+    expect(issue.articles[0]!.body).not.toContain("{{diagram:fx-infer-architecture}}");
+    expect(issue.articles[0]!.meta.diagramRefs).toContain("fx-infer-architecture");
+    expect(ValidateContentRoot(FIXTURES, { fixtureMode: "require" }).ok).toBe(true);
+  });
+
+  it("downgrades unresolved correction targets to warnings for partial validation", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fx-partial-"));
+    fs.mkdirSync(path.join(dir, "Daily", "2026", "12"), { recursive: true });
+    fs.cpSync(V2_DIR, path.join(dir, "Daily", "2026", "12", "17"), { recursive: true });
+    const strict = ValidateContentRoot(dir, { fixtureMode: "require" });
+    expect(strict.errors.some((e) => e.message.includes("does not resolve to any known article"))).toBe(true);
+    const partial = ValidateContentRoot(dir, { fixtureMode: "require", partial: true });
+    expect(partial.errors).toEqual([]);
+    expect(partial.warnings.filter((w) => w.message.includes("checked against the whole repository"))).toHaveLength(2);
+    expect(partial.warnings.filter((w) => w.message.includes("relatedArticleId"))).toHaveLength(2);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("rejects an unsupported schemaVersion", () => {
+    const dir = CopyFixtures();
+    const metaPath = path.join(dir, "Daily", "2026", "12", "17", "Metadata.json");
+    const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+    meta.schemaVersion = 3;
+    fs.writeFileSync(metaPath, JSON.stringify(meta));
+    expect(ValidateContentRoot(dir, { fixtureMode: "require" }).errors.some((e) => e.message.includes("unsupported schemaVersion 3"))).toBe(true);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("computes correction backlinks without touching the past issue", () => {
+    const issues = LoadContentOrThrow(FIXTURES);
+    const notices = CollectCorrectionNotices(issues);
+    expect([...notices.keys()].sort()).toEqual(["fx-20261216-fict-chip", "fx-20261216-nova-one-eval"]);
+    expect(notices.get("fx-20261216-fict-chip")).toMatchObject([{ issueId: "daily-2026-12-17", correction: { kind: "supplement" } }]);
+    const past = issues.find((i) => i.issueId === "daily-2026-12-16")!;
+    expect(past.metadata?.schemaVersion).toBe(1);
+    expect(past.metadata?.corrections).toBeUndefined();
   });
 });

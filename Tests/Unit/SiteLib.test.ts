@@ -138,7 +138,7 @@ describe("Site", () => {
     expect(() => BuildSite(loaded, false)).toThrow(SiteContentError);
     const site = BuildSite(loaded, true);
     expect(site.fixtureBuild).toBe(true);
-    expect(site.issues.map((i) => i.id)).toEqual(["daily-2026-12-16", "weekly-2026-W51"]);
+    expect(site.issues.map((i) => i.id)).toEqual(["daily-2026-12-17", "daily-2026-12-16", "weekly-2026-W51"]);
     expect(site.articleById.get("fx-20261216-nova-one-eval")?.path).toBe("articles/fx-20261216-nova-one-eval/");
   });
   it("builds an empty site from empty content", () => {

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aotumuri.github.io/TechScope/schemas/v2/Review.schema.json",
+  "title": "TechScope public review result (Review.json) v2",
+  "description": "Short public review result with three mandatory reviewer roles. AI review is not human verification and not a guarantee of facts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "issueId", "reviewedAt", "draftDigest", "reviewMethod", "checks", "decision", "unresolvedMajorCount", "reviewerCount", "reviewRoles"],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "issueId": {
+      "$ref": "Issue.schema.json#/$defs/issueId"
+    },
+    "fixture": {
+      "const": true
+    },
+    "reviewedAt": {
+      "$ref": "Issue.schema.json#/$defs/offsetDateTime"
+    },
+    "draftDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "reviewMethod": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "result"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "result": {
+            "enum": ["pass", "fail"]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "nameJa": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "noteJa": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "decision": {
+      "enum": ["pass", "fail"]
+    },
+    "unresolvedMajorCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reviewerCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "summaryJa": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Optional Japanese summary of the review for display."
+    },
+    "reviewRoles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "decision", "majorCount", "improvementPoints"],
+        "properties": {
+          "role": {
+            "enum": ["fact-source", "technical", "reader"]
+          },
+          "reviewerRunId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "decision": {
+            "enum": ["pass", "fail"]
+          },
+          "majorCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of improvementPoints with severity major raised by this role."
+          },
+          "summaryJa": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "improvementPoints": {
+            "type": "array",
+            "maxItems": 40,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["target", "severity", "finding", "suggestion", "addressed"],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "Article id, figure id or file the point refers to."
+                },
+                "severity": {
+                  "enum": ["major", "minor"]
+                },
+                "finding": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "suggestion": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "findingJa": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "suggestionJa": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "addressed": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

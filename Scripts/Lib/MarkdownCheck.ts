@@ -1,4 +1,4 @@
-// Markdown analysis for issue content: strips code, extracts headings/citations/links and rejects raw HTML, MDX and dangerous links.
+// Markdown analysis for issue content: strips code, extracts headings/citations/links/figure directives and rejects raw HTML, MDX and dangerous links.
 
 /** A problem found in Markdown. */
 export interface MarkdownProblem {
@@ -18,6 +18,38 @@ export const FULL_ARTICLE_SECTIONS: readonly string[] = ["概要", "何が新し
 
 /** Sections that brief articles must contain. */
 export const BRIEF_ARTICLE_SECTIONS: readonly string[] = ["概要", "重要性", "出典"];
+
+/** Sections that schema version 2 major and notable articles must contain. */
+export const V2_FULL_ARTICLE_SECTIONS: readonly string[] = ["限界・不確実性", "出典"];
+
+/** Sections that schema version 2 brief articles must contain. */
+export const V2_BRIEF_ARTICLE_SECTIONS: readonly string[] = ["出典"];
+
+/** Level-2 heading that each declared claim kind (front matter claimKinds) requires in the article body. */
+export const CLAIM_KIND_HEADINGS: Readonly<Record<string, string>> = {
+  "vendor-claim": "発表元の主張",
+  "independent-verification": "独立した検証・反証",
+  analysis: "TechScopeの考察",
+};
+
+/** Kinds of figures that can be placed inline with a directive. */
+export type FigureKind = "chart" | "table" | "diagram";
+
+/** A figure placement directive such as {{chart:my-chart}} on its own line. */
+export interface FigureDirective {
+  kind: FigureKind;
+  id: string;
+  line: number;
+}
+
+/** Options for FindMarkdownProblems. */
+export interface MarkdownCheckOptions {
+  /** Accept {{chart:ID}}, {{table:ID}} and {{diagram:ID}} directives (schema version 2) and check their syntax. */
+  allowFigureDirectives?: boolean;
+}
+
+const FIGURE_DIRECTIVE_LINE = /^\{\{(chart|table|diagram):([a-z0-9]+(?:-[a-z0-9]+)*)\}\}$/;
+const FIGURE_DIRECTIVE_INLINE = /\{\{\s*([A-Za-z][A-Za-z0-9]*)\s*:[^}]*\}\}/;
 
 const FENCE_PATTERN = /^ {0,3}(`{3,}|~{3,})/;
 
@@ -57,6 +89,39 @@ export function ExtractSectionHeadings(body: string): string[] {
     if (m) result.push((m[1] as string).trim());
   }
   return result;
+}
+
+/**
+ * Extracts figure placement directives and reports malformed ones. Code fences and inline code are ignored.
+ *
+ * @param body - Markdown text.
+ * @returns The valid directives in order, plus problems for unknown, malformed or non-standalone directives.
+ */
+export function ExtractFigureDirectives(body: string): { directives: FigureDirective[]; problems: MarkdownProblem[] } {
+  const directives: FigureDirective[] = [];
+  const problems: MarkdownProblem[] = [];
+  StripCode(body).forEach((line, i) => {
+    const lineNo = i + 1;
+    const trimmed = line.trim();
+    const exact = FIGURE_DIRECTIVE_LINE.exec(trimmed);
+    if (exact) {
+      directives.push({ kind: exact[1] as FigureKind, id: exact[2] as string, line: lineNo });
+      return;
+    }
+    const wholeLine = /^\{\{.*\}\}$/.test(trimmed);
+    const inline = FIGURE_DIRECTIVE_INLINE.exec(line);
+    if (!wholeLine && !inline) return;
+    const name = (/^\{\{\s*([A-Za-z][A-Za-z0-9]*)/.exec(trimmed) ?? inline)?.[1];
+    const known = name === "chart" || name === "table" || name === "diagram";
+    if (wholeLine) {
+      problems.push({ line: lineNo, message: known ? `malformed figure directive "${trimmed}" (write {{${name}:ID}} with a lowercase hyphenated ID and no spaces)` : `unknown directive "${trimmed}" (only {{chart:ID}}, {{table:ID}} and {{diagram:ID}} exist)` });
+    } else {
+      const inlineName = (inline as RegExpExecArray)[1];
+      const inlineKnown = inlineName === "chart" || inlineName === "table" || inlineName === "diagram";
+      problems.push({ line: lineNo, message: inlineKnown ? "figure directive must be alone on its line" : `unknown directive "{{${inlineName}:...}}" (only {{chart:ID}}, {{table:ID}} and {{diagram:ID}} exist)` });
+    }
+  });
+  return { directives, problems };
 }
 
 /**
@@ -121,15 +186,19 @@ export function FindLinkProblem(link: MarkdownLink): string | null {
  * Finds raw HTML, MDX constructs and disallowed links in Markdown.
  *
  * @param body - Markdown text (front matter already removed).
+ * @param options - Whether figure directives are accepted (schema version 2).
  * @returns The problems found; empty when the Markdown is safe.
  */
-export function FindMarkdownProblems(body: string): MarkdownProblem[] {
+export function FindMarkdownProblems(body: string, options: MarkdownCheckOptions = {}): MarkdownProblem[] {
   const problems: MarkdownProblem[] = [];
+  const allowDirectives = options.allowFigureDirectives === true;
   StripCode(body).forEach((line, i) => {
+    if (allowDirectives && FIGURE_DIRECTIVE_LINE.test(line.trim())) return;
     if (/<\/?[A-Za-z!?]/.test(line)) problems.push({ line: i + 1, message: "raw HTML is not allowed (use Markdown; wrap literal '<x' in a code span)" });
     if (/^\s*(import|export)\s/.test(line)) problems.push({ line: i + 1, message: "MDX import/export is not allowed" });
     if (/^\s*\{[^}]*\}\s*$/.test(line) && !/\$/.test(line)) problems.push({ line: i + 1, message: "MDX expression is not allowed" });
   });
+  if (allowDirectives) problems.push(...ExtractFigureDirectives(body).problems);
   for (const link of ExtractLinks(body)) {
     const reason = FindLinkProblem(link);
     if (reason) problems.push({ line: link.line, message: reason });

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "id": "fx-infer-before-after",
+  "fixture": true,
+  "type": "beforeAfter",
+  "title": "1.0 から 2.0 への変化（発表元の説明）",
+  "description": "発表元が示す変更点の整理。効果の大きさは独立測定の節で別に扱う。",
+  "altText": "左に 1.0 の挙動、右に 2.0 の挙動を並べた比較。",
+  "nature": "reported",
+  "sourceIds": [
+    "S1"
+  ],
+  "before": {
+    "label": "1.0（従来）",
+    "items": [
+      "リクエストごとにキャッシュを持つ",
+      "同じ前置き文でも毎回計算する",
+      "バッチは固定サイズ"
+    ]
+  },
+  "after": {
+    "label": "2.0（今回）",
+    "items": [
+      "リクエスト間でキャッシュを共有する",
+      "一致した前置き部分は再利用する",
+      "バッチは負荷に応じて動的に組む"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "a",
+      "label": "x"
+    }
+  ]
+}

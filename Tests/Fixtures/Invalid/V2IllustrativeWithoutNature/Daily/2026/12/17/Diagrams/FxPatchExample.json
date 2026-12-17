@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "id": "fx-patch-example",
+  "fixture": true,
+  "type": "beforeAfter",
+  "title": "回避策の適用例（説明用の架空の設定）",
+  "description": "回避策の考え方を示すために TechScope が作った架空の設定例。実測値でも勧告の引用でもない。",
+  "altText": "危険な設定の例と、回避策を適用した設定の例を並べた説明用の比較。",
+  "sourceIds": [],
+  "before": {
+    "label": "適用前（例）",
+    "items": [
+      "外部ページのスクリプトを許可する",
+      "拡張機能の自動更新を止めている"
+    ]
+  },
+  "after": {
+    "label": "適用後（例）",
+    "items": [
+      "外部ページのスクリプトを既定で制限する",
+      "拡張機能の自動更新を有効にする"
+    ]
+  }
+}

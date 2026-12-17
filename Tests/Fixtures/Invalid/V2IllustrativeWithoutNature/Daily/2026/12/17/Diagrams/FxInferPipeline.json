@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "id": "fx-infer-pipeline",
+  "fixture": true,
+  "type": "flowchart",
+  "title": "リクエスト処理の流れ（概念図）",
+  "description": "共有キャッシュを使うかどうかで処理が分かれる、架空エンジンの処理手順の概念図。",
+  "altText": "リクエストを受け取り、共有キャッシュに一致すれば再利用、しなければ計算して保存し、どちらも出力に進む流れ図。",
+  "nature": "conceptual",
+  "sourceIds": ["S2"],
+  "direction": "LR",
+  "nodes": [
+    { "id": "recv", "label": "リクエスト受信", "kind": "start" },
+    { "id": "hit", "label": "共有キャッシュに一致？", "kind": "decision" },
+    { "id": "reuse", "label": "計算済みの部分を再利用", "kind": "process" },
+    { "id": "compute", "label": "残りを計算してキャッシュへ保存", "kind": "process" },
+    { "id": "out", "label": "トークンを逐次出力", "kind": "end" }
+  ],
+  "edges": [
+    { "from": "recv", "to": "hit" },
+    { "from": "hit", "to": "reuse", "label": "はい" },
+    { "from": "hit", "to": "compute", "label": "いいえ" },
+    { "from": "reuse", "to": "compute", "label": "不足分" },
+    { "from": "reuse", "to": "out" },
+    { "from": "compute", "to": "out" }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "missing required review role: reader"
+}

@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aotumuri.github.io/TechScope/schemas/v2/Diagram.schema.json",
+  "title": "TechScope declarative diagram v2",
+  "description": "Declarative explanatory diagram: flowchart, architecture, beforeAfter, timeline or statCards. No code, URLs or HTML; text fields reject angle brackets. illustrative and conceptual diagrams are labeled as such on the site and never carry measured data.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "type", "title", "description", "altText", "nature", "sourceIds"],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "id": {
+      "$ref": "Issue.schema.json#/$defs/stableId"
+    },
+    "fixture": {
+      "const": true
+    },
+    "type": {
+      "enum": ["flowchart", "architecture", "beforeAfter", "timeline", "statCards"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[^<>]+$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "pattern": "^[^<>]+$"
+    },
+    "altText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "pattern": "^[^<>]+$"
+    },
+    "nature": {
+      "enum": ["measured", "reported", "illustrative", "conceptual"],
+      "description": "measured/reported: backed by sources. illustrative: invented example input or output. conceptual: schematic explanation without data."
+    },
+    "sourceIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "Issue.schema.json#/$defs/sourceId"
+      }
+    },
+    "direction": {
+      "enum": ["TB", "LR"]
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,39}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[^<>]+$"
+          },
+          "kind": {
+            "enum": ["start", "end", "process", "decision", "data", "component", "external"]
+          },
+          "group": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,39}$"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^<>]+$"
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "maxItems": 80,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to"],
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,39}$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,39}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[^<>]+$"
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,39}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[^<>]+$"
+          }
+        }
+      }
+    },
+    "before": {
+      "$ref": "#/$defs/side"
+    },
+    "after": {
+      "$ref": "#/$defs/side"
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "label"],
+        "properties": {
+          "date": {
+            "$ref": "Issue.schema.json#/$defs/dateOrDateTime"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[^<>]+$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^<>]+$"
+          }
+        }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "value"],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[^<>]+$"
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "^[^<>]+$"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "pattern": "^[^<>]+$"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^<>]+$"
+          },
+          "sourceIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "Issue.schema.json#/$defs/sourceId"
+            }
+          }
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "flowchart"
+          }
+        }
+      },
+      "then": {
+        "required": ["direction", "nodes", "edges"],
+        "properties": {
+          "type": true
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": ["groups"]
+            },
+            {
+              "required": ["before"]
+            },
+            {
+              "required": ["after"]
+            },
+            {
+              "required": ["events"]
+            },
+            {
+              "required": ["cards"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "architecture"
+          }
+        }
+      },
+      "then": {
+        "required": ["groups", "nodes", "edges"],
+        "not": {
+          "anyOf": [
+            {
+              "required": ["before"]
+            },
+            {
+              "required": ["after"]
+            },
+            {
+              "required": ["events"]
+            },
+            {
+              "required": ["cards"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "beforeAfter"
+          }
+        }
+      },
+      "then": {
+        "required": ["before", "after"],
+        "not": {
+          "anyOf": [
+            {
+              "required": ["direction"]
+            },
+            {
+              "required": ["nodes"]
+            },
+            {
+              "required": ["edges"]
+            },
+            {
+              "required": ["groups"]
+            },
+            {
+              "required": ["events"]
+            },
+            {
+              "required": ["cards"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "timeline"
+          }
+        }
+      },
+      "then": {
+        "required": ["events"],
+        "not": {
+          "anyOf": [
+            {
+              "required": ["direction"]
+            },
+            {
+              "required": ["nodes"]
+            },
+            {
+              "required": ["edges"]
+            },
+            {
+              "required": ["groups"]
+            },
+            {
+              "required": ["before"]
+            },
+            {
+              "required": ["after"]
+            },
+            {
+              "required": ["cards"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "statCards"
+          }
+        }
+      },
+      "then": {
+        "required": ["cards"],
+        "not": {
+          "anyOf": [
+            {
+              "required": ["direction"]
+            },
+            {
+              "required": ["nodes"]
+            },
+            {
+              "required": ["edges"]
+            },
+            {
+              "required": ["groups"]
+            },
+            {
+              "required": ["before"]
+            },
+            {
+              "required": ["after"]
+            },
+            {
+              "required": ["events"]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "side": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "items"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^<>]+$"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^<>]+$"
+          }
+        }
+      }
+    }
+  }
+}

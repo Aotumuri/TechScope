@@ -1,0 +1,4 @@
+{
+  "mode": "require",
+  "messageIncludes": "edge target does not resolve to a node"
+}

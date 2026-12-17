@@ -3,7 +3,7 @@
   "issueId": "weekly-2026-W51",
   "fixture": true,
   "reviewedAt": "2026-12-21T01:30:00+09:00",
-  "draftDigest": "sha256:2533495f701588d11aafedf7372887fc0705835ceef5b97cd1a32bf209c7994f",
+  "draftDigest": "sha256:56aa8fdc45fa57ce283512d4e8450acf4ccebac36e22b780ac2b67e0b1320794",
   "reviewMethod": "架空のテスト用レビュー。実際の審査ではない。",
   "checks": [
     {
