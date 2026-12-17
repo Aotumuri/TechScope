@@ -1,0 +1,28 @@
+{
+  "name": "techscope",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "gray-matter": "^4.0.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "check-commits": "tsx Scripts/CheckCommits.ts",
+    "format": "prettier --write .",
+    "publish:issue": "tsx Scripts/Publish.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "validate": "tsx Scripts/Validate.ts"
+  }
+}
