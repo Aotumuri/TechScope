@@ -1,0 +1,57 @@
+name: Deploy
+
+# Build, verify and deploy to GitHub Pages. Runs only for pushes to main. No research, LLM calls or e-mail.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm validate
+      - name: Install Chromium for E2E
+        run: pnpm exec playwright install --with-deps chromium
+      - name: E2E (fixture and empty builds under /TechScope/)
+        run: pnpm test:e2e
+      - name: Production build (real content, no fixtures)
+        run: pnpm build
+      - name: Ensure no fixture content in the production artifact
+        run: |
+          if grep -rIl --include='*.html' -e 'data-testid="fixture-banner"' -e 'banner--site' dist; then exit 1; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
