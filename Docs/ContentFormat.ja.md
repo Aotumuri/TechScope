@@ -2,6 +2,20 @@
 
 正式な規則は `Schemas/V1/*.schema.json`、`Schemas/V2/*.schema.json` と `Editorial/` にあります。このページはサイトとツールがそれらをどう扱うかを説明します。`Metadata.json` の `schemaVersion`（1または2）が号全体のスキーマ集合を決め、号内のすべてのJSONが同じ値を持ちます。v1は最初に発行された号の形式で、そのまま有効です。新しい号はv2を使います。以下の「v2」付きの項目はv1にはありません。
 
+## 規則リビジョン（v2）
+
+`Metadata.json` の任意の整数 `rulesRevision`（1 または 2。省略時は 1）。以下で「rev 2」とある項目と検査は `rulesRevision >= 2` のときだけ必須です。リビジョン導入前に発行された号は項目を持たず、そのまま検証を通ります。新しい号は `rulesRevision: 2` を設定します。
+
+| 項目（rev 2 = リビジョン2で必須）                                         | 意味と検査                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Metadata.json` `finalCheckedAt`（rev 2）                                 | 対象期間の終了後に行った最後の出典再確認。オフセット付き日時で、`periodEndExclusive` 以後・`preparedAt` 以前（指定があれば常に検査）。                                                                                                            |
+| 記事 `timeBasis` `{kind, note?}`（主要・注目は rev 2）                    | `eventAt` をどう確定したか: `official-api`、`page-metadata`、`timestamped-publication`、`secondary-report`、`date-only-inference`、`unknown`。後ろ2つでは `datePrecision` は `date` か `unknown`、`note` は空でないこと（指定があれば常に検査）。 |
+| 本文中のラベル `【発表元の主張】` `【独立評価】` `【TechScopeの考察】`    | 段落または箇条書き項目の先頭。`vendor-claim`・`independent-verification`・`analysis` に対応（コード内は無視）。宣言していない種別のラベルは rev 2 でエラー。                                                                                      |
+| `Review.json` `reviewRoles[].minorCount`・`minorOmittedCount`（rev 2）    | `minorCount` = 掲載した軽微な指摘の数 + `minorOmittedCount`（`minorCount` があれば常に検査）。省略分の詳細は非公開の運営記録に残す。                                                                                                              |
+| 改善点の `reasonNotAddressed`（`addressed` が false のとき rev 2 で必須） | 修正しない理由（日本語または英語、10文字以上）。                                                                                                                                                                                                  |
+| `reviewRoles[reader].comprehensionChecks[]`（rev 2）                      | 主要記事ごとに `{target, whatIsNew, differenceFromBefore, uses}`（読者審査者自身の言葉、各400文字まで）。`target` はその号の記事。                                                                                                                |
+| `Review.json` `privateRecordNote`（任意）                                 | 存在する非公開記録（候補・採否記録、省略した軽微な指摘）を言葉で説明する。パスやURLは書かない。                                                                                                                                                   |
+
 ## 配置
 
 ```text
@@ -42,6 +56,8 @@ Content/Weekly/2026/W51/    同じ構成。Metadata.json に dailyRefs / missing
 
 生HTML、MDX、スクリプトは拒否します。使えるリンクは `https://`、`#anchor`、`article:<id>`、`issue:<id>`。画像は `Assets/` のみ（`/assets/<号ID>/<ファイル>` で配信。スクリプト・イベント属性・外部参照を含むSVGはビルド失敗）。出典は主張の直後に `[S1]` と書きます。
 
+本文中のラベル（v2）: 段落または箇条書き項目の先頭に、`【発表元の主張】`・`【独立評価】`・`【TechScopeの考察】` のいずれかを正確にこの表記で置けます（上記の主張種別に対応。`Scripts/Lib/MarkdownCheck.ts` の `ExtractClaimLabels` が抽出）。宣言した主張種別は、その見出しまたは同じ種別のラベルが1つ以上あれば満たされます。`rulesRevision >= 2` では、`claimKinds` で宣言していない種別のラベルはエラーです。
+
 必須の見出し: v1の重要・注目記事は 概要 / 何が新しいか / 仕組み / 意義 / 限界・不確実性 / 出典、短報は 概要 / 重要性 / 出典。v2は全記事に `## 出典`、重要・注目記事に `## 限界・不確実性` だけを求め、それ以外の構成は自由です（`Editorial/Daily.md` に従う）。宣言した主張種別には見出しが必要です: `## 発表元の主張`（vendor-claim）、`## 独立した検証・反証`（independent-verification）、`## TechScopeの考察`（analysis）。重要記事は `analysis` を宣言します。
 
 ### 本文中の図の配置ディレクティブ（v2）
@@ -71,15 +87,15 @@ Content/Weekly/2026/W51/    同じ構成。Metadata.json に dailyRefs / missing
 
 `Diagrams/*.json`（`Schemas/V2/Diagram.schema.json`）。共通項目: `schemaVersion: 2`、`id`、任意の `fixture`、`type`、`title`、`description`、`altText`（すべて必須）、`nature`（必須）、`sourceIds`。コード・URL・HTMLは使えません（文字列は `<` `>` を拒否、`://`・`javascript:`・`data:` は検証で拒否）。大きさに上限があります（例: ノード40、辺80、ラベル80文字）。
 
-| `type`         | 項目                                                                                                                                     |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `flowchart`    | `direction`（`TB`/`LR`）、`nodes[]`（`id`、`label`、`kind` start/end/process/decision/data、`note`）、`edges[]`（`from`、`to`、`label`） |
-| `architecture` | `groups[]`（`id`、`label`）、`nodes[]`（上記に `group` を追加、kind は component/external も可）、`edges[]`、任意の `direction`          |
-| `beforeAfter`  | `before` と `after`（それぞれ `{label, items[]}`）                                                                                       |
-| `timeline`     | `events[]`（`date` は日付または日時、`label`、`description`）                                                                            |
-| `statCards`    | `cards[]`（`label`、文字列の `value`、`unit`、`note`、`sourceIds`）                                                                      |
+| `type`         | 項目                                                                                                                                                      |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `flowchart`    | `direction`（`TB`/`LR`）、`nodes[]`（`id`、`label`、`kind` start/end/process/decision/data、`note`）、`edges[]`（`from`、`to`、`label`、`bidirectional`） |
+| `architecture` | `groups[]`（`id`、`label`）、`nodes[]`（上記に `group` を追加、kind は component/external も可）、`edges[]`（同上）、任意の `direction`                   |
+| `beforeAfter`  | `before` と `after`（それぞれ `{label, items[]}`）                                                                                                        |
+| `timeline`     | `events[]`（`date` は日付または日時、`label`、`description`）                                                                                             |
+| `statCards`    | `cards[]`（`id`、`partOf`、`label`、文字列の `value`、`unit`、`note`、`sourceIds`）                                                                       |
 
-`nature`: `measured` と `reported` は出典が必要（実コンテンツ）でデータを持てます。`illustrative` は説明用に作った入出力の例、`conceptual` は概念図です。サイトは illustrative と conceptual を見える形でラベル表示します。`statCards` は `measured` か `reported` のみ。辺は存在するノードidを、architectureのノードは存在するグループを参照します。
+`nature`: `measured` と `reported` は出典が必要（実コンテンツ）でデータを持てます。`illustrative` は説明用に作った入出力の例、`conceptual` は概念図です。サイトは illustrative と conceptual を見える形でラベル表示します。`statCards` は `measured` か `reported` のみ。辺は存在するノードidを、architectureのノードは存在するグループを参照します。`bidirectional: true` の辺は双方向のやり取りで、両端に矢印を付けて描きます（フローチャートと構成図）。`statCards` のカードには、図の中で一意な `id` と、その量を含む別のカードのidを指す `partOf` を付けられます（存在しないid、自分自身、循環は検証エラー）。描画側は `partOf` のカードを独立した数値ではなく包含される内訳として見せます。どちらも追加項目で、付けない図はこれまでどおりです。
 
 ## 訂正（v2）
 
@@ -87,8 +103,8 @@ Content/Weekly/2026/W51/    同じ構成。Metadata.json に dailyRefs / missing
 
 ## 審査記録（v2）
 
-`Review.json` は `summaryJa` と `reviewRoles[]`（`role` は `fact-source`・`technical`・`reader`。`reviewerRunId`、`decision`、`majorCount`、`summaryJa`、`improvementPoints[]`（`target`、`severity`、`finding`、`suggestion`、任意の `findingJa`・`suggestionJa`、`addressed`））を追加します。検証は3役割すべての存在と合格、`reviewerCount >= 3`、`unresolvedMajorCount` 0、重大な指摘がすべて対応済みであることを要求します。`Scripts/SealReview.ts` が `draftDigest` を書き込みます（`Diagrams/` も他のファイルと同様に対象）。
+`Review.json` は `summaryJa` と `reviewRoles[]`（`role` は `fact-source`・`technical`・`reader`。`reviewerRunId`、`decision`、`majorCount`、`summaryJa`、`improvementPoints[]`（`target`、`severity`、`finding`、`suggestion`、任意の `findingJa`・`suggestionJa`、`addressed`））を追加します。検証は3役割すべての存在と合格、`reviewerCount >= 3`、`unresolvedMajorCount` 0、重大な指摘がすべて対応済みであることを要求します。任意または rev 2 の追加項目: `minorCount`、`minorOmittedCount`、`reasonNotAddressed`、読者役割の `comprehensionChecks[]`、最上位の `privateRecordNote`（上の「規則リビジョン」を参照）。`Scripts/SealReview.ts` が `draftDigest` を書き込みます（`Diagrams/` も他のファイルと同様に対象）。
 
 ## フィクスチャ
 
-`"fixture": true` は架空データです。`pnpm build:fixtures`（内容は `Tests/Fixtures`）だけが受け付け、通常のビルドは見つけると失敗します。フィクスチャのページにはバナーが表示され、サイト全体にもフィクスチャビルドのバナーが出ます。`Tests/Fixtures/Daily/2026/12/17` がv2の例です（5種類のダイアグラム、ディレクティブ、用語集、訂正、3役割の審査）。`Tests/Fixtures/Invalid/` には規則ごとの失敗例があり、`Scripts/GenerateInvalidFixtures.ts` が生成します。
+`"fixture": true` は架空データです。`pnpm build:fixtures`（内容は `Tests/Fixtures`）だけが受け付け、通常のビルドは見つけると失敗します。フィクスチャのページにはバナーが表示され、サイト全体にもフィクスチャビルドのバナーが出ます。`Tests/Fixtures/Daily/2026/12/17` が `rulesRevision: 2` のv2の例です（5種類のダイアグラム、ディレクティブ、用語集、訂正、3役割の審査、`finalCheckedAt`、`timeBasis`、軽微な指摘の件数、理解確認、本文中のラベル、双方向の辺、入れ子の数値カード）。`Tests/Fixtures/Invalid/` には規則ごとの失敗例があり、`Scripts/GenerateInvalidFixtures.ts` が生成します。

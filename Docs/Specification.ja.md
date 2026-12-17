@@ -232,3 +232,21 @@ Phase 5: ユーザーの公開・自動push・メール許可を確認して運�
 - `Review.json` の `reviewRoles[]`（`fact-source|technical|reader`、各役割の改善点と対応済み）、`reviewerCount >= 3`、日本語表示用の `summaryJa` など。ダイジェストは `Diagrams/` を含む。号の確定に `Scripts/SealReview.ts` を使う。
 
 **その他**: README・Architecture・Operations・ContentFormat の「`Content/` が空」「実号なし」の古い記述を更新した。架空のv2フィクスチャ（`Tests/Fixtures/Daily/2026/12/17`）と失敗例を追加した。UI（記事の冒頭の要点、図の本文内表示、審査情報の折りたたみ、モバイル対応）は別の作業で実装する。
+
+## 14. v0.3 変更履歴（2号目の独立審査に基づく品質規則の改訂）
+
+2026-12-17号に対する2回目の独立審査を受け、新機能の追加ではなく既存機能で記事の質を上げることを主目的に、編集規則と最小限のスキーマ・検証を改訂した（スキーマはv2のまま追加のみ。発行済みの号は変更なしで検証を通る）。
+
+**編集規則（`Editorial/`、`AGENTS.md`、`Docs/MusePrompts.ja.md`。全運営エージェントに適用）**
+
+- 評価元の直接調査: 独立評価はベンダーの引用や二次報道で終えず、評価機関自身のページ・方法・元データを読む。サンプル数、採点方法、不確実性、費用、所要時間を記録し、順位や点差だけから有意差を主張しない。間接参照ならその旨を明示。「誤差範囲は未公表」等は評価機関のページで確認し、取得時刻を添えて「取得時点では」と書く（例: Vals AI の Hydra 1 Flash / GLM 5.3 Flash / Legal Research）。
+- 一次資料の代替経路: 取得できないときは公式ブログ、モデルカード、技術報告書、論文、リポジトリ、ドキュメント等を探す。bot対策は回避しない。制約を開示し、後日読めれば次号で `supplement`（例: π1）。
+- 構成の柔軟化（7つの問いはチェックリスト）、本文中のラベル、図表の点検項目、言語（見出しは具体的な現象を示す）、記事種別ごとの読者の必要、審査記録の具体化、日時の検証、ニュース選定（基礎研究・論文・ネットワーク・言語処理系の継続調査、非公開の採否記録の独立審査）、訂正の判断基準と作業例。
+
+**スキーマ・検証（追加のみ）**
+
+- `Metadata.json` の `rulesRevision`（省略時1）。リビジョン2でのみ必須になる規則: `finalCheckedAt`、主要・注目記事の `timeBasis`、役割ごとの `minorCount`/`minorOmittedCount`（整合）、未対応の指摘の `reasonNotAddressed`、読者役割の `comprehensionChecks[]`、宣言していない本文ラベルの禁止。
+- 記事の `timeBasis`、本文中のラベル（`ExtractClaimLabels`）、辺の `bidirectional`、`statCards` の `id`/`partOf`（存在・自己参照・循環を検査）、`Review.json` の `privateRecordNote`。
+- フィクスチャ（2026-12-17号）を `rulesRevision: 2` に更新し、規則ごとの失敗例を追加。実際の発行済み2号（12-16、12-17）は項目を持たず、エラー0で検証を通る。
+
+UI側（ラベルのバッジ表示、双方向矢印、`partOf` の入れ子表示、`timeBasis`・`finalCheckedAt`・理解確認の管理情報への表示）は別の作業で実装する。
