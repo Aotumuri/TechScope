@@ -58,6 +58,9 @@ test.describe("javascript disabled: schema version 2 article", () => {
     const details = page.locator("[data-diagram-id=fx-infer-pipeline] details.diagram-text");
     await details.locator("summary").click();
     await expect(details.locator("ol li").first()).toBeVisible();
+    // Without scripts there is no tooltip element and the native title still carries the definition.
+    await expect(page.locator("#glossary-tooltip")).toHaveCount(0);
+    await expect(page.locator("a.term").first()).toHaveAttribute("title", /言語モデルが文章を生成する途中/);
     // A term link jumps to its glossary entry using only the URL fragment.
     await page.locator("a.term").first().click();
     await expect(page).toHaveURL(/#glossary-0$/);

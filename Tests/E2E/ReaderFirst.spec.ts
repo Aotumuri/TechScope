@@ -85,7 +85,8 @@ test.describe("inline figures", () => {
     await page.goto(`${BASE}${V2_ARTICLE}`);
     const unplaced = page.getByTestId("unplaced-figures");
     await expect(unplaced.locator("[data-diagram-id=fx-infer-architecture]")).toBeVisible();
-    await expect(unplaced.locator("figure")).toHaveCount(1);
+    await expect(unplaced.locator("[data-diagram-id=fx-infer-investment]")).toBeVisible();
+    await expect(unplaced.locator("figure")).toHaveCount(2);
     expect(await Top(page, "[data-testid=unplaced-figures]")).toBeGreaterThan(await Top(page, "[data-chart-id=fx-infer-throughput]"));
     expect(await Top(page, "[data-testid=unplaced-figures]")).toBeLessThan(await Top(page, "#source-details"));
   });
@@ -105,6 +106,8 @@ test.describe("inline figures", () => {
 
   test("glossary: first use of a term links to its definition and the glossary block lists it", async ({ page }) => {
     await page.goto(`${BASE}${V2_ARTICLE}`);
+    await ScrollThrough(page);
+    await page.waitForFunction(() => window.scrollY === 0);
     const term = page.locator("a.term", { hasText: "KV キャッシュ" });
     await expect(term).toHaveCount(1);
     await expect(term).toHaveAttribute("href", "#glossary-0");
