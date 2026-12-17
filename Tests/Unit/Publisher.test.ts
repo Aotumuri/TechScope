@@ -8,6 +8,10 @@ import { CheckCommitRange } from "../../Scripts/CheckCommits.ts";
 import { AcquirePublishLock, PublishError, PublishIssue } from "../../Scripts/Lib/Publisher.ts";
 import { REPOSITORY_ROOT } from "../../Scripts/Lib/SchemaRegistry.ts";
 
+// Isolate git from the machine's global and system configuration (signing, hooksPath, identity).
+process.env.GIT_CONFIG_GLOBAL = "/dev/null";
+process.env.GIT_CONFIG_NOSYSTEM = "1";
+
 const COAUTHOR = "Alice Example <1+alice@users.noreply.github.com>";
 const FIXTURES = path.join(REPOSITORY_ROOT, "Tests", "Fixtures");
 const temps: string[] = [];
@@ -172,6 +176,7 @@ describe("PublishIssue", () => {
     AddFixture(work, "Daily/2026/12/16");
     // a pre-receive hook on the remote rejects every push
     fs.writeFileSync(path.join(remote, "hooks", "pre-receive"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+    Git(remote, "config", "core.hooksPath", path.join(remote, "hooks"));
     const head = Git(work, "rev-parse", "HEAD");
     expect(() => PublishIssue(Options(work, "daily-2026-12-16", true))).toThrow(/push rejected/);
     expect(Git(work, "rev-parse", "HEAD")).toBe(head);

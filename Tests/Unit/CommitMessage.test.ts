@@ -7,6 +7,10 @@ import { describe, expect, it } from "vitest";
 import { BuildPublishMessage, CheckCommitMessage, PUBLISH_SUBJECT_PATTERN, ReadCoauthor } from "../../Scripts/Lib/CommitMessage.ts";
 import { REPOSITORY_ROOT } from "../../Scripts/Lib/SchemaRegistry.ts";
 
+// Isolate git from the machine's global and system configuration (signing, hooksPath, identity).
+process.env.GIT_CONFIG_GLOBAL = "/dev/null";
+process.env.GIT_CONFIG_NOSYSTEM = "1";
+
 const COAUTHOR = "Alice Example <1+alice@users.noreply.github.com>";
 
 describe("CheckCommitMessage", () => {

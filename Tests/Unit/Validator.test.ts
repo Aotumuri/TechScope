@@ -34,10 +34,11 @@ describe("valid fixtures", () => {
     expect(report.errors.some((e) => e.message.includes("fixture data is not allowed in real content"))).toBe(true);
   });
 
-  it("real Content/ is valid and contains no issues", () => {
+  it("real Content/ is valid and contains no fixture issues", () => {
     const report = ValidateContentRoot(path.join(REPOSITORY_ROOT, "Content"), { fixtureMode: "forbid" });
+    expect(report.errors).toEqual([]);
     expect(report.ok).toBe(true);
-    expect(report.issues).toEqual([]);
+    expect(report.issues.every((issue) => issue.metadata?.fixture !== true)).toBe(true);
     expect(fs.existsSync(path.join(REPOSITORY_ROOT, "Content", ".gitkeep"))).toBe(true);
   });
 
