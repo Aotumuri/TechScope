@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-gemini-timeline",
+  "type": "timeline",
+  "title": "公式発表日と日本時間の扱い",
+  "description": "公式ブログの日付と、日本時間の対象期間の関係。",
+  "altText": "公式ブログの日付が12月15日、日本時間では12月16日に当たるという2点の時系列。",
+  "nature": "reported",
+  "sourceIds": [
+    "S2",
+    "S10"
+  ],
+  "events": [
+    {
+      "date": "2026-12-15",
+      "label": "公式ブログの発表日",
+      "description": "発表時刻は二次情報で、12月15日の夕方から夜（UTC）と確認した"
+    },
+    {
+      "date": "2026-12-16",
+      "label": "日本時間での対象日",
+      "description": "二次情報でも日本時間12月16日の対象期間内として報じられている"
+    }
+  ]
+}

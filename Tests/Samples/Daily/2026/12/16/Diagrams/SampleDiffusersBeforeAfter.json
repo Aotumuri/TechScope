@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-diffusers-before-after",
+  "type": "beforeAfter",
+  "title": "実行場所の違い（発表の対比の整理）",
+  "description": "発表の説明を整理した概念図。速度や品質の比較ではない。",
+  "altText": "左にサーバーとAPIキーを使う方式、右にブラウザ内で利用者のGPUを使う方式を並べた比較。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S5"
+  ],
+  "before": {
+    "label": "サーバー経由の方式（発表が対比に置く方式）",
+    "items": [
+      "生成をサーバーやAPIで行う",
+      "APIキーが必要"
+    ]
+  },
+  "after": {
+    "label": "Diffusers.js（ブラウザ内）",
+    "items": [
+      "利用者のGPUで実行する",
+      "サーバーもAPIキーも不要と説明されている",
+      "プロンプトや生成物を外部に送らない設計にできる（TechScopeの見方）"
+    ]
+  }
+}

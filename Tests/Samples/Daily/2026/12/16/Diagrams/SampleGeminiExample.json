@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-gemini-example",
+  "type": "flowchart",
+  "title": "判定モデルへのリクエストの構成（説明用の例）",
+  "description": "架空の例による構成の説明。入力も質問も実在のデータではなく、数値は含まない。実際の出力値を示すものではない。",
+  "altText": "共有入力と3種類の質問が判定モデルに渡され、各質問の選択肢ごとの確率が返される流れの説明用の図。",
+  "nature": "illustrative",
+  "sourceIds": [
+    "S2"
+  ],
+  "direction": "LR",
+  "nodes": [
+    {
+      "id": "in",
+      "label": "共有入力の例: 顧客からの問い合わせ文",
+      "kind": "data"
+    },
+    {
+      "id": "q1",
+      "label": "質問A: 返信が必要か（yes/no）",
+      "kind": "process"
+    },
+    {
+      "id": "q2",
+      "label": "質問B: 種別はどれか（多肢選択）",
+      "kind": "process"
+    },
+    {
+      "id": "q3",
+      "label": "質問C: 丁寧さをルーブリックで採点",
+      "kind": "process"
+    },
+    {
+      "id": "model",
+      "label": "判定モデル",
+      "kind": "process"
+    },
+    {
+      "id": "out",
+      "label": "各選択肢の確率が1ステップで返る",
+      "kind": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "in",
+      "to": "model"
+    },
+    {
+      "from": "q1",
+      "to": "model"
+    },
+    {
+      "from": "q2",
+      "to": "model"
+    },
+    {
+      "from": "q3",
+      "to": "model"
+    },
+    {
+      "from": "model",
+      "to": "out"
+    }
+  ]
+}

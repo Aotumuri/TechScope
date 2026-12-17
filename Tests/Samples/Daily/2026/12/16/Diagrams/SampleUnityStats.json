@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-unity-stats",
+  "type": "statCards",
+  "title": "発表元が示したベンチマーク値",
+  "description": "Databricksが示した、前身のGenie Ontologyに関する値。Unity Ontology自体の評価ではない。",
+  "altText": "前身のGenie Ontologyを搭載したGenieが業務質問の91パーセントに正答したというカード。",
+  "nature": "reported",
+  "sourceIds": [
+    "S4"
+  ],
+  "cards": [
+    {
+      "label": "Genie（Genie Ontology搭載）の正答率",
+      "value": "91",
+      "unit": "%",
+      "note": "Turingとのベンチマーク。発表元の数値で、Unity Ontology自体の評価ではない。条件は未確認",
+      "sourceIds": [
+        "S4"
+      ]
+    }
+  ]
+}

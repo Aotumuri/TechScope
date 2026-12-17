@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-unity-architecture",
+  "type": "architecture",
+  "title": "Unity Ontologyの構成の概念図",
+  "description": "発表の記述を単純化した概念図。実際の内部構成や接続を正確に示すものではない。OntoRankの役割は本文で説明する。",
+  "altText": "Unity Catalogの内部にモデル化された知識と自動学習された知識があり、MCP互換エージェントがMCPとAPIで取得・還元する概念図。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S4"
+  ],
+  "direction": "LR",
+  "groups": [
+    {
+      "id": "catalog",
+      "label": "Unity Catalog（ガバナンスの下）"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "label": "MCP互換エージェント",
+      "kind": "external"
+    },
+    {
+      "id": "model",
+      "label": "ドメイン・ページ・メトリクスビュー",
+      "kind": "component",
+      "group": "catalog",
+      "note": "モデル化された知識"
+    },
+    {
+      "id": "snip",
+      "label": "Ontology Snippets",
+      "kind": "component",
+      "group": "catalog",
+      "note": "自動学習された知識。OntoRankがガバナンス済みの定義を優先する"
+    }
+  ],
+  "edges": [
+    {
+      "from": "agent",
+      "to": "model",
+      "label": "MCP・API"
+    },
+    {
+      "from": "agent",
+      "to": "snip",
+      "label": "還元"
+    }
+  ]
+}

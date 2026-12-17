@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-unity-review-flow",
+  "type": "flowchart",
+  "title": "エージェントが作ったページ案の扱い",
+  "description": "発表が述べる、ドラフトとレビューを経て公開される手順。",
+  "altText": "エージェントがページ案を作成し、ドラフトとしてレビューを受け、公開される流れ。",
+  "nature": "reported",
+  "sourceIds": [
+    "S4"
+  ],
+  "direction": "LR",
+  "nodes": [
+    {
+      "id": "make",
+      "label": "エージェントがページ案を作成",
+      "kind": "start"
+    },
+    {
+      "id": "draft",
+      "label": "ドラフトになる",
+      "kind": "process"
+    },
+    {
+      "id": "review",
+      "label": "レビュー",
+      "kind": "decision"
+    },
+    {
+      "id": "pub",
+      "label": "公開",
+      "kind": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "make",
+      "to": "draft"
+    },
+    {
+      "from": "draft",
+      "to": "review"
+    },
+    {
+      "from": "review",
+      "to": "pub",
+      "label": "承認後"
+    }
+  ]
+}

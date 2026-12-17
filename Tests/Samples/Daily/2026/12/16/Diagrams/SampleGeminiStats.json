@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-gemini-stats",
+  "type": "statCards",
+  "title": "Googleが示した主な数値（発表元の主張）",
+  "description": "発表元が示した値。測定条件が不明なものがあり、他モデルとの順位付けには使わない。",
+  "altText": "Decision Index 79点、前世代から13点向上、遅延120〜170ミリ秒、最大256Kトークン、入力100万トークン当たり0.10ドルのカード。",
+  "nature": "reported",
+  "sourceIds": [
+    "S2"
+  ],
+  "cards": [
+    {
+      "label": "Artificial Analysis Decision Index",
+      "value": "79",
+      "unit": "点",
+      "note": "首位タイと発表。評価ページ本体は今回読んでいない",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "label": "前世代からの向上",
+      "value": "13",
+      "unit": "点",
+      "note": "同じ指標での差と発表",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "label": "エンドツーエンド遅延",
+      "value": "120〜170",
+      "unit": "ミリ秒",
+      "note": "入力サイズや質問数などの条件は示されていない",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "label": "文脈の長さ",
+      "value": "256K",
+      "unit": "トークン（最大）",
+      "note": "多数の判定を1リクエストにまとめられる",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "label": "入力料金",
+      "value": "0.10",
+      "unit": "ドル／100万トークン",
+      "note": "出力トークンは0ドル。据え置きと発表",
+      "sourceIds": [
+        "S2"
+      ]
+    }
+  ]
+}

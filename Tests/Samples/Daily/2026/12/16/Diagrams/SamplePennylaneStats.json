@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-pennylane-stats",
+  "type": "statCards",
+  "title": "発表が示した例の数値",
+  "description": "発表者が特定の回路で示した値。一般のワークロードで同じになるとは限らない。",
+  "altText": "資源推定に約2秒、分解方法の変更でCNOT数が30,240個増えたという2枚のカード。",
+  "nature": "reported",
+  "sourceIds": [
+    "S1"
+  ],
+  "cards": [
+    {
+      "label": "資源推定にかかった時間",
+      "value": "約2",
+      "unit": "秒",
+      "note": "101量子ビットの回路例。抽象的な入力情報から推定",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "label": "CNOT数の増加",
+      "value": "30,240",
+      "unit": "個",
+      "note": "分解方法を変えた例での増加分",
+      "sourceIds": [
+        "S1"
+      ]
+    }
+  ]
+}

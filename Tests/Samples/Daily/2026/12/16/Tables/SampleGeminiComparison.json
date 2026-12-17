@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-gemini-comparison",
+  "title": "生成モデルと判定モデルの違い（発表の記述の整理）",
+  "description": "発表が述べる違いを並べた表。他の具体的な製品との比較ではない。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "aspect",
+      "label": "観点",
+      "type": "string"
+    },
+    {
+      "key": "generative",
+      "label": "生成モデル",
+      "type": "string"
+    },
+    {
+      "key": "decision",
+      "label": "判定モデル（Gemini Decision 2）",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "aspect": "出力",
+      "generative": "トークンを順に書いた文章",
+      "decision": "各選択肢の確率"
+    },
+    {
+      "aspect": "処理",
+      "generative": "トークンを順に生成する",
+      "decision": "1ステップで確率を返す"
+    },
+    {
+      "aspect": "向く用途",
+      "generative": "記載なし",
+      "decision": "分類、ルーティング、検証のような閉じた判定"
+    },
+    {
+      "aspect": "共有入力への課金",
+      "generative": "記載なし",
+      "decision": "質問数によらず1回"
+    }
+  ],
+  "sourceIds": [
+    "S2"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-pennylane-flow",
+  "type": "flowchart",
+  "title": "PennyLane 2.0が扱う処理の概念図",
+  "description": "発表が挙げる資源推定・コンパイル・実行・誤り訂正の要素を並べた概念図。内部の処理順や接続を正確に示すものではない。",
+  "altText": "量子プログラムから、資源推定、コンパイル、実行へ進み、古典デコーダと接続する概念図。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S1"
+  ],
+  "direction": "LR",
+  "nodes": [
+    {
+      "id": "prog",
+      "label": "量子アルゴリズムの記述",
+      "kind": "start"
+    },
+    {
+      "id": "est",
+      "label": "資源推定（qp.estimate）",
+      "kind": "process"
+    },
+    {
+      "id": "comp",
+      "label": "コンパイル（Catalyst）と解析（qp.analyze）",
+      "kind": "process"
+    },
+    {
+      "id": "run",
+      "label": "実行と追跡（Lightning、qp.track）",
+      "kind": "process"
+    },
+    {
+      "id": "dec",
+      "label": "古典デコーダ（Backline）と接続",
+      "kind": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prog",
+      "to": "est"
+    },
+    {
+      "from": "est",
+      "to": "comp"
+    },
+    {
+      "from": "comp",
+      "to": "run"
+    },
+    {
+      "from": "run",
+      "to": "dec"
+    }
+  ]
+}

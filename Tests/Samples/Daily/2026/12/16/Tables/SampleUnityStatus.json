@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-unity-status",
+  "title": "提供状況と対応形式（発表の記述）",
+  "description": "発表が述べる提供状況。各項目の詳細は今回読んだ範囲では確認していない。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "item",
+      "label": "項目",
+      "type": "string"
+    },
+    {
+      "key": "status",
+      "label": "発表の記述",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "item": "Ontology Manager",
+      "status": "一般提供"
+    },
+    {
+      "item": "初期のオープンソース実装",
+      "status": "Unity Catalog OSSの一部として公開"
+    },
+    {
+      "item": "RDF、OWL、OKF",
+      "status": "入出力形式として掲げられている"
+    },
+    {
+      "item": "Ossie",
+      "status": "本文では近日対応"
+    }
+  ],
+  "sourceIds": [
+    "S4"
+  ]
+}

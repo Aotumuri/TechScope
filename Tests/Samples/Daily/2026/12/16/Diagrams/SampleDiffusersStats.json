@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-diffusers-stats",
+  "type": "statCards",
+  "title": "発表が示した規模の数値",
+  "description": "発表の記述にある数値。性能を示すものではない。",
+  "altText": "初期対応8モデルファミリー、WebGPUカーネル257個、ダウンロード量3.6〜13.1GBのカード。",
+  "nature": "reported",
+  "sourceIds": [
+    "S5"
+  ],
+  "cards": [
+    {
+      "label": "初期対応モデルファミリー",
+      "value": "8",
+      "unit": "つ",
+      "note": "Qwen-Image 2.1、FLUX.3 Klein、Wan 2.1、ACE-Step 1.5など",
+      "sourceIds": [
+        "S5"
+      ]
+    },
+    {
+      "label": "WebGPUカーネル（発表時点）",
+      "value": "257",
+      "unit": "個",
+      "note": "@huggingface/kernels",
+      "sourceIds": [
+        "S5"
+      ]
+    },
+    {
+      "label": "ダウンロード量の範囲",
+      "value": "3.6〜13.1",
+      "unit": "GB",
+      "note": "既定リポジトリの値。形式・量子化が異なる",
+      "sourceIds": [
+        "S5"
+      ]
+    }
+  ]
+}

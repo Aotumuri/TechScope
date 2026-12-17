@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-pennylane-before-after",
+  "type": "beforeAfter",
+  "title": "Classic と 2.0 の位置づけ（発表の記述）",
+  "description": "発表が述べる提供形態の違い。性能の優劣を示すものではない。",
+  "altText": "左にPennyLane Classic、右にPennyLane 2.0オープンベータの特徴を並べた比較。",
+  "nature": "reported",
+  "sourceIds": [
+    "S1"
+  ],
+  "before": {
+    "label": "PennyLane Classic（v0.45.1）",
+    "items": [
+      "ベータ期間中も利用できる",
+      "2.0と同じPython環境に入れることは推奨されない"
+    ]
+  },
+  "after": {
+    "label": "PennyLane 2.0（オープンベータ）",
+    "items": [
+      "従来版とは別のopt-inパッケージ",
+      "資源プロファイリング、量子コンパイル、実時間の量子誤り訂正向けインターフェースを同じパイプラインに統合",
+      "Pythonプラグインデバイスは現時点では動作しない"
+    ]
+  }
+}

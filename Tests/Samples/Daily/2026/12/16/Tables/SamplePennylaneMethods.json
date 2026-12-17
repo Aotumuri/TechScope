@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-pennylane-methods",
+  "title": "資源を調べる3つの方法（発表の記述）",
+  "description": "発表が挙げる3つのインターフェースの用途。使い分けの詳細は読んだ範囲では記載がない。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "method",
+      "label": "方法",
+      "type": "string",
+      "format": "code"
+    },
+    {
+      "key": "purpose",
+      "label": "用途（発表の記述）",
+      "type": "string"
+    },
+    {
+      "key": "detail",
+      "label": "使い分けの詳細",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "method": "qp.estimate",
+      "purpose": "資源推定",
+      "detail": null
+    },
+    {
+      "method": "qp.analyze",
+      "purpose": "コンパイル表現に基づく解析",
+      "detail": null
+    },
+    {
+      "method": "qp.track",
+      "purpose": "実行時の正確な追跡",
+      "detail": null
+    }
+  ],
+  "sourceIds": [
+    "S1"
+  ]
+}

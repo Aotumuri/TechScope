@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-16",
+  "edition": "daily",
+  "fixture": true,
+  "periodStart": "2026-12-16T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-17T00:00:00+09:00",
+  "scheduledAt": "2026-12-17T07:00:00+09:00",
+  "preparedAt": "2026-12-17T06:00:00+09:00",
+  "title": "【改善サンプル】TechScope 日刊 2026-12-16（公開済み初号を基にした編集比較用。新規発行ではない）",
+  "summary": "公開済み初号の記事を新しい編集規則で書き直した比較用サンプル。新しい事実は加えていない。新規発行ではない。",
+  "articles": [
+    {
+      "id": "sample-pennylane-2-open-beta",
+      "path": "Articles/PennyLane2.md",
+      "titleJa": "【改善サンプル】PennyLane 2.0のオープンベータ: 誤り耐性量子計算に向け、資源推定とコンパイルを統合",
+      "originalTitle": "Introducing PennyLane 2.0: The next generation of quantum software for utility-scale FTQC",
+      "category": "software-oss",
+      "tags": [
+        "quantum",
+        "pennylane",
+        "ftqc",
+        "oss"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S1",
+        "S7"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "sample-pennylane-methods"
+      ],
+      "diagramRefs": [
+        "sample-pennylane-flow",
+        "sample-pennylane-before-after",
+        "sample-pennylane-stats"
+      ],
+      "correctionRefs": []
+    },
+    {
+      "id": "sample-gemini-decision-2",
+      "path": "Articles/GeminiDecision2.md",
+      "titleJa": "【改善サンプル】Gemini Decision 2: 文章を生成せず確率スコアを返す判定特化モデル",
+      "originalTitle": "Gemini Decision 2: A frontier decision model",
+      "category": "ai-ml",
+      "tags": [
+        "google",
+        "gemini",
+        "decision-model",
+        "api"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S2",
+        "S10"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "sample-gemini-comparison"
+      ],
+      "diagramRefs": [
+        "sample-gemini-example",
+        "sample-gemini-timeline",
+        "sample-gemini-stats"
+      ],
+      "correctionRefs": []
+    },
+    {
+      "id": "sample-databricks-unity-ontology",
+      "path": "Articles/UnityOntology.md",
+      "titleJa": "【改善サンプル】Unity Ontology: 企業の業務知識をデータと同じガバナンスの下に置く層",
+      "originalTitle": "Introducing Unity Ontology: the open, governed context layer for enterprise AI",
+      "category": "software-oss",
+      "tags": [
+        "databricks",
+        "ontology",
+        "mcp",
+        "oss"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S4"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "sample-unity-status"
+      ],
+      "diagramRefs": [
+        "sample-unity-architecture",
+        "sample-unity-review-flow",
+        "sample-unity-stats"
+      ],
+      "correctionRefs": []
+    },
+    {
+      "id": "sample-diffusers-js-preview",
+      "path": "Articles/DiffusersJs.md",
+      "titleJa": "【改善サンプル】Diffusers.js: 拡散モデルをブラウザ内のGPUで動かすプレビュー",
+      "originalTitle": "Introducing Diffusers.js: local image, video and music generation in your browser",
+      "category": "software-oss",
+      "tags": [
+        "hugging-face",
+        "webgpu",
+        "diffusion",
+        "oss"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S5",
+        "S9"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [
+        "sample-diffusers-download-sizes"
+      ],
+      "tableRefs": [
+        "sample-diffusers-models"
+      ],
+      "diagramRefs": [
+        "sample-diffusers-before-after",
+        "sample-diffusers-flow",
+        "sample-diffusers-stats"
+      ],
+      "correctionRefs": []
+    },
+    {
+      "id": "sample-llama-cpp-v1-2-0",
+      "path": "Articles/LlamaCpp120.md",
+      "titleJa": "【改善サンプル】llama.cpp v1.2.0: MoEキャッシュの改修とサービスモード",
+      "originalTitle": "Release v1.2.0 · ggml-org/llama.cpp",
+      "category": "software-oss",
+      "tags": [
+        "llama.cpp",
+        "ggml",
+        "local-inference",
+        "oss"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S6",
+        "S11"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    }
+  ],
+  "reviewRef": "Review.json"
+}

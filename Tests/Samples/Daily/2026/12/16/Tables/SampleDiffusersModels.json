@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-diffusers-models",
+  "title": "Diffusers.js初期対応モデルの選択に必要な情報（読んだ範囲）",
+  "description": "公式発表の表にある容量とライセンス。用途・形式・パラメータ数は読んだ範囲に個別の記載がないため空欄。空欄は「ない」ではなく「未確認」。量の大小は性能の順位ではない。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデル",
+      "type": "string"
+    },
+    {
+      "key": "downloadGb",
+      "label": "ダウンロード量（容量）",
+      "type": "number",
+      "unit": "GB"
+    },
+    {
+      "key": "license",
+      "label": "ライセンス",
+      "type": "string"
+    },
+    {
+      "key": "usage",
+      "label": "用途（個別の記載）",
+      "type": "string"
+    },
+    {
+      "key": "format",
+      "label": "既定の形式（個別の記載）",
+      "type": "string"
+    },
+    {
+      "key": "params",
+      "label": "パラメータ数",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "model": "DreamLite",
+      "downloadGb": 3.6,
+      "license": "CC BY-NC 4.0",
+      "usage": null,
+      "format": null,
+      "params": null
+    },
+    {
+      "model": "Bonsai Image",
+      "downloadGb": 3.9,
+      "license": "Apache 2.0",
+      "usage": null,
+      "format": null,
+      "params": null
+    },
+    {
+      "model": "Kandinsky ImageSR 2.0",
+      "downloadGb": 4.4,
+      "license": "MIT",
+      "usage": null,
+      "format": null,
+      "params": null
+    },
+    {
+      "model": "Wan 2.1 1.3B",
+      "downloadGb": 6.7,
+      "license": "Apache 2.0",
+      "usage": null,
+      "format": null,
+      "params": null
+    },
+    {
+      "model": "Qwen-Image 2.1",
+      "downloadGb": 9.3,
+      "license": "Qwen research",
+      "usage": null,
+      "format": null,
+      "params": null
+    },
+    {
+      "model": "Ideogram 4.6",
+      "downloadGb": 9.7,
+      "license": "Non-commercial (gated)",
+      "usage": null,
+      "format": null,
+      "params": null
+    },
+    {
+      "model": "ACE-Step 1.5 XL Turbo",
+      "downloadGb": 10.8,
+      "license": "MIT",
+      "usage": null,
+      "format": null,
+      "params": null
+    },
+    {
+      "model": "FLUX.3 Klein",
+      "downloadGb": 13.1,
+      "license": "FLUX Kommunity License",
+      "usage": null,
+      "format": null,
+      "params": null
+    }
+  ],
+  "sort": {
+    "key": "downloadGb",
+    "direction": "asc"
+  },
+  "sourceIds": [
+    "S5"
+  ]
+}

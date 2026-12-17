@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "fixture": true,
+  "id": "sample-diffusers-flow",
+  "type": "flowchart",
+  "title": "モデルを読み込んで実行するまで（概念図）",
+  "description": "発表の記述を順に並べた概念図。実際の内部処理の詳細ではない。",
+  "altText": "Hubから変換なしで読み込み、初回に数GBの重みをダウンロードしてキャッシュし、WebGPUカーネルで実行する流れ。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S5"
+  ],
+  "direction": "LR",
+  "nodes": [
+    {
+      "id": "load",
+      "label": "from_pretrainedでモデルを指定",
+      "kind": "start"
+    },
+    {
+      "id": "hub",
+      "label": "Hubの公開形式のまま読み込み",
+      "kind": "data"
+    },
+    {
+      "id": "cache",
+      "label": "初回のみ数GB規模の重みをダウンロードしてキャッシュ",
+      "kind": "process"
+    },
+    {
+      "id": "gpu",
+      "label": "WebGPUカーネルで利用者のGPU上で実行",
+      "kind": "process"
+    },
+    {
+      "id": "out",
+      "label": "画像・動画・音楽を生成",
+      "kind": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "load",
+      "to": "hub"
+    },
+    {
+      "from": "hub",
+      "to": "cache"
+    },
+    {
+      "from": "cache",
+      "to": "gpu"
+    },
+    {
+      "from": "gpu",
+      "to": "out"
+    }
+  ]
+}

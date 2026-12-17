@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-16",
+  "fixture": true,
+  "reviewedAt": "2026-12-17T06:30:00+09:00",
+  "draftDigest": "sha256:34d914a942981f80e516ce83b0a4563fac2afcc18f4c0e1a7f24977ec5ed9c64",
+  "reviewMethod": "テスト用サンプル。独立審査は未実施。検証器を通すための形式的な記録で、審査が行われたことを示さない。",
+  "summaryJa": "テスト用サンプル。独立審査は未実施。この記録は検証器の要件を満たすための形式的なもので、事実・出典・技術・読者のいずれの審査も行われていない。",
+  "checks": [
+    {
+      "name": "No independent review performed (test-only sample)",
+      "nameJa": "独立審査は未実施（テスト用サンプル）",
+      "result": "pass",
+      "note": "The validator requires pass; this is not a review result.",
+      "noteJa": "検証器が合格を要求するため pass と記すが、審査結果ではない。"
+    }
+  ],
+  "decision": "pass",
+  "unresolvedMajorCount": 0,
+  "reviewerCount": 3,
+  "reviewRoles": [
+    {
+      "role": "fact-source",
+      "decision": "pass",
+      "majorCount": 0,
+      "summaryJa": "テスト用サンプル。独立審査は未実施。",
+      "improvementPoints": []
+    },
+    {
+      "role": "technical",
+      "decision": "pass",
+      "majorCount": 0,
+      "summaryJa": "テスト用サンプル。独立審査は未実施。",
+      "improvementPoints": []
+    },
+    {
+      "role": "reader",
+      "decision": "pass",
+      "majorCount": 0,
+      "summaryJa": "テスト用サンプル。独立審査は未実施。",
+      "improvementPoints": []
+    }
+  ]
+}
