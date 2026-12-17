@@ -1,0 +1,20 @@
+---
+/** Timeline as an ordered list of dated events with a vertical rule; reflows naturally on narrow screens. */
+import type { TimelineDiagram } from "../../Scripts/Lib/Types.ts";
+import TimeJst from "./TimeJst.astro";
+
+interface Props {
+  diagram: TimelineDiagram;
+}
+const { diagram } = Astro.props;
+---
+
+<ol class="timeline">
+  {diagram.events.map((event) => (
+    <li>
+      <p class="timeline-date"><TimeJst value={event.date} showPrecision={false} /></p>
+      <p class="timeline-label"><strong>{event.label}</strong></p>
+      {event.description && <p class="timeline-description">{event.description}</p>}
+    </li>
+  ))}
+</ol>

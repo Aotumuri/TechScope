@@ -1,0 +1,61 @@
+---
+/** Review record of an issue for display inside the collapsed administrative section: decision, three reviewer roles with improvement points (Japanese texts on Japanese pages) or the version 1 fields. */
+import { T, type MessageKey } from "../I18n/Index.ts";
+import type { ReviewRecord } from "../../Scripts/Lib/Types.ts";
+import { BuildReviewView } from "../Lib/ReviewDisplay.ts";
+import TimeJst from "./TimeJst.astro";
+
+interface Props {
+  review: ReviewRecord;
+  /** Limits improvement points to these targets (article page); role summaries are always shown. */
+  only?: Set<string>;
+}
+const { review, only } = Astro.props;
+const view = BuildReviewView(review, undefined, only);
+---
+
+<section class="review-details" aria-labelledby="review-heading" data-testid="review-details">
+  <h3 id="review-heading">{T("issue.review")}</h3>
+  <dl class="meta-list">
+    <dt>{T("issue.reviewDecision")}</dt><dd>{T(view.decision === "pass" ? "issue.reviewPass" : "issue.reviewFail")}</dd>
+    <dt>{T("issue.reviewMethod")}</dt><dd>{view.method}</dd>
+    <dt>{T("issue.reviewers")}</dt><dd>{view.reviewerCount}</dd>
+    <dt>{T("issue.reviewUnresolved")}</dt><dd>{view.unresolvedMajorCount}</dd>
+    <dt>{T("issue.reviewedAt")}</dt><dd><TimeJst value={view.reviewedAt} /></dd>
+  </dl>
+  {view.summary && <p>{view.summary}</p>}
+  {view.checks.length > 0 && (
+    <>
+      <h4>{T("review.checks")}</h4>
+      <ul>{view.checks.map((c) => <li>{c.name}: <strong>{T(c.result === "pass" ? "issue.reviewPass" : "issue.reviewFail")}</strong>{c.note && <span class="muted"> ({c.note})</span>}</li>)}</ul>
+    </>
+  )}
+  {view.roles.length > 0 && (
+    <>
+      <h4>{T("review.roles")}</h4>
+      <ul class="review-roles">
+        {view.roles.map((r) => (
+          <li data-role={r.role}>
+            <p><strong>{T(`review.role.${r.role}` as MessageKey)}</strong>: {T(r.decision === "pass" ? "issue.reviewPass" : "issue.reviewFail")} <span class="muted">({T("review.majorCount", { count: r.majorCount })})</span></p>
+            {r.summary && <p>{r.summary}</p>}
+            {r.points.length > 0 ? (
+              <ul class="review-points">
+                {r.points.map((p) => (
+                  <li>
+                    <span class={`badge badge--${p.severity}`}>{T(`review.severity.${p.severity}` as MessageKey)}</span>{" "}
+                    <span class="badge">{T(p.addressed ? "review.addressed" : "review.notAddressed")}</span>
+                    <br />
+                    <span class="muted">{T("review.target")}: <code>{p.target}</code></span><br />
+                    {T("review.finding")}: {p.finding}<br />
+                    {T("review.suggestion")}: {p.suggestion}
+                  </li>
+                ))}
+              </ul>
+            ) : <p class="muted">{T("review.noPoints")}</p>}
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+  <p class="muted">{T("issue.reviewDisclaimer")}</p>
+</section>

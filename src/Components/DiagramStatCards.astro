@@ -1,0 +1,23 @@
+---
+/** Number cards: label, value, unit, note and per-card source links as a plain list. */
+import type { SourceEntry, StatCardsDiagram } from "../../Scripts/Lib/Types.ts";
+import FigureSources from "./FigureSources.astro";
+
+interface Props {
+  diagram: StatCardsDiagram;
+  sources: SourceEntry[];
+  anchorPrefix: string;
+}
+const { diagram, sources, anchorPrefix } = Astro.props;
+---
+
+<ul class="stat-cards">
+  {diagram.cards.map((card) => (
+    <li class="stat-card">
+      <p class="stat-label">{card.label}</p>
+      <p class="stat-value"><span class="stat-number">{card.value}</span>{card.unit && <span class="stat-unit"> {card.unit}</span>}</p>
+      {card.note && <p class="stat-note muted">{card.note}</p>}
+      {card.sourceIds && card.sourceIds.length > 0 && <FigureSources sources={sources.filter((s) => card.sourceIds?.includes(s.id))} anchorPrefix={anchorPrefix} />}
+    </li>
+  ))}
+</ul>

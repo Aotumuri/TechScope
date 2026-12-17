@@ -1,0 +1,15 @@
+---
+/** Collapsed section for administrative information (times, IDs, review details); closed by default so readers see content first. */
+import { T } from "../I18n/Index.ts";
+
+interface Props {
+  /** Test and anchor id. */
+  id?: string;
+}
+const { id = "admin-details" } = Astro.props;
+---
+
+<details class="admin-details" id={id} data-testid="admin-details" data-pagefind-ignore>
+  <summary>{T("admin.summary")}</summary>
+  <div class="admin-body"><slot /></div>
+</details>

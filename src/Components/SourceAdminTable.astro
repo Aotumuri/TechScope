@@ -1,0 +1,24 @@
+---
+/** Retrieval information of sources (retrieved-at time, access status, license) as a table for the collapsed admin section. */
+import { T, type MessageKey } from "../I18n/Index.ts";
+import type { SourceEntry } from "../../Scripts/Lib/Types.ts";
+import TimeJst from "./TimeJst.astro";
+
+interface Props {
+  sources: SourceEntry[];
+}
+const { sources } = Astro.props;
+const access: Record<SourceEntry["accessStatus"], MessageKey> = { "read-full": "source.accessFull", "read-partial": "source.accessPartial", "not-accessible": "source.accessNone" };
+---
+
+{sources.length > 0 && (
+  <div class="table-scroll" role="region" tabindex="0" aria-label={T("admin.sourceTableRegion")}>
+    <table>
+      <caption>{T("admin.sourceTable")}</caption>
+      <thead><tr><th scope="col">{T("source.id")}</th><th scope="col">{T("source.retrievedAt")}</th><th scope="col">{T("source.access")}</th><th scope="col">{T("source.license")}</th></tr></thead>
+      <tbody>
+        {sources.map((s) => <tr><th scope="row">{s.id}</th><td><TimeJst value={s.retrievedAt} /></td><td>{T(access[s.accessStatus])}</td><td>{s.license ?? "-"}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+)}

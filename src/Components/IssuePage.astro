@@ -12,6 +12,10 @@ import SourceList from "./SourceList.astro";
 import Toc from "./Toc.astro";
 import TimeJst from "./TimeJst.astro";
 import Pager from "./Pager.astro";
+import CorrectionNotices from "./CorrectionNotices.astro";
+import AdminDetails from "./AdminDetails.astro";
+import ReviewDetails from "./ReviewDetails.astro";
+import SourceAdminTable from "./SourceAdminTable.astro";
 
 interface Props {
   issue: SiteIssue;
@@ -26,14 +30,15 @@ const listPath = isDaily ? "daily/" : "weekly/";
 const groups = (["major", "notable", "brief"] as const).map((level) => ({ level, items: issue.articles.filter((a: SiteArticle) => a.meta.importance === level) })).filter((g) => g.items.length > 0);
 const dailyRefs = (issue.meta.dailyRefs ?? []).map((id) => site.issueById.get(id)).filter((i): i is SiteIssue => i !== undefined);
 const missing = issue.meta.missingDailyDates ?? [];
+const ownCorrections = (issue.meta.corrections ?? []).map((correction) => ({ correction, issue, target: site.articleById.get(correction.targetArticleId) ?? null }));
 const toc = [
   ...intro.headings.filter((h) => h.level === 2).map((h) => ({ id: h.id, text: h.text })),
   { id: "articles", text: T("issue.articles") },
+  ...(ownCorrections.length > 0 ? [{ id: "corrections", text: T("corrections.issueTitle") }] : []),
   ...(!isDaily ? [{ id: "daily-refs", text: T("issue.dailyRefs") }] : []),
   ...(related.length > 0 ? [{ id: "related-issues", text: T("issue.relatedIssues") }] : []),
   ...(issue.sources.length > 0 ? [{ id: "issue-sources", text: T("issue.sources") }] : []),
-  ...(issue.loaded.review ? [{ id: "review", text: T("issue.review") }] : []),
-];
+]; 
 const review = issue.loaded.review;
 ---
 
@@ -48,11 +53,9 @@ const review = issue.loaded.review;
     <dl class="meta-list">
       <dt>{T("issue.period")}</dt>
       <dd>{PeriodLabel(issue)}<br /><span class="muted"><time datetime={issue.meta.periodStart}>{issue.meta.periodStart}</time> 〜 <time datetime={issue.meta.periodEndExclusive}>{issue.meta.periodEndExclusive}</time> ({T("issue.periodNote")})</span></dd>
-      {issue.meta.publishedAt && <><dt>{T("issue.publishedAt")}</dt><dd><TimeJst value={issue.meta.publishedAt} /></dd></>}
-      <dt>{T("issue.scheduledAt")}</dt><dd><TimeJst value={issue.meta.scheduledAt} /></dd>
-      <dt>{T("issue.preparedAt")}</dt><dd><TimeJst value={issue.meta.preparedAt} /></dd>
     </dl>
-    <Toc items={toc} />
+    {issue.meta.summary && <p class="issue-summary" data-testid="issue-summary">{issue.meta.summary}</p>}
+    <Toc items={toc} inline />
     {intro.html && <div class="prose" set:html={intro.html} />}
 
     <section aria-labelledby="articles">
@@ -75,6 +78,8 @@ const review = issue.loaded.review;
       </section>
     )}
 
+    <CorrectionNotices items={ownCorrections} mode="issue" />
+
     {related.length > 0 && (
       <section aria-labelledby="related-issues" data-pagefind-ignore>
         <h2 id="related-issues">{T("issue.relatedIssues")}</h2>
@@ -84,19 +89,6 @@ const review = issue.loaded.review;
 
     <SourceList sources={issue.sources} anchorPrefix="" headingId="issue-sources" heading={T("issue.sources")} />
 
-    {review && (
-      <section aria-labelledby="review" data-pagefind-ignore>
-        <h2 id="review">{T("issue.review")}</h2>
-        <dl class="meta-list">
-          <dt>{T("issue.reviewDecision")}</dt><dd>{T(review.decision === "pass" ? "issue.reviewPass" : "issue.reviewFail")}</dd>
-          <dt>{T("issue.reviewMethod")}</dt><dd>{review.reviewMethod}</dd>
-          <dt>{T("issue.reviewers")}</dt><dd>{review.reviewerCount}</dd>
-          <dt>{T("issue.reviewUnresolved")}</dt><dd>{review.unresolvedMajorCount}</dd>
-          <dt>{T("issue.reviewedAt")}</dt><dd><TimeJst value={review.reviewedAt} /></dd>
-        </dl>
-        <p class="muted">{T("issue.reviewDisclaimer")}</p>
-      </section>
-    )}
   </article>
   <Pager
     prev={prev ? { label: T("issue.prev"), title: prev.meta.title, href: Href(prev.path) } : null}
@@ -104,4 +96,15 @@ const review = issue.loaded.review;
     noPrev={T("issue.noPrev")}
     noNext={T("issue.noNext")}
   />
+  <AdminDetails>
+    <dl class="meta-list">
+      <dt>{T("admin.issueId")}</dt><dd><code>{issue.id}</code></dd>
+      <dt>{T("admin.schemaVersion")}</dt><dd>{issue.meta.schemaVersion}</dd>
+      {issue.meta.publishedAt && <><dt>{T("issue.publishedAt")}</dt><dd><TimeJst value={issue.meta.publishedAt} /></dd></>}
+      <dt>{T("issue.scheduledAt")}</dt><dd><TimeJst value={issue.meta.scheduledAt} /></dd>
+      <dt>{T("issue.preparedAt")}</dt><dd><TimeJst value={issue.meta.preparedAt} /></dd>
+    </dl>
+    <SourceAdminTable sources={issue.sources} />
+    {review && <ReviewDetails review={review} />}
+  </AdminDetails>
 </BaseLayout>

@@ -1,5 +1,5 @@
 ---
-/** Detailed source list of an issue or article; ids match the [S1] citation anchors in the rendered Markdown. */
+/** Source list of an issue or article: each entry is anchored for [S1] citations, links straight to the external source and shows publisher, kind, locator and access limits; retrieval times live in the collapsed admin section. */
 import { T, type MessageKey } from "../I18n/Index.ts";
 import type { SourceEntry } from "../../Scripts/Lib/Types.ts";
 import TimeJst from "./TimeJst.astro";
@@ -8,37 +8,45 @@ interface Props {
   sources: SourceEntry[];
   /** Anchor prefix, identical to the one given to the Markdown renderer. */
   anchorPrefix: string;
-  /** Heading level of the list heading. */
   headingId: string;
   heading: string;
   lead?: string;
 }
 const { sources, anchorPrefix, headingId, heading, lead } = Astro.props;
 const access: Record<SourceEntry["accessStatus"], MessageKey> = { "read-full": "source.accessFull", "read-partial": "source.accessPartial", "not-accessible": "source.accessNone" };
+const host = (url: string): string => {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+};
 ---
 
 {sources.length > 0 && (
   <section aria-labelledby={headingId} data-pagefind-ignore>
     <h2 id={headingId}>{heading}</h2>
     {lead && <p class="muted">{lead}</p>}
-    <ul class="card-grid" style="grid-template-columns: 1fr;">
+    <ol class="source-list">
       {sources.map((s) => (
-        <li class="card" id={`${anchorPrefix}src-${s.id}`}>
-          <p>
-            <strong>[{s.id}]</strong>{" "}
+        <li class="source-item" id={`${anchorPrefix}src-${s.id}`} data-source-id={s.id}>
+          <p class="source-title">
+            <strong class="source-id">[{s.id}]</strong>{" "}
             <a class="external" href={s.url} rel="noopener noreferrer nofollow" lang="en">{s.title}</a>
           </p>
-          <dl class="meta-list">
-            <dt>{T("source.publisher")}</dt><dd>{s.publisher}</dd>
-            <dt>{T("source.kind")}</dt><dd>{s.kind === "primary" ? T("source.kindPrimary") : T("source.kindSecondary")}</dd>
-            <dt>{T("source.locator")}</dt><dd>{s.locator}</dd>
-            <dt>{T("source.announcedAt")}</dt><dd><TimeJst value={s.announcedAt} /></dd>
-            <dt>{T("source.retrievedAt")}</dt><dd><TimeJst value={s.retrievedAt} /></dd>
-            <dt>{T("source.access")}</dt><dd>{T(access[s.accessStatus])}</dd>
-            {s.license && <><dt>{T("source.license")}</dt><dd>{s.license}</dd></>}
-          </dl>
+          <p class="source-meta muted">
+            {s.publisher} · <span class="badge">{s.kind === "primary" ? T("source.kindPrimary") : T("source.kindSecondary")}</span> · <span lang="en">{host(s.url)}</span>
+            {s.announcedAt && <> · {T("source.announcedAt")} <TimeJst value={s.announcedAt} showPrecision={false} /></>}
+          </p>
+          <p class="source-locator">{T("source.locator")}: {s.locator}</p>
+          {(s.accessStatus !== "read-full" || s.license) && (
+            <p class="source-notes">
+              {s.accessStatus !== "read-full" && <span class="badge badge--warn">{T(access[s.accessStatus])}</span>}
+              {s.license && <> {T("source.license")}: {s.license}</>}
+            </p>
+          )}
         </li>
       ))}
-    </ul>
+    </ol>
   </section>
 )}

@@ -4,6 +4,8 @@ import { T, PickMessages } from "../I18n/Index.ts";
 import type { SourceEntry, TableSpec } from "../../Scripts/Lib/Types.ts";
 import { Href } from "../Lib/Paths.ts";
 import SortableTable from "./SortableTable.vue";
+import NatureBadge from "./NatureBadge.astro";
+import FigureSources from "./FigureSources.astro";
 
 interface Props {
   table: TableSpec;
@@ -16,11 +18,10 @@ const messages = PickMessages(["table.missing", "table.true", "table.false", "ta
 const figureId = `${anchorPrefix}table-${table.id}`;
 ---
 
-<figure class="chart-figure" id={figureId} data-table-id={table.id}>
+<figure class="chart-figure" id={figureId} data-table-id={table.id} data-nature={table.nature}>
+  <NatureBadge nature={table.nature} />
   <SortableTable client:visible table={{ id: table.id, title: table.title, columns: table.columns, rows: table.rows, sort: table.sort }} messages={messages} />
   <p>{table.description}</p>
-  <p class="muted">
-    {T("table.sources")}: {sources.length === 0 ? T("article.unknown") : sources.map((s, i) => <>{i > 0 && ", "}<a href={`#${anchorPrefix}src-${s.id}`}>[{s.id}]</a></>)}
-  </p>
+  <FigureSources sources={sources} anchorPrefix={anchorPrefix} label={T("table.sources")} />
   <p><a class="button" href={Href(`data/${issueId}/table-${table.id}.csv`)} download>{T("table.downloadCsv")}</a></p>
 </figure>

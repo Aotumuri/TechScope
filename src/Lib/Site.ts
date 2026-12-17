@@ -2,9 +2,10 @@
 import path from "node:path";
 import { LoadContentOrThrow } from "../../Scripts/Lib/ContentLoader.ts";
 import { GetIsoWeek } from "../../Scripts/Lib/DateUtil.ts";
-import type { ArticleMetadata, ChartSpec, Edition, IssueMetadata, LoadedIssue, SourceEntry, TableSpec } from "../../Scripts/Lib/Types.ts";
+import { CollectCorrectionNotices, type CorrectionNotice } from "../../Scripts/Lib/Corrections.ts";
+import type { ArticleMetadata, ChartSpec, ClaimKind, DiagramSpec, Edition, GlossaryEntry, IssueMetadata, LoadedIssue, SourceEntry, TableSpec } from "../../Scripts/Lib/Types.ts";
 import { ArticlePath, DailyPath, Href, WeeklyPath } from "./Paths.ts";
-import { RenderMarkdown, type RenderContext, type RenderedMarkdown } from "./Markdown.ts";
+import { ExtractSectionSummary, RenderMarkdown, type RenderContext, type RenderedMarkdown } from "./Markdown.ts";
 import { ToJstDate } from "./DateFormat.ts";
 
 /** Article categories in display order. */
@@ -30,6 +31,8 @@ export interface SiteIssue {
   sources: SourceEntry[];
   charts: ChartSpec[];
   tables: TableSpec[];
+  /** Schema version 2 diagrams (empty for version 1 issues). */
+  diagrams: DiagramSpec[];
 }
 
 /** An article prepared for rendering. */
@@ -40,6 +43,14 @@ export interface SiteArticle {
   /** Site-relative permanent path, e.g. articles/<id>/. */
   path: string;
   fixture: boolean;
+  /** Schema version 2 takeaway from the front matter; null for version 1 articles. */
+  summary: string | null;
+  /** Schema version 2 note on the assumed reader; null when absent. */
+  audienceNote: string | null;
+  /** Schema version 2 glossary (empty when absent). */
+  glossary: GlossaryEntry[];
+  /** Schema version 2 claim kinds the article separates (empty when absent). */
+  claimKinds: ClaimKind[];
 }
 
 /** The whole site model. */
@@ -53,6 +64,8 @@ export interface Site {
   articles: SiteArticle[];
   articleById: Map<string, SiteArticle>;
   issueById: Map<string, SiteIssue>;
+  /** Correction notices by the ID of the past article they point to (derived at build time). */
+  correctionsByArticle: Map<string, CorrectionNotice[]>;
 }
 
 /** Error thrown when content breaks a site-level rule. */
@@ -85,8 +98,8 @@ export function BuildSite(loaded: LoadedIssue[], allowFixtures: boolean): Site {
     const key = item.edition === "daily" ? item.issueId.slice("daily-".length) : item.issueId.slice("weekly-".length);
     const sortDate = ToJstDate(meta.periodStart) ?? key;
     const pagePath = item.edition === "daily" ? DailyPath(key) : WeeklyPath(key);
-    const issue: SiteIssue = { id: item.issueId, edition: item.edition, key, sortDate, path: pagePath, loaded: item, meta, fixture, articles: [], sources: item.sources?.sources ?? [], charts: item.charts, tables: item.tables };
-    issue.articles = item.articles.map((a) => ({ meta: a.meta, body: a.body, issue, path: ArticlePath(a.meta.id), fixture }));
+    const issue: SiteIssue = { id: item.issueId, edition: item.edition, key, sortDate, path: pagePath, loaded: item, meta, fixture, articles: [], sources: item.sources?.sources ?? [], charts: item.charts, tables: item.tables, diagrams: item.diagrams };
+    issue.articles = item.articles.map((a) => ({ meta: a.meta, body: a.body, issue, path: ArticlePath(a.meta.id), fixture, summary: a.summary, audienceNote: a.audienceNote, glossary: a.glossary, claimKinds: a.claimKinds }));
     return issue;
   });
   issues.sort((a, b) => (a.sortDate === b.sortDate ? b.id.localeCompare(a.id) : b.sortDate.localeCompare(a.sortDate)));
@@ -98,7 +111,7 @@ export function BuildSite(loaded: LoadedIssue[], allowFixtures: boolean): Site {
     articleById.set(article.meta.id, article);
   }
   const issueById = new Map(issues.map((i) => [i.id, i]));
-  return { fixtureBuild: allowFixtures && issues.length > 0, issues, daily: issues.filter((i) => i.edition === "daily"), weekly: issues.filter((i) => i.edition === "weekly"), articles, articleById, issueById };
+  return { fixtureBuild: allowFixtures && issues.length > 0, issues, daily: issues.filter((i) => i.edition === "daily"), weekly: issues.filter((i) => i.edition === "weekly"), articles, articleById, issueById, correctionsByArticle: CollectCorrectionNotices(loaded) };
 }
 
 /**
@@ -185,15 +198,40 @@ export function PickMajorTopics(site: Site, limit = 5): SiteArticle[] {
 }
 
 /**
+ * Returns the correction notices that point at an article of a past issue.
+ *
+ * @param site - The site model.
+ * @param articleId - The corrected article's ID.
+ * @returns Notices (oldest first), each with the correcting issue resolved; unknown issues are skipped.
+ */
+export function GetCorrectionNotices(site: Site, articleId: string): { notice: CorrectionNotice; issue: SiteIssue }[] {
+  return (site.correctionsByArticle.get(articleId) ?? []).flatMap((notice) => {
+    const issue = site.issueById.get(notice.issueId);
+    return issue ? [{ notice, issue }] : [];
+  });
+}
+
+/**
+ * Picks the reader-facing summary of an article: the version 2 takeaway, else the first paragraph of the 概要 section.
+ *
+ * @param article - The article.
+ * @returns Plain-text summary, or null when none exists.
+ */
+export function GetArticleSummary(article: SiteArticle): string | null {
+  return article.summary ?? ExtractSectionSummary(article.body, "概要");
+}
+
+/**
  * Creates the Markdown render context for a document of an issue.
  *
  * @param site - The site model.
  * @param issue - The owning issue.
  * @param sourceIds - Source IDs that may be linked from the text.
  * @param anchorPrefix - Anchor prefix keeping ids unique on the page.
+ * @param extras - Optional claim kinds and glossary of an article.
  * @returns The render context.
  */
-export function CreateRenderContext(site: Site, issue: SiteIssue, sourceIds: Iterable<string>, anchorPrefix: string): RenderContext {
+export function CreateRenderContext(site: Site, issue: SiteIssue, sourceIds: Iterable<string>, anchorPrefix: string, extras: Pick<RenderContext, "claimKinds" | "glossary"> = {}): RenderContext {
   return {
     issueId: issue.id,
     ResolveArticle: (id) => site.articleById.get(id)?.path ?? null,
@@ -203,6 +241,7 @@ export function CreateRenderContext(site: Site, issue: SiteIssue, sourceIds: Ite
     sourceTitles: new Map(issue.sources.map((s) => [s.id, s.title])),
     anchorPrefix,
     Href,
+    ...extras,
   };
 }
 

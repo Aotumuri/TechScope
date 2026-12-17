@@ -1,20 +1,26 @@
 ---
-/** Route /articles/<id>/: permanent article page with sources, figures, related articles, corrections and neighbours. */
+/** Route /articles/<id>/: reader-first article page (takeaway, body with inline figures, glossary, sources, related items, neighbours) with administrative details collapsed at the end. */
 import { T, type MessageKey } from "../../../I18n/Index.ts";
 import BaseLayout from "../../../Layouts/BaseLayout.astro";
 import Breadcrumb from "../../../Components/Breadcrumb.astro";
 import FixtureBanner from "../../../Components/FixtureBanner.astro";
 import SourceList from "../../../Components/SourceList.astro";
+import SourceAdminTable from "../../../Components/SourceAdminTable.astro";
 import ChartFigure from "../../../Components/ChartFigure.astro";
 import TableFigure from "../../../Components/TableFigure.astro";
+import DiagramFigure from "../../../Components/DiagramFigure.astro";
+import GlossaryList from "../../../Components/GlossaryList.astro";
+import CorrectionNotices from "../../../Components/CorrectionNotices.astro";
+import AdminDetails from "../../../Components/AdminDetails.astro";
+import ReviewDetails from "../../../Components/ReviewDetails.astro";
 import TimeJst from "../../../Components/TimeJst.astro";
 import Toc from "../../../Components/Toc.astro";
 import Pager from "../../../Components/Pager.astro";
-import { GetArticleNeighbors, GetBacklinks, LoadSite, RenderIssueMarkdown } from "../../../Lib/Site.ts";
+import { GetArticleNeighbors, GetArticleSummary, GetBacklinks, GetCorrectionNotices, LoadSite } from "../../../Lib/Site.ts";
+import { FigureKey, RenderArticleBody } from "../../../Lib/ArticleBody.ts";
 import { ResolveChartRows } from "../../../Lib/Chart.ts";
 import { ExtractCitations } from "../../../../Scripts/Lib/MarkdownCheck.ts";
 import { AbsoluteUrl, Href } from "../../../Lib/Paths.ts";
-import { ExtractSectionSummary } from "../../../Lib/Markdown.ts";
 
 export function getStaticPaths() {
   return LoadSite().articles.map((article) => ({ params: { id: article.meta.id }, props: { article } }));
@@ -31,30 +37,41 @@ const sources = sourceIds.map((id) => {
   if (!found) throw new Error(`${meta.id}: source ${id} is not defined in ${issue.id}`);
   return found;
 });
-const body = RenderIssueMarkdown(site, issue, article.body, "");
-const charts = meta.chartRefs.map((id) => {
-  const chart = issue.charts.find((c) => c.id === id);
-  if (!chart) throw new Error(`${meta.id}: chart ${id} not found in ${issue.id}`);
-  return chart;
-});
-const tables = meta.tableRefs.map((id) => {
-  const table = issue.tables.find((t) => t.id === id);
-  if (!table) throw new Error(`${meta.id}: table ${id} not found in ${issue.id}`);
-  return table;
-});
 const sourcesOf = (ids: string[]) => ids.map((id) => issue.sources.find((s) => s.id === id)).filter((s) => s !== undefined);
+const body = RenderArticleBody(site, article);
+
+const FindFigure = <F extends { id: string }>(list: F[], id: string, kind: string): F => {
+  const found = list.find((f) => f.id === id);
+  if (!found) throw new Error(`${meta.id}: ${kind} ${id} not found in ${issue.id}`);
+  return found;
+};
+// Every figure of the refs must resolve; those without a directive render after the body.
+for (const id of meta.chartRefs) FindFigure(issue.charts, id, "chart");
+for (const id of meta.tableRefs) FindFigure(issue.tables, id, "table");
+for (const id of meta.diagramRefs ?? []) FindFigure(issue.diagrams, id, "diagram");
+const unplaced = [
+  ...meta.chartRefs.filter((id) => !body.placed.has(FigureKey("chart", id))).map((id) => ({ figure: "chart" as const, id })),
+  ...meta.tableRefs.filter((id) => !body.placed.has(FigureKey("table", id))).map((id) => ({ figure: "table" as const, id })),
+  ...(meta.diagramRefs ?? []).filter((id) => !body.placed.has(FigureKey("diagram", id))).map((id) => ({ figure: "diagram" as const, id })),
+];
+
+const summary = GetArticleSummary(article);
 const related = meta.relatedArticleIds.map((id) => site.articleById.get(id)).filter((a) => a !== undefined);
 const backlinks = GetBacklinks(site, meta.id).filter((a) => !meta.relatedArticleIds.includes(a.meta.id));
 const corrections = meta.correctionRefs.map((id) => site.articleById.get(id)).filter((a) => a !== undefined);
+const notices = GetCorrectionNotices(site, meta.id).map(({ notice, issue: owner }) => ({ correction: notice.correction, issue: owner, target: null }));
 const { prev, next } = GetArticleNeighbors(article);
+const h2 = body.headings.filter((h) => h.level === 2 && h.text !== "出典").map((h) => ({ id: h.id, text: h.text }));
 const toc = [
-  ...body.headings.filter((h) => h.level === 2).map((h) => ({ id: h.id, text: h.text })),
-  ...(charts.length + tables.length > 0 ? [{ id: "figures", text: T("article.figures") }] : []),
+  ...h2,
+  ...(unplaced.length > 0 ? [{ id: "figures", text: T("article.figures") }] : []),
+  ...(article.glossary.length > 0 ? [{ id: "glossary", text: T("article.glossary") }] : []),
   { id: "source-details", text: T("article.sources") },
   ...(related.length + backlinks.length > 0 ? [{ id: "related", text: T("article.related") }] : []),
 ];
 const permalink = AbsoluteUrl(article.path);
-const description = ExtractSectionSummary(article.body, "概要") ?? meta.titleJa;
+const description = summary ?? meta.titleJa;
+const adminTargets = new Set([meta.id, ...meta.chartRefs, ...meta.tableRefs, ...(meta.diagramRefs ?? [])]);
 ---
 
 <BaseLayout title={meta.titleJa} description={description} path={article.path} section={isDaily ? "daily" : "weekly"}>
@@ -77,45 +94,79 @@ const description = ExtractSectionSummary(article.body, "概要") ?? meta.titleJ
         )}
       </div>
     )}
-    <dl class="meta-list">
+    <CorrectionNotices items={notices} mode="article" />
+    <ul class="badges">
+      <li><span class={`badge badge--${meta.importance}`}>{T(`importance.${meta.importance}` as MessageKey)}</span></li>
+      <li><a class="badge" href={Href(`categories/${meta.category}/`)}>{T(`category.${meta.category}` as MessageKey)}</a></li>
+      {meta.tags.map((t) => <li><span class="badge badge--tag">{t}</span></li>)}
+    </ul>
+    {summary && article.summary !== null && (
+      <section class="takeaway" aria-labelledby="takeaway-title" data-testid="takeaway">
+        <h2 id="takeaway-title">{T("article.takeaway")}</h2>
+        <p>{summary}</p>
+        {article.audienceNote && <p class="audience-note" data-testid="audience-note"><strong>{T("article.audience")}:</strong> {article.audienceNote}</p>}
+      </section>
+    )}
+    <dl class="meta-list meta-list--compact">
       <dt>{T("article.issue")}</dt><dd><a href={Href(issue.path)}>{issue.meta.title}</a></dd>
-      <dt>{T("article.category")}</dt><dd><a href={Href(`categories/${meta.category}/`)}>{T(`category.${meta.category}` as MessageKey)}</a></dd>
-      <dt>{T("article.importance")}</dt><dd>{T(`importance.${meta.importance}` as MessageKey)}</dd>
       <dt>{T("article.eventAt")}</dt><dd><TimeJst value={meta.eventAt} />{meta.datePrecision === "unknown" && <span class="muted"> {T("article.dateUnknownNote")}</span>}</dd>
       <dt>{T("article.announcedAt")}</dt><dd><TimeJst value={meta.announcedAt} /></dd>
-      {meta.tags.length > 0 && <><dt>{T("article.tags")}</dt><dd>{meta.tags.map((t, i) => <>{i > 0 && " "}<span class="badge">{t}</span></>)}</dd></>}
     </dl>
     {meta.firstReportedLate && <p class="muted">{T("article.lateReport")}</p>}
-    <Toc items={toc} />
-    <div class="prose" set:html={body.html} />
 
-    {charts.length + tables.length > 0 && (
-      <section aria-labelledby="figures">
-        <h2 id="figures">{T("article.figures")}</h2>
-        {charts.map((chart) => <ChartFigure chart={chart} rows={ResolveChartRows(chart, issue.tables)} issueId={issue.id} sources={sourcesOf(chart.sourceIds)} anchorPrefix="" />)}
-        {tables.map((table) => <TableFigure table={table} issueId={issue.id} sources={sourcesOf(table.sourceIds)} anchorPrefix="" />)}
-      </section>
-    )}
+    <div class="article-layout">
+      <Toc items={toc.length >= 4 ? toc : []} collapsible />
+      <div class="article-main">
+        {body.parts.map((part) => {
+          if (part.kind === "html") return <div class="prose" set:html={part.html} />;
+          if (part.figure === "chart") {
+            const chart = FindFigure(issue.charts, part.id, "chart");
+            return <ChartFigure chart={chart} rows={ResolveChartRows(chart, issue.tables)} issueId={issue.id} sources={sourcesOf(chart.sourceIds)} anchorPrefix="" />;
+          }
+          if (part.figure === "table") {
+            const table = FindFigure(issue.tables, part.id, "table");
+            return <TableFigure table={table} issueId={issue.id} sources={sourcesOf(table.sourceIds)} anchorPrefix="" />;
+          }
+          const diagram = FindFigure(issue.diagrams, part.id, "diagram");
+          return <DiagramFigure diagram={diagram} sources={sourcesOf(diagram.sourceIds)} anchorPrefix="" />;
+        })}
 
-    <SourceList sources={sources} anchorPrefix="" headingId="source-details" heading={T("article.sources")} lead={T("article.sourcesLead")} />
-
-    {related.length + backlinks.length > 0 && (
-      <section aria-labelledby="related" data-pagefind-ignore>
-        <h2 id="related">{T("article.related")}</h2>
-        {related.length > 0 && <ul>{related.map((r) => <li><a href={Href(r.path)}>{r.meta.titleJa}</a></li>)}</ul>}
-        {backlinks.length > 0 && (
-          <>
-            <h3>{T("article.relatedFrom")}</h3>
-            <ul>{backlinks.map((r) => <li><a href={Href(r.path)}>{r.meta.titleJa}</a></li>)}</ul>
-          </>
+        {unplaced.length > 0 && (
+          <section aria-labelledby="figures" data-testid="unplaced-figures">
+            <h2 id="figures">{T("article.figures")}</h2>
+            {unplaced.map((u) => {
+              if (u.figure === "chart") {
+                const chart = FindFigure(issue.charts, u.id, "chart");
+                return <ChartFigure chart={chart} rows={ResolveChartRows(chart, issue.tables)} issueId={issue.id} sources={sourcesOf(chart.sourceIds)} anchorPrefix="" />;
+              }
+              if (u.figure === "table") {
+                const table = FindFigure(issue.tables, u.id, "table");
+                return <TableFigure table={table} issueId={issue.id} sources={sourcesOf(table.sourceIds)} anchorPrefix="" />;
+              }
+              const diagram = FindFigure(issue.diagrams, u.id, "diagram");
+              return <DiagramFigure diagram={diagram} sources={sourcesOf(diagram.sourceIds)} anchorPrefix="" />;
+            })}
+          </section>
         )}
-      </section>
-    )}
 
-    <section aria-labelledby="permalink" data-pagefind-ignore>
-      <h2 id="permalink">{T("article.permalink")}</h2>
-      <p><a href={permalink} data-testid="permalink">{permalink}</a></p>
-    </section>
+        <GlossaryList entries={article.glossary} anchorPrefix="" />
+
+        <SourceList sources={sources} anchorPrefix="" headingId="source-details" heading={T("article.sources")} lead={T("article.sourcesLead")} />
+
+        {related.length + backlinks.length > 0 && (
+          <section aria-labelledby="related" data-pagefind-ignore>
+            <h2 id="related">{T("article.related")}</h2>
+            {related.length > 0 && <ul>{related.map((r) => <li><a href={Href(r.path)}>{r.meta.titleJa}</a></li>)}</ul>}
+            {backlinks.length > 0 && (
+              <>
+                <h3>{T("article.relatedFrom")}</h3>
+                <ul>{backlinks.map((r) => <li><a href={Href(r.path)}>{r.meta.titleJa}</a></li>)}</ul>
+              </>
+            )}
+          </section>
+        )}
+      </div>
+    </div>
   </article>
   <Pager
     prev={prev ? { label: T("article.prev"), title: prev.meta.titleJa, href: Href(prev.path) } : null}
@@ -123,5 +174,18 @@ const description = ExtractSectionSummary(article.body, "概要") ?? meta.titleJ
     noPrev={T("article.noPrev")}
     noNext={T("article.noNext")}
   />
+  <AdminDetails>
+    <dl class="meta-list">
+      <dt>{T("article.issue")}</dt><dd><a href={Href(issue.path)}>{issue.meta.title}</a></dd>
+      <dt>{T("admin.articleId")}</dt><dd><code>{meta.id}</code></dd>
+      <dt>{T("admin.schemaVersion")}</dt><dd>{issue.meta.schemaVersion}</dd>
+      {issue.meta.publishedAt && <><dt>{T("issue.publishedAt")}</dt><dd><TimeJst value={issue.meta.publishedAt} /></dd></>}
+      <dt>{T("issue.scheduledAt")}</dt><dd><TimeJst value={issue.meta.scheduledAt} /></dd>
+      <dt>{T("issue.preparedAt")}</dt><dd><TimeJst value={issue.meta.preparedAt} /></dd>
+      <dt>{T("article.permalink")}</dt><dd><a href={permalink} data-testid="permalink">{permalink}</a></dd>
+    </dl>
+    <SourceAdminTable sources={sources} />
+    {issue.loaded.review && <ReviewDetails review={issue.loaded.review} only={adminTargets} />}
+  </AdminDetails>
   <p><a href={Href(issue.path)}>{T("article.backToIssue")}</a></p>
 </BaseLayout>

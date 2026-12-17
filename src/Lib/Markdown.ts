@@ -1,7 +1,8 @@
 // Markdown rendering with raw HTML disabled: resolves article:/issue: links and Assets/ images, links [S1] citations, adds heading ids and wraps tables.
 import MarkdownIt, { type MarkdownIt as MarkdownItInstance, type StateCore, type Token } from "markdown-it";
 import { FindMarkdownProblems, StripCode } from "../../Scripts/Lib/MarkdownCheck.ts";
-import { T } from "../I18n/Index.ts";
+import type { ClaimKind } from "../../Scripts/Lib/Types.ts";
+import { T, type MessageKey } from "../I18n/Index.ts";
 
 /** Resolves references while rendering one document. */
 export interface RenderContext {
@@ -21,6 +22,22 @@ export interface RenderContext {
   anchorPrefix: string;
   /** Root-relative URL builder for in-site paths. */
   Href(path: string): string;
+  /** Claim kinds declared by the article; matching level-2 headings get a labeled badge. */
+  claimKinds?: readonly ClaimKind[];
+  /** Glossary terms: the first use of each in running text becomes a link to its definition. */
+  glossary?: readonly { term: string; definition: string }[];
+}
+
+/** Headings of the claim sections defined by the editorial rules. */
+export const CLAIM_HEADINGS: Readonly<Record<string, ClaimKind>> = {
+  発表元の主張: "vendor-claim",
+  独立した検証・反証: "independent-verification",
+  TechScopeの考察: "analysis",
+};
+
+/** Fragment id of a glossary definition on the page (shared by the term links and the glossary block). */
+export function GlossaryAnchor(prefix: string, index: number): string {
+  return `${prefix}glossary-${index}`;
 }
 
 /** A heading found while rendering. */
@@ -81,6 +98,41 @@ function SplitCitations(state: StateCore, ctx: RenderContext): void {
   }
 }
 
+function LinkGlossaryTerms(state: StateCore, ctx: RenderContext): void {
+  const glossary = ctx.glossary ?? [];
+  const used = new Set<number>();
+  state.tokens.forEach((block, blockIndex) => {
+    if (block.type !== "inline" || !block.children || state.tokens[blockIndex - 1]?.type === "heading_open") return;
+    const out: Token[] = [];
+    let linkDepth = 0;
+    for (const child of block.children) {
+      if (child.type === "link_open") linkDepth++;
+      if (child.type === "link_close") linkDepth--;
+      const index = child.type === "text" && linkDepth === 0 ? glossary.findIndex((g, i) => !used.has(i) && child.content.includes(g.term)) : -1;
+      if (index < 0) {
+        out.push(child);
+        continue;
+      }
+      const entry = glossary[index] as { term: string; definition: string };
+      used.add(index);
+      const at = child.content.indexOf(entry.term);
+      const text = (content: string): Token => Object.assign(new state.Token("text", "", 0), { content });
+      if (at > 0) out.push(text(child.content.slice(0, at)));
+      const open = new state.Token("link_open", "a", 1);
+      open.attrs = [
+        ["href", `#${GlossaryAnchor(ctx.anchorPrefix, index)}`],
+        ["class", "term"],
+        ["title", entry.definition],
+        ["aria-describedby", `${GlossaryAnchor(ctx.anchorPrefix, index)}-def`],
+      ];
+      out.push(open, text(entry.term), new state.Token("link_close", "a", -1));
+      const rest = child.content.slice(at + entry.term.length);
+      if (rest) out.push(text(rest));
+    }
+    block.children = out;
+  });
+}
+
 /**
  * Renders Markdown to sanitized HTML.
  *
@@ -96,6 +148,7 @@ export function RenderMarkdown(body: string, ctx: RenderContext): RenderedMarkdo
   const md = NewMarkdown();
   const headings: RenderedHeading[] = [];
   md.core.ruler.push("techscope_citations", (state) => SplitCitations(state, ctx));
+  if (ctx.glossary && ctx.glossary.length > 0) md.core.ruler.push("techscope_glossary", (state) => LinkGlossaryTerms(state, ctx));
   md.core.ruler.push("techscope_headings", (state) => {
     state.tokens.forEach((token, i) => {
       if (token.type !== "heading_open") return;
@@ -111,6 +164,14 @@ export function RenderMarkdown(body: string, ctx: RenderContext): RenderedMarkdo
           .join("") ?? "";
       const id = `${ctx.anchorPrefix}sec-${headings.length + 1}`;
       token.attrSet("id", id);
+      const claim = level === 2 ? CLAIM_HEADINGS[text] : undefined;
+      if (claim && ctx.claimKinds?.includes(claim)) {
+        token.attrJoin("class", "claim-heading");
+        token.attrSet("data-claim", claim);
+        const badge = new state.Token("claim_badge", "span", 0);
+        badge.meta = { kind: claim };
+        inline?.children?.push(badge);
+      }
       headings.push({ id, text, level });
     });
   });
@@ -148,6 +209,11 @@ export function RenderMarkdown(body: string, ctx: RenderContext): RenderedMarkdo
     token.attrSet("loading", "lazy");
     token.attrSet("decoding", "async");
     return self.renderToken(tokens, idx, _options);
+  };
+
+  md.renderer.rules.claim_badge = (tokens, idx) => {
+    const kind = ((tokens[idx] as Token).meta as { kind: ClaimKind }).kind;
+    return ` <span class="claim-badge" aria-hidden="true">${md.utils.escapeHtml(T(`claim.${kind}.badge` as MessageKey))}</span>`;
   };
 
   md.renderer.rules.table_open = () => `<div class="table-scroll" role="region" tabindex="0" aria-label="${T("md.tableRegion")}"><table>`;

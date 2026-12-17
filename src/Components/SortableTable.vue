@@ -11,6 +11,8 @@ interface Column {
   label: string;
   type: "string" | "number" | "integer" | "date" | "boolean";
   unit?: string;
+  /** Display kind: plain text, code, badge, or a check mark for booleans. */
+  format?: "plain" | "code" | "badge" | "check";
 }
 
 /** Cell value of a table row. */
@@ -101,6 +103,11 @@ function cellText(column: Column, value: Cell): string {
         <tr v-for="(row, index) in sortedRows" :key="index">
           <td v-for="column in table.columns" :key="column.key" :class="{ num: column.type === 'number' || column.type === 'integer' }">
             <span v-if="row[column.key] === null || row[column.key] === undefined" class="missing">{{ messages["table.missing"] }}</span>
+            <code v-else-if="column.format === 'code'">{{ cellText(column, row[column.key] as Cell) }}</code>
+            <span v-else-if="column.format === 'badge'" class="badge">{{ cellText(column, row[column.key] as Cell) }}</span>
+            <template v-else-if="column.format === 'check'"
+              ><span class="check-mark" aria-hidden="true">{{ row[column.key] ? "✓" : "✗" }}</span> {{ cellText(column, row[column.key] as Cell) }}</template
+            >
             <template v-else>{{ cellText(column, row[column.key] as Cell) }}</template>
           </td>
         </tr>

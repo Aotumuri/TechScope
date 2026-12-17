@@ -1,0 +1,17 @@
+---
+/** Inline list of source links ([S1] ...) under a figure; each link jumps to the source entry on the page. */
+import { T } from "../I18n/Index.ts";
+import type { SourceEntry } from "../../Scripts/Lib/Types.ts";
+
+interface Props {
+  sources: SourceEntry[];
+  anchorPrefix: string;
+  /** Label before the links. */
+  label?: string;
+}
+const { sources, anchorPrefix, label = T("figure.sources") } = Astro.props;
+---
+
+<p class="figure-sources muted">
+  {label}: {sources.length === 0 ? T("figure.noSources") : sources.map((s, i) => <>{i > 0 && ", "}<a href={`#${anchorPrefix}src-${s.id}`} title={s.title}>[{s.id}]</a></>)}
+</p>

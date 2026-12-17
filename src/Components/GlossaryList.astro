@@ -1,0 +1,30 @@
+---
+/** Glossary of an article: definitions anchored from the first use of each term in the text (links work without JavaScript). */
+import { T } from "../I18n/Index.ts";
+import type { GlossaryEntry } from "../../Scripts/Lib/Types.ts";
+import { GlossaryAnchor } from "../Lib/Markdown.ts";
+
+interface Props {
+  entries: GlossaryEntry[];
+  anchorPrefix: string;
+}
+const { entries, anchorPrefix } = Astro.props;
+---
+
+{entries.length > 0 && (
+  <section class="glossary" id="glossary" aria-labelledby="glossary-title" data-testid="glossary">
+    <h2 id="glossary-title">{T("article.glossary")}</h2>
+    <dl>
+      {entries.map((entry, i) => (
+        <div class="glossary-entry" id={GlossaryAnchor(anchorPrefix, i)}>
+          <dt>
+            {entry.term}
+            {entry.reading && <span class="muted"> ({entry.reading})</span>}
+            {entry.originalTerm && <span class="muted" lang="en"> / {entry.originalTerm}</span>}
+          </dt>
+          <dd id={`${GlossaryAnchor(anchorPrefix, i)}-def`}>{entry.definition}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}

@@ -1,0 +1,43 @@
+---
+/** "Corrections and supplements" notice: either the notices pointing at a past article (derived from later issues) or an issue's own corrections[]; the past issue files stay untouched. */
+import { T, type MessageKey } from "../I18n/Index.ts";
+import { Href } from "../Lib/Paths.ts";
+import type { CorrectionEntry } from "../../Scripts/Lib/Types.ts";
+import type { SiteArticle, SiteIssue } from "../Lib/Site.ts";
+import TimeJst from "./TimeJst.astro";
+
+interface Item {
+  correction: CorrectionEntry;
+  /** Issue that carries the correction. */
+  issue: SiteIssue;
+  /** Corrected article (shown on issue pages). */
+  target: SiteArticle | null;
+}
+interface Props {
+  items: Item[];
+  /** "article": notices on a past article; "issue": the issue's own corrections. */
+  mode: "article" | "issue";
+  id?: string;
+}
+const { items, mode, id = "corrections" } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="correction-notices" id={id} aria-labelledby={`${id}-title`} data-testid="correction-notices">
+    <h2 id={`${id}-title`}>{T(mode === "article" ? "corrections.title" : "corrections.issueTitle")}</h2>
+    <ul>
+      {items.map((item) => (
+        <li data-correction-kind={item.correction.kind}>
+          <p>
+            <span class="badge">{T(`corrections.kind.${item.correction.kind}` as MessageKey)}</span>{" "}
+            <TimeJst value={item.correction.date} showPrecision={false} />
+            {mode === "issue" && item.target && <> · <a href={Href(item.target.path)}>{item.target.meta.titleJa}</a></>}
+          </p>
+          <p>{item.correction.summary}</p>
+          <p class="muted">{item.correction.reason}</p>
+          {mode === "article" && <p><a href={Href(`${item.issue.path}#corrections`)}>{T("corrections.viewIssue", { title: item.issue.meta.title })}</a></p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -1,0 +1,74 @@
+---
+/** A declarative diagram as an accessible figure: nature label, title, drawing (SVG or semantic HTML), text alternative and sources. */
+import { T, type MessageKey } from "../I18n/Index.ts";
+import type { DiagramSpec, SourceEntry } from "../../Scripts/Lib/Types.ts";
+import { LayoutArchitecture, LayoutFlowchart, type GraphLayout } from "../Lib/DiagramLayout.ts";
+import { DescribeGraph } from "../Lib/DiagramText.ts";
+import NatureBadge from "./NatureBadge.astro";
+import FigureSources from "./FigureSources.astro";
+import DiagramGraph from "./DiagramGraph.astro";
+import DiagramBeforeAfter from "./DiagramBeforeAfter.astro";
+import DiagramTimeline from "./DiagramTimeline.astro";
+import DiagramStatCards from "./DiagramStatCards.astro";
+
+interface Props {
+  diagram: DiagramSpec;
+  sources: SourceEntry[];
+  anchorPrefix: string;
+}
+const { diagram, sources, anchorPrefix } = Astro.props;
+const figureId = `${anchorPrefix}diagram-${diagram.id}`;
+
+// Graph diagrams get a wide layout and, when it would not fit a phone, a stacked narrow layout shown instead on small screens.
+let wide: GraphLayout | null = null;
+let narrow: GraphLayout | null = null;
+if (diagram.type === "flowchart") {
+  wide = LayoutFlowchart(diagram);
+  narrow = diagram.direction === "LR" ? LayoutFlowchart(diagram, "TB") : null;
+  // A left-to-right chart wider than the article column would scroll even on desktop; stack it instead.
+  if (narrow && wide.width > 740) {
+    wide = narrow;
+    narrow = null;
+  }
+} else if (diagram.type === "architecture") {
+  wide = LayoutArchitecture(diagram);
+  narrow = wide.width > 300 ? LayoutArchitecture(diagram, "TB", 1) : null;
+}
+const text = wide && (diagram.type === "flowchart" || diagram.type === "architecture") ? DescribeGraph(diagram, wide.nodes.map((n) => n.id)) : [];
+const connectionCount = wide?.edges.length ?? 0;
+---
+
+<figure class={`diagram diagram--${diagram.type} diagram--${diagram.nature}`} id={figureId} data-diagram-id={diagram.id} data-diagram-type={diagram.type} data-nature={diagram.nature} aria-labelledby={`${figureId}-title`} aria-describedby={`${figureId}-alt`}>
+  <NatureBadge nature={diagram.nature} />
+  <figcaption id={`${figureId}-title`}><span class="figure-kind">{T(`diagram.type.${diagram.type}` as MessageKey)}</span> {diagram.title}</figcaption>
+  <p class="figure-description">{diagram.description}</p>
+  <p id={`${figureId}-alt`} class="visually-hidden">{diagram.altText}</p>
+  {wide && (
+    <>
+      <div class={narrow ? "dg-variant dg-variant--wide" : "dg-variant"}><DiagramGraph layout={wide} idPrefix={`${figureId}-w`} altText={diagram.altText} /></div>
+      {narrow && <div class="dg-variant dg-variant--narrow"><DiagramGraph layout={narrow} idPrefix={`${figureId}-n`} altText={diagram.altText} /></div>}
+      <details class="diagram-text">
+        <summary>{T("diagram.textAlternative")}</summary>
+        {text.map((group) => (
+          <>
+            {group.label && <p class="diagram-subhead"><strong>{group.label}</strong></p>}
+            <ol>
+              {group.nodes.map((n) => (
+                <li>
+                  {n.label}{n.kind && n.kind !== "process" && <span class="muted"> ({T(`diagram.shape.${n.kind}` as MessageKey)})</span>}
+                  {n.note && <> - {n.note}</>}
+                  {n.next.length > 0 && <span class="muted"> {T("diagram.next")}: {n.next.map((x, i) => <>{i > 0 && ", "}{x.label}{x.via && ` (${x.via})`}</>)}</span>}
+                </li>
+              ))}
+            </ol>
+          </>
+        ))}
+        {connectionCount === 0 && <p class="muted">{T("diagram.noConnections")}</p>}
+      </details>
+    </>
+  )}
+  {diagram.type === "beforeAfter" && <DiagramBeforeAfter diagram={diagram} idPrefix={figureId} />}
+  {diagram.type === "timeline" && <DiagramTimeline diagram={diagram} />}
+  {diagram.type === "statCards" && <DiagramStatCards diagram={diagram} sources={sources} anchorPrefix={anchorPrefix} />}
+  <FigureSources sources={sources} anchorPrefix={anchorPrefix} />
+</figure>

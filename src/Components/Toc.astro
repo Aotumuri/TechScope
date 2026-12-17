@@ -1,18 +1,36 @@
 ---
-/** Table of contents linking to in-page anchors. */
+/** In-page table of contents. With `collapsible` it is a <details> (open on wide screens, closed on phones by a small script; works without JavaScript) that sticks beside the article on wide screens. */
 import { T } from "../I18n/Index.ts";
 
 interface Props {
   items: { id: string; text: string }[];
+  collapsible?: boolean;
+  /** Compact horizontal list (issue pages). */
+  inline?: boolean;
 }
-const { items } = Astro.props;
+const { items, collapsible = false, inline = false } = Astro.props;
 ---
 
-{items.length > 0 && (
-  <nav class="toc" aria-labelledby="toc-heading">
+{items.length > 0 && (collapsible ? (
+  <nav class="toc toc--article" aria-labelledby="toc-heading" data-testid="toc">
+    <details open>
+      <summary><span id="toc-heading">{T("a11y.toc")}</span></summary>
+      <ol>
+        {items.map((item) => <li><a href={`#${item.id}`}>{item.text}</a></li>)}
+      </ol>
+    </details>
+  </nav>
+) : (
+  <nav class={inline ? "toc toc--inline" : "toc"} aria-labelledby="toc-heading">
     <h2 id="toc-heading">{T("a11y.toc")}</h2>
     <ol>
       {items.map((item) => <li><a href={`#${item.id}`}>{item.text}</a></li>)}
     </ol>
   </nav>
-)}
+))}
+
+<script>
+  // Phones start with the table of contents collapsed; wide screens keep it open and sticky.
+  const toc = document.querySelector<HTMLDetailsElement>(".toc--article details");
+  if (toc && window.matchMedia("(max-width: 63.99rem)").matches) toc.open = false;
+</script>

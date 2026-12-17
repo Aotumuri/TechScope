@@ -1,0 +1,16 @@
+---
+/** Label of a figure's data nature: a prominent notice for illustrative and conceptual figures, a small badge for measured and reported ones; nothing when the nature is unspecified (version 1). */
+import { T, type MessageKey } from "../I18n/Index.ts";
+
+interface Props {
+  nature?: "measured" | "reported" | "illustrative" | "conceptual";
+}
+const { nature } = Astro.props;
+const notice = nature === "illustrative" || nature === "conceptual";
+---
+
+{nature && (notice ? (
+  <p class={`nature-note nature-note--${nature}`} data-nature={nature}><span aria-hidden="true">{nature === "illustrative" ? "✎" : "◇"}</span> <strong>{T(`nature.${nature}.label` as MessageKey)}</strong></p>
+) : (
+  <span class={`badge nature-badge nature-badge--${nature}`} data-nature={nature}>{T(`nature.${nature}.label` as MessageKey)}</span>
+))}

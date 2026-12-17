@@ -1,0 +1,23 @@
+---
+/** Before/after comparison as two real lists side by side (stacked on narrow screens); the sides differ by border style and marker, not by color alone. */
+import type { BeforeAfterDiagram } from "../../Scripts/Lib/Types.ts";
+
+interface Props {
+  diagram: BeforeAfterDiagram;
+  idPrefix: string;
+}
+const { diagram, idPrefix } = Astro.props;
+const sides = [
+  { key: "before", side: diagram.before, mark: "−" },
+  { key: "after", side: diagram.after, mark: "＋" },
+] as const;
+---
+
+<div class="before-after">
+  {sides.map(({ key, side, mark }) => (
+    <section class={`ba-side ba-side--${key}`} aria-labelledby={`${idPrefix}-${key}`}>
+      <p id={`${idPrefix}-${key}`} class="ba-label"><span aria-hidden="true">{mark}</span> {side.label}</p>
+      <ul>{side.items.map((item) => <li>{item}</li>)}</ul>
+    </section>
+  ))}
+</div>

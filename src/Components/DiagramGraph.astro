@@ -1,0 +1,63 @@
+---
+/** Static SVG drawing of a laid-out flowchart or architecture diagram: shapes differ by node kind (never color alone), edges carry arrowheads and optional labels. */
+import { T, type MessageKey } from "../I18n/Index.ts";
+import { DIAGRAM_FONT, type GraphLayout, type LaidNode } from "../Lib/DiagramLayout.ts";
+
+interface Props {
+  layout: GraphLayout;
+  /** Unique id prefix for SVG definitions. */
+  idPrefix: string;
+  altText: string;
+}
+const { layout, idPrefix, altText } = Astro.props;
+const markerId = `${idPrefix}-arrow`;
+const LINE = 19;
+
+/** SVG points of a polygon-shaped node kind, or null for rectangles. */
+function Points(n: LaidNode): string | null {
+  if (n.kind === "decision") return [[n.x + 16, n.y], [n.x + n.w - 16, n.y], [n.x + n.w, n.y + n.h / 2], [n.x + n.w - 16, n.y + n.h], [n.x + 16, n.y + n.h], [n.x, n.y + n.h / 2]].map((p) => p.join(",")).join(" ");
+  if (n.kind === "data") return [[n.x + 14, n.y], [n.x + n.w, n.y], [n.x + n.w - 14, n.y + n.h], [n.x, n.y + n.h]].map((p) => p.join(",")).join(" ");
+  return null;
+}
+const kinds = [...new Set(layout.nodes.map((n) => n.kind))];
+const legend = kinds.filter((k) => k !== "process");
+---
+
+<div class="diagram-scroll" role="region" tabindex="0" aria-label={T("diagram.scrollRegion")}>
+  <svg class="dg" viewBox={`0 0 ${layout.width} ${layout.height}`} width={layout.width} height={layout.height} role="img" aria-label={altText} focusable="false">
+    <defs>
+      <marker id={markerId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-arrow" /></marker>
+    </defs>
+    {layout.groups.map((g) => (
+      <g class="dg-group">
+        <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="8" />
+        <text x={g.x + 12} y={g.y + 18} class="dg-group-label" font-size={DIAGRAM_FONT}>{g.label}</text>
+      </g>
+    ))}
+    {layout.edges.map((e) => (
+      <g class="dg-edge">
+        <path d={e.d} fill="none" marker-end={`url(#${markerId})`} />
+        {e.label && e.labelBox && (
+          <>
+            <rect class="dg-label-bg" x={e.labelBox.rx} y={e.labelBox.ry} width={e.labelBox.rw} height={e.labelBox.rh} rx="3" />
+            <text x={e.labelBox.tx} y={e.labelBox.ty} text-anchor={e.labelBox.anchor} class="dg-edge-label" font-size={DIAGRAM_FONT - 1}>{e.label}</text>
+          </>
+        )}
+      </g>
+    ))}
+    {layout.nodes.map((n) => {
+      const points = Points(n);
+      const top = n.y + n.h / 2 - ((n.lines.length - 1) * LINE) / 2 + 5;
+      return (
+        <g class={`dg-node dg-node--${n.kind}`} data-node-id={n.id}>
+          {n.note && <title>{n.note}</title>}
+          {points ? <polygon points={points} /> : <rect x={n.x} y={n.y} width={n.w} height={n.h} rx={n.kind === "start" || n.kind === "end" ? n.h / 2 : 6} />}
+          <text text-anchor="middle" font-size={DIAGRAM_FONT}>
+            {n.lines.map((line, i) => <tspan x={n.x + n.w / 2} y={top + i * LINE}>{line}</tspan>)}
+          </text>
+        </g>
+      );
+    })}
+  </svg>
+</div>
+{legend.length > 0 && <p class="diagram-legend muted">{T("diagram.legend")}: {legend.map((k, i) => <>{i > 0 && " / "}{T(`diagram.shape.${k}` as MessageKey)}</>)}</p>}
