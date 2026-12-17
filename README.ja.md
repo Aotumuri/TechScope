@@ -11,6 +11,7 @@ git clone https://github.com/Aotumuri/TechScope.git
 cd TechScope
 Scripts/Bootstrap.sh          # .githooks（commit-msg）を有効化し pnpm install --frozen-lockfile を実行
 pnpm build:fixtures           # 架空デモサイトを dist-fixtures/ に出力
+pnpm build:samples            # 改善サンプル（Tests/Samples）を dist-samples/ に出力。`pnpm serve:samples`（ポート4333）で配信
 pnpm build:empty              # 空状態のサイト（Tests/EmptyContent）を dist-empty/ に出力（E2E用）
 pnpm serve:fixtures           # http://127.0.0.1:4331/TechScope/
 ```
@@ -31,7 +32,7 @@ pnpm build:fixtures && pnpm serve:fixtures
 | ------------------------------------ | --------------------------------------------------- |
 | `pnpm typecheck`                     | `tsc --noEmit`                                      |
 | `pnpm test`                          | 単体テスト（Vitest）                                |
-| `pnpm validate`                      | `Content/` と `Tests/Fixtures` の検証               |
+| `pnpm validate`                      | `Content/`・`Tests/Fixtures`・`Tests/Samples` の検証 |
 | `pnpm build`                         | 実コンテンツのビルド後 `pagefind --site dist`       |
 | `pnpm build:fixtures`                | 架空フィクスチャを `dist-fixtures/` にビルド        |
 | `pnpm serve` / `pnpm serve:fixtures` | GitHub Pages と同様に `/TechScope/` 配下で配信      |

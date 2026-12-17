@@ -24,6 +24,7 @@ pnpm install --frozen-lockfile
 pnpm typecheck && pnpm test && pnpm validate
 pnpm build            # real content (published issues in Content/)
 pnpm build:fixtures   # fictional demo into dist-fixtures/
+pnpm build:samples    # improvement samples (Tests/Samples) into dist-samples/; see Docs/ImprovementSamples.md
 pnpm test:e2e         # builds both, serves under /TechScope/, runs Playwright
 ```
 

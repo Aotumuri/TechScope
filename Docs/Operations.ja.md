@@ -24,6 +24,7 @@ pnpm install --frozen-lockfile
 pnpm typecheck && pnpm test && pnpm validate
 pnpm build            # 実コンテンツ（Content/ の発行済みの号）
 pnpm build:fixtures   # 架空デモを dist-fixtures/ に出力
+pnpm build:samples    # 改善サンプル（Tests/Samples）を dist-samples/ に出力（Docs/ImprovementSamples.ja.md）
 pnpm test:e2e         # 両方をビルドし /TechScope/ 配下で配信して Playwright 実行
 ```
 

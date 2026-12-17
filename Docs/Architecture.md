@@ -32,7 +32,7 @@ flowchart LR
   PF --> Final[dist/pagefind index]
 ```
 
-- Content root: `TECHSCOPE_CONTENT_DIR` (default `Content`). `build:fixtures` sets `TECHSCOPE_CONTENT_DIR=Tests/Fixtures`, `TECHSCOPE_BUILD_FIXTURES=1` and writes to `dist-fixtures/`.
+- Content root: `TECHSCOPE_CONTENT_DIR` (default `Content`). `build:fixtures` sets `TECHSCOPE_CONTENT_DIR=Tests/Fixtures`, `TECHSCOPE_BUILD_FIXTURES=1` and writes to `dist-fixtures/`.  `build:samples` does the same for `Tests/Samples` into `dist-samples/`.
 - Fixture guard (`BuildSite`): without `TECHSCOPE_BUILD_FIXTURES=1` any issue with `fixture: true` aborts the build, so fictional data cannot reach production; a fixture build accepts only fixture content. An empty content root builds an empty-state site (`pnpm build:empty`). Content has two schema versions: the validator and loader dispatch by `Metadata.json` `schemaVersion` (1 = first published issue, 2 = diagrams, summaries, glossary, inline figures, `corrections[]`, three-role review); the site derives correction backlinks from `corrections[]` at build time (`Scripts/Lib/Corrections.ts`).
 - Base path and origin: `SITE_BASE` (default `/TechScope/`) and `SITE_URL` (default `https://aotumuri.github.io`). All URLs go through `src/Lib/Paths.ts`.
 - UI language: `SITE_LOCALE` (`ja` default, `en`); dictionaries in `src/I18n`.

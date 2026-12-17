@@ -11,6 +11,7 @@ git clone https://github.com/Aotumuri/TechScope.git
 cd TechScope
 Scripts/Bootstrap.sh          # enables .githooks (commit-msg) and runs pnpm install --frozen-lockfile
 pnpm build:fixtures           # fictional demo site into dist-fixtures/
+pnpm build:samples            # improvement samples (Tests/Samples) into dist-samples/, served by `pnpm serve:samples` on port 4333
 pnpm build:empty              # empty-state site (Tests/EmptyContent) into dist-empty/, used by E2E
 pnpm serve:fixtures           # http://127.0.0.1:4331/TechScope/
 ```
@@ -31,7 +32,7 @@ pnpm build:fixtures && pnpm serve:fixtures
 | ------------------------------------ | --------------------------------------------------- |
 | `pnpm typecheck`                     | `tsc --noEmit`                                      |
 | `pnpm test`                          | unit tests (Vitest)                                 |
-| `pnpm validate`                      | validate `Content/` and `Tests/Fixtures`            |
+| `pnpm validate`                      | validate `Content/`, `Tests/Fixtures`, `Tests/Samples` |
 | `pnpm build`                         | real-content build, then `pagefind --site dist`     |
 | `pnpm build:fixtures`                | fictional fixture build into `dist-fixtures/`       |
 | `pnpm serve` / `pnpm serve:fixtures` | serve a build under `/TechScope/` like GitHub Pages |
