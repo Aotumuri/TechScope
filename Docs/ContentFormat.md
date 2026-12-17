@@ -34,6 +34,10 @@ Issue IDs: `daily-YYYY-MM-DD`, `weekly-YYYY-Www` (ISO week). Dates and periods a
 | `Metadata.json` `corrections[]` (v2)      | the site computes backlinks at build time and shows a notice on the past article's page; the past issue's files are not modified                  |
 | `Review.json` `reviewRoles[]` etc. (v2)   | review details; `summaryJa`, `findingJa`, `suggestionJa`, `nameJa`, `noteJa` are shown for Japanese pages                                         |
 
+## Article page layout
+
+Order: title, correction notices (derived from later issues), takeaway (`summary`, version 2 only; version 1 articles start with their 概要 section), in-page table of contents (sticky on wide screens, collapsed on phones), body with figures at their directive lines, figures listed but not placed, glossary, source list, related items, previous/next article, and finally the collapsed "administrative information and review details" section (publication times, IDs, source retrieval times, review roles and improvement points; Japanese `*Ja` fields on Japanese pages). First use of a glossary term links to its definition without JavaScript; claim sections (`## 発表元の主張` and the other two) get a labeled badge, a border style and a glyph. Graph diagrams (flowchart, architecture) are drawn as static SVG by `src/Lib/DiagramLayout.ts`; a left-to-right chart wider than the article column is stacked top to bottom, and every graph has a text alternative. Illustrative and conceptual figures show a visible notice; measured and reported ones a small badge.
+
 ## Markdown
 
 Raw HTML, MDX and scripts are rejected. Allowed links: `https://`, `#anchor`, `article:<id>`, `issue:<id>`; images only from `Assets/` (served at `/assets/<issueId>/<file>`; SVG with scripts, event handlers or external references fails the build). Cite sources as `[S1]` right after claims.

@@ -58,13 +58,13 @@ classDiagram
   Site ..> Feed
 ```
 
-| Area       | Files                                                                                                                                                                                                            |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Routes     | `src/pages/` (home, `daily/`, `weekly/`, `articles/<id>/`, `categories/<c>/`, `search/`, `feeds/`, `rss.xml`, `daily/rss.xml`, `weekly/rss.xml`, `sitemap.xml`, `data/<issue>/*.csv`, `assets/<issue>/*`, `404`) |
-| Components | `src/Components/*.astro` (static), `*.vue` islands: `ChartView`, `SortableTable`, `ArchiveFilter`, `SearchApp`                                                                                                   |
-| Libraries  | `src/Lib/` (Site, Markdown, Chart, Csv, Feed, Paths, DateFormat, IssueDisplay, Assets)                                                                                                                           |
-| i18n       | `src/I18n/Ja.ts`, `En.ts`, `Index.ts`                                                                                                                                                                            |
-| Styles     | `src/Styles/Global.css` (tokens, light/dark, 320px up)                                                                                                                                                           |
+| Area       | Files                                                                                                                                                                                                                                                                                                                 |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Routes     | `src/pages/` (home, `daily/`, `weekly/`, `articles/<id>/`, `categories/<c>/`, `search/`, `feeds/`, `rss.xml`, `daily/rss.xml`, `weekly/rss.xml`, `sitemap.xml`, `data/<issue>/*.csv`, `assets/<issue>/*`, `404`)                                                                                                      |
+| Components | `src/Components/*.astro` (static), `*.vue` islands: `ChartView`, `SortableTable`, `ArchiveFilter`, `SearchApp`; diagrams: `DiagramFigure`, `DiagramGraph` (SVG), `DiagramBeforeAfter`, `DiagramTimeline`, `DiagramStatCards`; layout in `src/Lib/DiagramLayout.ts`, body/figure placement in `src/Lib/ArticleBody.ts` |
+| Libraries  | `src/Lib/` (Site, Markdown, Chart, Csv, Feed, Paths, DateFormat, IssueDisplay, Assets)                                                                                                                                                                                                                                |
+| i18n       | `src/I18n/Ja.ts`, `En.ts`, `Index.ts`                                                                                                                                                                                                                                                                                 |
+| Styles     | `src/Styles/Global.css` (tokens, light/dark, 320px up)                                                                                                                                                                                                                                                                |
 
 ## Key decisions
 

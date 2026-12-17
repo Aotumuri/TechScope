@@ -58,13 +58,13 @@ classDiagram
   Site ..> Feed
 ```
 
-| 領域           | ファイル                                                                                                                                                                      |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ルート         | `src/pages/`（ホーム、`daily/`、`weekly/`、`articles/<id>/`、`categories/<c>/`、`search/`、`feeds/`、各 `rss.xml`、`sitemap.xml`、`data/<号>/*.csv`、`assets/<号>/*`、`404`） |
-| コンポーネント | `src/Components/*.astro`（静的）、Vueアイランド: `ChartView`、`SortableTable`、`ArchiveFilter`、`SearchApp`                                                                   |
-| ライブラリ     | `src/Lib/`（Site, Markdown, Chart, Csv, Feed, Paths, DateFormat, IssueDisplay, Assets）                                                                                       |
-| i18n           | `src/I18n/Ja.ts`、`En.ts`、`Index.ts`                                                                                                                                         |
-| スタイル       | `src/Styles/Global.css`（トークン、ライト/ダーク、320px〜）                                                                                                                   |
+| 領域           | ファイル                                                                                                                                                                                                                                                                            |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ルート         | `src/pages/`（ホーム、`daily/`、`weekly/`、`articles/<id>/`、`categories/<c>/`、`search/`、`feeds/`、各 `rss.xml`、`sitemap.xml`、`data/<号>/*.csv`、`assets/<号>/*`、`404`）                                                                                                       |
+| コンポーネント | `src/Components/*.astro`（静的）、Vueアイランド: `ChartView`、`SortableTable`、`ArchiveFilter`、`SearchApp`。図: `DiagramFigure`、`DiagramGraph`（SVG）、`DiagramBeforeAfter`、`DiagramTimeline`、`DiagramStatCards`。配置は `src/Lib/DiagramLayout.ts` と `src/Lib/ArticleBody.ts` |
+| ライブラリ     | `src/Lib/`（Site, Markdown, Chart, Csv, Feed, Paths, DateFormat, IssueDisplay, Assets）                                                                                                                                                                                             |
+| i18n           | `src/I18n/Ja.ts`、`En.ts`、`Index.ts`                                                                                                                                                                                                                                               |
+| スタイル       | `src/Styles/Global.css`（トークン、ライト/ダーク、320px〜）                                                                                                                                                                                                                         |
 
 ## 主な設計判断
 
