@@ -6,6 +6,7 @@ coverage/
 .astro/
 dist/
 dist-fixtures/
+dist-samples/
 dist-empty/
 test-results/
 playwright-report/

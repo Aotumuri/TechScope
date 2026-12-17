@@ -30,6 +30,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm validate
+      - name: Build improvement samples (Tests/Samples, fixture-only)
+        run: pnpm build:samples
       - name: Check commit trailers and scope
         env:
           BASE_SHA: ${{ github.event.before }}

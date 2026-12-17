@@ -17,7 +17,7 @@ function Main(argv: string[]): number {
     else if (arg === "--fixtures") targets.push({ dir: path.resolve(argv[++i] ?? ""), mode: "require" });
     else if (arg === "--partial") partial = true;
     else if (arg === "--help" || arg === "-h") {
-      console.log("Usage: validate [--content <dir>]... [--fixtures <dir>]... [--partial]\n--partial: the directory holds only some issues (e.g. a private draft); unresolved correction targets then only warn.\nDefaults to Content/ (fixtures forbidden) and Tests/Fixtures (fixtures required).");
+      console.log("Usage: validate [--content <dir>]... [--fixtures <dir>]... [--partial]\n--partial: the directory holds only some issues (e.g. a private draft); unresolved correction targets then only warn.\nDefaults to Content/ (fixtures forbidden), Tests/Fixtures and Tests/Samples (fixtures required).");
       return 0;
     } else {
       console.error(`Unknown argument: ${String(arg)}`);
@@ -27,6 +27,7 @@ function Main(argv: string[]): number {
   if (targets.length === 0) {
     targets.push({ dir: path.join(REPOSITORY_ROOT, "Content"), mode: "forbid" });
     targets.push({ dir: path.join(REPOSITORY_ROOT, "Tests", "Fixtures"), mode: "require" });
+    targets.push({ dir: path.join(REPOSITORY_ROOT, "Tests", "Samples"), mode: "require" });
   }
   let failed = false;
   for (const target of targets) {
