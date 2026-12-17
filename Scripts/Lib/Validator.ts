@@ -163,6 +163,8 @@ function CheckSources(c: Collector, issue: LoadedIssue, sources: SourcesFile, mo
     "Sources.json",
   );
   if (sources.issueId !== issue.issueId) c.Error("Sources.json", `issueId ${sources.issueId} does not match ${issue.issueId}`);
+  const retrievedTimes = new Set(sources.sources.map((s) => s.retrievedAt));
+  if (sources.sources.length > 1 && retrievedTimes.size === 1) c.Warn("Sources.json", "every source has the same retrievedAt; record the actual retrieval time of each source");
   for (const s of sources.sources) {
     let host = "";
     try {
@@ -263,6 +265,8 @@ function ValidateIssue(issue: LoadedIssue, mode: FixtureMode, all: LoadedIssue[]
   }
   const preparedMs = ParseOffsetDateTime(meta.preparedAt);
   if (preparedMs !== null && preparedMs < period.endMs) c.Error("Metadata.json", "preparedAt is before the end of the period (the issue cannot be prepared before its period ends)");
+  const scheduledMs = ParseOffsetDateTime(meta.scheduledAt);
+  if (mode === "forbid" && preparedMs !== null && scheduledMs !== null && preparedMs > scheduledMs) c.Warn("Metadata.json", "preparedAt is later than scheduledAt (the issue missed its publication target)");
 
   // sources
   let sourceIds = new Set<string>();

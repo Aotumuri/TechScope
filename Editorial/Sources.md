@@ -16,6 +16,11 @@ Every source has: `id` (`S1`, `S2`, ...; unique within the issue), `url` (`https
 - `read-partial`: only a part (abstract, summary) was readable; say so in the article.
 - `not-accessible`: could not be opened. Such a source must not be cited as if read; the validator rejects citations to it.
 
+Rules for the recorded values:
+
+- `retrievedAt` is the time you actually opened that source. Do not copy one timestamp to every source (the validator warns when all are identical).
+- Any source used to decide a date, a period or an announcement time (including a secondary source) must be listed in `Sources.json`, even if no sentence cites it.
+
 Store only short bibliographic information, never full copies of source text.
 
 ## Citing
