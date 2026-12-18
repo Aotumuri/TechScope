@@ -15,7 +15,7 @@
 3. `pnpm validate` と `pnpm publish:issue`（排他制御、最新main取得、変更範囲検査、トレーラー、1コミット、通常push、リモートSHA確認）。1号1コミット: `news: publish daily YYYY-MM-DD` / `news: publish weekly YYYY-Www`。force push は禁止。
 4. `main` への push で Deploy が動きます: 型検査、単体テスト、検証、通常ビルド、フィクスチャビルド＋E2E、Pagesへデプロイ。デプロイ失敗は再コミットせず再実行します。
 5. メール（最初は運営者のみ）は公開URLが号IDとともに応答してから外部で送信し、送信済みは非公開で管理します。
-6. 品質に達しない日はコミットしません。重要な未報事項は次号の補遺に書きます。訂正: 過去記事への軽微な訂正・補足は次号の `Metadata.json` の `corrections[]` に書きます（発行コミットは追加のみ。サイトがビルド時に逆リンクを計算して過去記事に注記を表示し、過去の号のファイルは変更しません）。重大な誤報のみ、その号を変更する `fix: correct material error in <ID>` を1コミット（`Editorial/Corrections.md`）。
+6. 品質に達しない日はコミットしません。重要な未報事項は次号の補遺に書きます。訂正: 過去記事への軽微な訂正・補足は次号の `Metadata.json` の `corrections[]` に書きます（発行コミットは追加のみ。サイトがビルド時に逆リンクを計算して過去記事に注記を表示し、過去の号のファイルは変更しません）。重大な誤報のみ、その号を変更する `fix: correct material error in <ID>` を1コミット（`Editorial/Corrections.md`）。push前には、最新の `main` に更新したクローンで、CIと同じ検証（`pnpm install --frozen-lockfile && pnpm typecheck && pnpm test && pnpm validate`、コミットには `pnpm check-commits`）を実行します。pushは07:00 JSTの公開目標まで保留します（運営者が承認した場合のみ早く行う）。pushの後にVerifyやDeployが失敗したら止まって報告し、既存の号を `fix: repair failed publication of <ID>` で直します。同じ号を再度追加してはいけません。
 
 ## すべてのエージェントに共通の品質規則
 

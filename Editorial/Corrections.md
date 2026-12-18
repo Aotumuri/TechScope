@@ -55,3 +55,11 @@ A material error may get one extraordinary commit: `fix: correct material error 
 - The original article keeps its URL and shows a correction notice at its top with: the reason, a short summary of the content before and after, the correction date-time (with offset), the supporting evidence (sources), and the corrected article ID. Record it in `correctionRefs` of the article. Do not silently change text; the change history stays visible.
 - A correction is reviewed like a new issue part: an independent reviewer checks the evidence, and `Review.json` is regenerated with a new digest for the changed issue (`Scripts/SealReview.ts`).
 - Secret leaks and similar incidents follow a separate emergency procedure.
+
+## Repairing an issue whose publication failed
+
+If the push of a new issue fails `Verify` or `Deploy` (for example a validation error), the issue never went live and nothing was read by anyone. Do not add the issue again. Fix the existing issue with one commit `fix: repair failed publication of <ID>` (for example `fix: repair failed publication of daily-2026-12-18`), with the required `Co-Authored-By` trailer, as a normal fast-forward push; it may add or modify files of that issue only and must not delete files. CI (`pnpm check-commits`) enforces this scope. Rules:
+
+- Use it only while the issue has not been successfully deployed. After a successful deploy, use the correction rules above instead.
+- If the repair changes content (not just a formatting or schema field that the review already covered), the changed parts need independent re-review first; then re-seal with `pnpm exec tsx Scripts/SealReview.ts <issue directory>`. A pure schema/unit fix may be re-sealed without re-review, but say so in the commit body.
+- Run the full pipeline before pushing (see `Docs/Operations.md`): the failure happened because a pre-push check was skipped or run on a stale clone.
