@@ -13,12 +13,14 @@
     {
       "key": "v502",
       "label": "v5.0.2（カード転載）",
-      "type": "number"
+      "type": "number",
+      "unit": "ポイント"
     },
     {
       "key": "v51",
       "label": "v5.1（取得時点表示）",
-      "type": "number"
+      "type": "number",
+      "unit": "ポイント"
     }
   ],
   "rows": [
