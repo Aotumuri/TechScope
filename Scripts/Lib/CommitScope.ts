@@ -12,6 +12,9 @@ export interface ChangedPath {
 /** Matches the subject of a material-error correction commit. */
 export const CORRECTION_SUBJECT_PATTERN = /^fix: correct material error in ((?:daily-\d{4}-\d{2}-\d{2})|(?:weekly-\d{4}-W\d{2}))$/;
 
+/** Matches the subject of a repair commit for an issue whose publication failed verification and therefore never went live. */
+export const REPAIR_SUBJECT_PATTERN = /^fix: repair failed publication of ((?:daily-\d{4}-\d{2}-\d{2})|(?:weekly-\d{4}-W\d{2}))$/;
+
 const CONTENT_PREFIX = "Content/";
 
 function IsContentPath(path: string): boolean {
@@ -34,7 +37,7 @@ export function GetPublishedIssueId(subject: string): string | null {
 /**
  * Checks that the files a commit changed are allowed for its subject.
  *
- * Publication commits only add files of the one issue they name; correction commits only touch the one issue they name;
+ * Publication commits only add files of the one issue they name; correction and repair commits only touch the one issue they name;
  * every other commit leaves Content/ alone. This is enforced in CI because hooks cannot bind commits made through connectors.
  *
  * @param subject - First line of the commit message.
@@ -44,7 +47,7 @@ export function GetPublishedIssueId(subject: string): string | null {
 export function CheckCommitScope(subject: string, changes: ChangedPath[]): string[] {
   const problems: string[] = [];
   const publishId = GetPublishedIssueId(subject);
-  const correctionId = CORRECTION_SUBJECT_PATTERN.exec(subject)?.[1] ?? null;
+  const correctionId = CORRECTION_SUBJECT_PATTERN.exec(subject)?.[1] ?? REPAIR_SUBJECT_PATTERN.exec(subject)?.[1] ?? null;
   const issueId = publishId ?? correctionId;
 
   if (issueId === null) {
@@ -73,7 +76,7 @@ export function CheckCommitScope(subject: string, changes: ChangedPath[]): strin
       if (!changes.some((c) => c.path === `${dir}${required}`)) problems.push(`publication commit does not add ${required}`);
     }
   } else if (changes.some((c) => c.status === "D")) {
-    problems.push("a correction commit must not delete files (published URLs stay valid)");
+    problems.push("a correction or repair commit must not delete files (published URLs stay valid)");
   }
   return problems;
 }

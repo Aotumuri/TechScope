@@ -40,6 +40,14 @@ describe("CheckCommitScope", () => {
     expect(CheckCommitScope(subject, [{ status: "M", path: "Content/Daily/2026/12/15/Index.md" }])).not.toEqual([]);
   });
 
+  it("allows repair commits of the named issue only, without deletions", () => {
+    const subject = "fix: repair failed publication of daily-2026-12-16";
+    expect(CheckCommitScope(subject, [{ status: "M", path: DIR + "Tables/A.json" }])).toEqual([]);
+    expect(CheckCommitScope(subject, [{ status: "D", path: DIR + "Tables/A.json" }])).not.toEqual([]);
+    expect(CheckCommitScope(subject, [{ status: "M", path: "Content/Daily/2026/12/15/Index.md" }])).not.toEqual([]);
+    expect(CheckCommitScope(subject, [{ status: "M", path: "src/Evil.ts" }])).not.toEqual([]);
+  });
+
   it("keeps Content/ off limits to development commits and bad news subjects", () => {
     expect(CheckCommitScope("feat: add page", [{ status: "M", path: "src/pages/index.astro" }])).toEqual([]);
     expect(CheckCommitScope("chore: keep", [{ status: "A", path: "Content/.gitkeep" }])).toEqual([]);
