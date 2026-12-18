@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-18",
+  "reviewedAt": "2026-12-19T00:36:13+09:00",
+  "draftDigest": "sha256:84c3f5189d53504b41f58406602a0b6be5804d2f6c32950ef8fe2d032c76bbcb",
+  "reviewMethod": "Three independent AI review runs (fact/source; technical, figures and licences; reader), each re-opening sources; major findings were fixed and re-reviewed to pass. AI review is not human verification and does not guarantee facts.",
+  "summaryJa": "事実・出典、技術・図表・ライセンス、読者の3系統で独立審査を実施。初回はmajor計6件でfailとなり、修正後の再審査で全系統passした。AI審査であり、人間による検証ではない。",
+  "checks": [
+    {
+      "name": "fact-source",
+      "nameJa": "事実・出典",
+      "result": "pass"
+    },
+    {
+      "name": "technical-figures-licenses",
+      "nameJa": "技術・図表・ライセンス",
+      "result": "pass"
+    },
+    {
+      "name": "reader",
+      "nameJa": "読者視点",
+      "result": "pass"
+    }
+  ],
+  "decision": "pass",
+  "unresolvedMajorCount": 0,
+  "reviewerCount": 3,
+  "privateRecordNote": "分野別候補と採否理由、省略したminor指摘の詳細は、公開されない作業記録に残されている。",
+  "reviewRoles": [
+    {
+      "role": "fact-source",
+      "decision": "pass",
+      "majorCount": 3,
+      "minorCount": 10,
+      "minorOmittedCount": 6,
+      "summaryJa": "初回は出典にない数値・主張、期間判定根拠の欠落、仕様の出典範囲超過のmajor 3件でfail。修正後の再審査でpass（残るminor 4件は非ブロッキングで、一部は修正反映済み）。",
+      "improvementPoints": [
+        {
+          "target": "nodejs-26-json-parse-cve",
+          "severity": "major",
+          "finding": "CVSS value and release-date claims were not in the cited source.",
+          "suggestion": "Remove or re-source the unsupported claims.",
+          "findingJa": "CVSS値と出荷日に関する主張が引用先に存在しなかった。",
+          "suggestionJa": "裏付けのない主張を削除するか出典を差し替える。",
+          "addressed": true
+        },
+        {
+          "target": "systemd-263-late",
+          "severity": "major",
+          "finding": "Period judgement grounds were not recorded in sources; exact times were asserted without basis.",
+          "suggestion": "Downgrade to date precision or add sources; mark late items explicitly.",
+          "findingJa": "期間判定の根拠が出典に記録されず、時刻が根拠なく断定されていた。",
+          "suggestionJa": "日付精度に落とすか出典を追加し、遅報を明記する。",
+          "addressed": true
+        },
+        {
+          "target": "mistral-5-nano-flash-late",
+          "severity": "major",
+          "finding": "Shared specifications for both models exceeded the cited sources.",
+          "suggestion": "Limit specifications to what each source confirms.",
+          "findingJa": "両モデル共通仕様の記述が出典範囲を超えていた。",
+          "suggestionJa": "仕様を出典で確認できる範囲に限定する。",
+          "addressed": true
+        },
+        {
+          "target": "anthropic-claude-conjectures",
+          "severity": "minor",
+          "finding": "Grant review timing and eligibility needed correction against Reuters.",
+          "suggestion": "State January start and academic/nonprofit eligibility.",
+          "findingJa": "助成の審査時期と対象条件が二次報道とずれていた。",
+          "suggestionJa": "1月開始と学術・非営利対象を明記する。",
+          "addressed": true
+        },
+        {
+          "target": "litellm-proxy-advisories",
+          "severity": "minor",
+          "finding": "CVSS value citation pointed to the wrong source.",
+          "suggestion": "Cite the secondary source for the score.",
+          "findingJa": "CVSS値の引用先がずれていた。",
+          "suggestionJa": "数値の出典を併記する。",
+          "addressed": true
+        },
+        {
+          "target": "citizen-lab-badfriend-wechat",
+          "severity": "minor",
+          "finding": "Trigger condition for the exploit chain was omitted.",
+          "suggestion": "Add the mini-app flag condition.",
+          "findingJa": "発火条件が省略されていた。",
+          "suggestionJa": "ミニアプリ利用履歴の条件を補う。",
+          "addressed": true
+        },
+        {
+          "target": "renesas-acquires-aras",
+          "severity": "minor",
+          "finding": "Revenue multiple was not marked as a calculated value.",
+          "suggestion": "Mark it as a simple calculation.",
+          "findingJa": "売上高倍率が計算値と示されていなかった。",
+          "suggestionJa": "単純計算である旨を明記する。",
+          "addressed": true
+        }
+      ]
+    },
+    {
+      "role": "technical",
+      "decision": "pass",
+      "majorCount": 2,
+      "minorCount": 15,
+      "minorOmittedCount": 8,
+      "summaryJa": "初回はGemini記事front matterのYAML解析不能とInklingのバックエンド条件混同のmajor 2件でfail。修正後の再審査でpass（残るminor 7件は非ブロッキング）。",
+      "improvementPoints": [
+        {
+          "target": "gemini-live-duplex-1-supplement",
+          "severity": "major",
+          "finding": "Front matter glossary indentation broke YAML parsing.",
+          "suggestion": "Fix indentation so front matter parses.",
+          "findingJa": "用語集のインデント崩れでfront matterがYAMLとして解析できなかった。",
+          "suggestionJa": "字下げを直して解析できるようにする。",
+          "addressed": true
+        },
+        {
+          "target": "thinking-machines-inkling-interaction",
+          "severity": "major",
+          "finding": "Benchmark backend and playground backend conditions could be confused.",
+          "suggestion": "State they are different configurations.",
+          "findingJa": "ベンチマーク用とプレイグラウンド用のバックエンド条件が混同されうる書き方だった。",
+          "suggestionJa": "別構成である旨を明記する。",
+          "addressed": true
+        },
+        {
+          "target": "gemini-live-duplex-1-supplement",
+          "severity": "minor",
+          "finding": "Pricing lacks background-reasoning token charges and Live 1 rates.",
+          "suggestion": "Include separate charge elements in future.",
+          "findingJa": "価格に別課金要素とLive 1単価が欠けている。",
+          "suggestionJa": "次回以降、別課金要素まで含めて記載する。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "noetra-110b-226b-frontia",
+          "severity": "minor",
+          "finding": "Vendor performance claims repeat across two sections.",
+          "suggestion": "Consolidate claims into one section.",
+          "findingJa": "性能主張が2つの節で重複している。",
+          "suggestionJa": "主張を一節に寄せる。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "anthropic-claude-conjectures",
+          "severity": "minor",
+          "finding": "VIA-align licence type is not stated.",
+          "suggestion": "Confirm and state the licence.",
+          "findingJa": "VIA-alignのライセンス種別が未記載である。",
+          "suggestionJa": "ライセンス名を確認して記載する。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "mistral-5-nano-flash-late",
+          "severity": "minor",
+          "finding": "Single-Hopper-GPU conditions for Nano are not specified.",
+          "suggestion": "Confirm conditions or state they are undisclosed.",
+          "findingJa": "Nanoの単一GPU条件が示されていない。",
+          "suggestionJa": "条件を確認するか未開示と明記する。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "litellm-proxy-advisories",
+          "severity": "minor",
+          "finding": "Affected version ranges are not listed per branch.",
+          "suggestion": "List affected ranges next to fixed versions.",
+          "findingJa": "影響バージョン範囲が系統ごとに示されていない。",
+          "suggestionJa": "修正版と対になる影響範囲を併記する。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "systemd-263-late",
+          "severity": "minor",
+          "finding": "Article relies on independent coverage without the official release notes.",
+          "suggestion": "Add the official primary source.",
+          "findingJa": "公式リリースノートが出典にない。",
+          "suggestionJa": "公式一次情報を出典に加える。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "badfriend-chain",
+          "severity": "minor",
+          "finding": "Diagram nodes do not map clearly to the six bugs.",
+          "suggestion": "Number the bugs in node labels.",
+          "findingJa": "図のノードとバグ6件の対応が数えにくい。",
+          "suggestionJa": "ノードラベルにバグ番号を振る。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        }
+      ]
+    },
+    {
+      "role": "reader",
+      "decision": "pass",
+      "majorCount": 1,
+      "minorCount": 14,
+      "minorOmittedCount": 6,
+      "summaryJa": "初回はGemini記事front matterのYAML解析不能でmajor 1件fail。修正後の再審査でpass（残るminor 8件は非ブロッキング）。",
+      "improvementPoints": [
+        {
+          "target": "gemini-live-duplex-1-supplement",
+          "severity": "major",
+          "finding": "Glossary indentation broke YAML so summary and glossary might not display.",
+          "suggestion": "Fix indentation and confirm display.",
+          "findingJa": "用語集のインデント崩れで要約と用語集が表示されないおそれがあった。",
+          "suggestionJa": "字下げを直し表示を確認する。",
+          "addressed": true
+        },
+        {
+          "target": "noetra-110b-226b-frontia",
+          "severity": "minor",
+          "finding": "Performance claims repeat and the eight indicators versus benchmarks relation is unclear.",
+          "suggestion": "Consolidate and explain the relation.",
+          "findingJa": "性能主張が重複し、8指標と8ベンチマークの関係が未説明である。",
+          "suggestionJa": "主張を寄せ、関係を一言添える。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "anthropic-claude-conjectures",
+          "severity": "minor",
+          "finding": "Proper nouns for methods are concentrated without role explanations.",
+          "suggestion": "Add half-sentence role explanations.",
+          "findingJa": "手法の固有名詞が集中し役割が追いにくい。",
+          "suggestionJa": "各手法に半文の役割説明を付ける。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "mistral-5-nano-flash-late",
+          "severity": "minor",
+          "finding": "GPU model names and related terms are unexplained.",
+          "suggestion": "Add brief explanations.",
+          "findingJa": "GPU型番などが未説明である。",
+          "suggestionJa": "一言の補足を入れる。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "thinking-machines-inkling-interaction",
+          "severity": "minor",
+          "finding": "Parallel decoding has no diagram.",
+          "suggestion": "Add a conceptual diagram.",
+          "findingJa": "並行デコードに図がない。",
+          "suggestionJa": "概念図を追加する。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "litellm-proxy-advisories",
+          "severity": "minor",
+          "finding": "Several technical terms remain unexplained for general readers.",
+          "suggestion": "Add glossary entries or paraphrases.",
+          "findingJa": "専門語が未説明のまま残っている。",
+          "suggestionJa": "用語集か言い換えを付ける。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "badfriend-chain",
+          "severity": "minor",
+          "finding": "Diagram labels use unexplained technical terms.",
+          "suggestion": "Add plain-language paraphrases.",
+          "findingJa": "図中ラベルが専門外読者に未説明である。",
+          "suggestionJa": "平易な言い換えを添える。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "uv-0-14-0",
+          "severity": "minor",
+          "finding": "Briefs contain many unexplained technical terms.",
+          "suggestion": "Compress lists and paraphrase remaining terms.",
+          "findingJa": "短報でも未説明の専門語が多い。",
+          "suggestionJa": "列挙を圧縮し言い換えを付ける。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        },
+        {
+          "target": "daily-2026-12-18",
+          "severity": "minor",
+          "finding": "Index bundles multiple articles per line, hiding importance differences.",
+          "suggestion": "Separate major articles or mark importance.",
+          "findingJa": "目次で複数記事が束ねられ重要度の違いが見えない。",
+          "suggestionJa": "主要記事と区切るか重要度の手がかりを付ける。",
+          "addressed": false,
+          "reasonNotAddressed": "次号以降の改善事項として非公開の作業記録に残し、本号では見送る。"
+        }
+      ],
+      "comprehensionChecks": [
+        {
+          "target": "noetra-110b-226b-frontia",
+          "whatIsNew": "経済産業省とNEDOのFRONTiaプロジェクトで、Noetraが国産の大規模言語モデル2種（110Bの通常モデルと226BのMoE型モデル）を開発し、2026年12月18日から重みの利用申請を受け付け始めたことです。国産基盤モデル事業の初めての具体的な成果物が出ました。",
+          "differenceFromBefore": "これまでは計画と目標の段階で、国内事業者は海外のオープンモデルに依存していました。今回は日本語の指示追従や安全性で基準モデルを上回ると主張する実物が、国内・非商用・申請制という条件付きながら使える形で出てきた点が違います。ただし性能は開発側の自己評価で、独立した再現はまだありません。",
+          "uses": "当面は日本国内の法人・団体による研究開発や社内業務での非商用利用です。将来的には画像・動画・音声を扱うマルチモーダル化を進め、AIロボットやフィジカルAIへの応用を目指すとされています。"
+        },
+        {
+          "target": "anthropic-claude-conjectures",
+          "whatIsNew": "Anthropicが、数千のClaudeエージェントに公開ゲノム・タンパク質データを探索させ、人間が精査して選んだ生物学上の「推測」数百件のカタログを公開し、外部の科学者による検証実験に総額最大1億ドルの助成を提示したことです。",
+          "differenceFromBefore": "従来は研究者が問いを立ててからデータを当たる順序でした。今回はAIが問い（候補）を量産し、人間と実験がふるいにかける逆転が起きています。推測は計算の裏付けがあるものの実験未確認で、発見ではなく、一部は誤りや既知の可能性も認められています。",
+          "uses": "外部の研究者がカタログから推測を選んで検証実験を提案し、助成を受けて確かめる用途です。否定的な結果も含めた公開共有が促されるため、AIの仮説生成がどれだけ当たるかを測る実測データにもなります。"
+        },
+        {
+          "target": "gemini-live-duplex-1-supplement",
+          "whatIsNew": "Google DeepMindのGemini Live Duplex 1は、聞く・見る・話すを同時に行う同社初の全二重モデルで、あいづちや割り込み、話しながらの映像理解ができます。あわせて本番向けのGemini Live 1も出ました。本記事は12月16日発表で前号に見送られた分の補遺です。",
+          "differenceFromBefore": "従来の音声AIは順番制で、相手が話し終えるまで待ち、あいづちで止まってしまうことがありました。Duplex 1は入力音声・ライブ映像・自らの発話を1本の連続した流れとして並行処理する点が違います。順位やスコアはGoogle発表に基づき、独立実測では映像のタイミング指示に応答できない弱点も報告されています。",
+          "uses": "企画を声に出して叩く、議論の相手をする、画面共有でその場で助言を受けるといった共同作業や、開発者がAPIで音声エージェントを作る用途です。Live 1は多言語の電話対応のような本番運用が中心です。"
+        }
+      ]
+    }
+  ]
+}

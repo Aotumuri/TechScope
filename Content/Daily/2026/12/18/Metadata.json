@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-18",
+  "edition": "daily",
+  "rulesRevision": 2,
+  "periodStart": "2026-12-18T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-19T00:00:00+09:00",
+  "scheduledAt": "2026-12-19T07:00:00+09:00",
+  "preparedAt": "2026-12-19T00:26:36+09:00",
+  "finalCheckedAt": "2026-12-19T00:26:36+09:00",
+  "title": "TechScope 日刊 2026-12-18",
+  "summary": "国産基盤モデルNoetraの初成果、Anthropicの生物学「推測」カタログと検証助成、Gemini Live全二重モデルの補遺、Mistral 5遅報、LiteLLMとNode.jsの重大脆弱性、WeChatゼロクリック連鎖の遅報ほか。",
+  "articles": [
+    {
+      "id": "noetra-110b-226b-frontia",
+      "path": "Articles/NoetraModels.md",
+      "titleJa": "Noetra、国産基盤モデルの初成果として110Bと226B-A20Bを公開。提供は国内・非商用・申請制",
+      "category": "ai-ml",
+      "tags": [
+        "noetra",
+        "frontia",
+        "llm",
+        "japan"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S5",
+        "S6"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "AIロボットやフィジカルAIの社会実装を見据えた国産マルチモーダル基盤モデルの実現に向けた第一歩として、大規模言語モデルを開発",
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "公式発表は2026年12月18日付（日本）。ITmedia報道は同日12時13分公開。"
+      }
+    },
+    {
+      "id": "anthropic-claude-conjectures",
+      "path": "Articles/ClaudeConjectures.md",
+      "titleJa": "Anthropic、Claudeが掘り出した生物学の「推測」数百件を公開し、検証に最大1億ドル",
+      "category": "ai-ml",
+      "tags": [
+        "anthropic",
+        "claude",
+        "biology",
+        "ai-for-science"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Claude Conjectures",
+      "timeBasis": {
+        "kind": "secondary-report",
+        "note": "公式ページに時刻表示なし。発表は米国12月17日で、ReutersとNatureの報道に基づき日本時間12月18日の出来事として扱う。正確な時刻は未確認。"
+      }
+    },
+    {
+      "id": "gemini-live-duplex-1-supplement",
+      "path": "Articles/GeminiLiveDuplex.md",
+      "titleJa": "補遺: Gemini Live Duplex 1、聞きながら話し、見ながら反応する全二重の音声・映像モデル",
+      "category": "ai-ml",
+      "tags": [
+        "google",
+        "gemini",
+        "voice",
+        "full-duplex"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "relatedArticleIds": [
+        "thinking-machines-inkling-interaction"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "gemini-live-duplex-flow"
+      ],
+      "correctionRefs": [],
+      "originalTitle": "Introducing Gemini Live Duplex 1 and Gemini Live 1",
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "公式発表は2026年12月16日付。対象期間外の補遺として掲載。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "mistral-5-nano-flash-late",
+      "path": "Articles/Mistral5.md",
+      "titleJa": "遅報: Mistral 5 NanoとFlash、オープンウェイトのプレビュー。評価の版違いに注意",
+      "category": "ai-ml",
+      "tags": [
+        "mistral",
+        "open-weight",
+        "moe"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-17T21:00:06+09:00",
+      "announcedAt": "2026-12-17T21:00:06+09:00",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "mistral-aa-versions"
+      ],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Mistral 5",
+      "timeBasis": {
+        "kind": "page-metadata",
+        "note": "公式ページmetadataのPublishedは2026-12-17T12:00:06Z、日本時間21時。対象期間外の遅報。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "thinking-machines-inkling-interaction",
+      "path": "Articles/InklingInteraction.md",
+      "titleJa": "Inkling Interaction、話しながら裏で作業する並行デコードの限定プレビュー",
+      "category": "ai-ml",
+      "tags": [
+        "thinking-machines",
+        "voice",
+        "agent"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S13",
+        "S14"
+      ],
+      "relatedArticleIds": [
+        "gemini-live-duplex-1-supplement"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Inkling Interaction",
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "公式発表は米国12月17日。TechCrunch報道は2026-12-18T01:32:25Z、日本時間10時32分公開。"
+      }
+    },
+    {
+      "id": "litellm-proxy-advisories",
+      "path": "Articles/LiteLlmAdvisories.md",
+      "titleJa": "LiteLLMプロキシに重大な脆弱性5件。認証とルーティングの解釈不一致で秘密情報が漏れる",
+      "category": "security",
+      "tags": [
+        "litellm",
+        "llm-gateway",
+        "vulnerability"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-18T22:19:00+09:00",
+      "announcedAt": "2026-12-18T22:19:00+09:00",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S15",
+        "S16"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "LiteLLM proxy security advisories",
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "二次報道は2026年12月18日08時19分EST、日本時間22時19分。"
+      }
+    },
+    {
+      "id": "citizen-lab-badfriend-wechat",
+      "path": "Articles/CitizenLabBadfriend.md",
+      "titleJa": "遅報: Citizen Lab、WeChatの友達リクエストを突くゼロクリック連鎖BADFRIENDを報告",
+      "category": "security",
+      "tags": [
+        "citizen-lab",
+        "wechat",
+        "spyware",
+        "zero-click"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S17",
+        "S18"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "badfriend-chain"
+      ],
+      "correctionRefs": [],
+      "originalTitle": "BADFRIEND: Candiru's zero-click exploit against Android WeChat users",
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "レポートは2026年12月17日付（カナダ）。対象期間外の遅報として掲載。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "nodejs-26-json-parse-cve",
+      "path": "Articles/NodeJsonParse.md",
+      "titleJa": "Node.js 26のJSON.parse脆弱性、修正版26.15.1へ更新を。回避策なし",
+      "category": "security",
+      "tags": [
+        "nodejs",
+        "v8",
+        "cve"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S19",
+        "S20"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "December 2026 JSON.parse vulnerability",
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "公式告知は米国12月17日。日本時間12月18日の告知として扱うが、正確な時刻は出典で確認できていない。"
+      }
+    },
+    {
+      "id": "uv-0-14-0",
+      "path": "Articles/Uv0140.md",
+      "titleJa": "遅報: uv 0.14.0、内容アドレス型キャッシュとシステム証明書を既定に",
+      "category": "software-oss",
+      "tags": [
+        "uv",
+        "python",
+        "package-manager"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S24"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Release 0.14.0",
+      "firstReportedLate": true
+    },
+    {
+      "id": "systemd-263-late",
+      "path": "Articles/Systemd263.md",
+      "titleJa": "遅報: systemd 263、初のRustコンポーネントと、硬化設定で壊れうる/runの修正",
+      "category": "software-oss",
+      "tags": [
+        "systemd",
+        "linux",
+        "rust"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S21"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "systemd 263",
+      "firstReportedLate": true
+    },
+    {
+      "id": "renesas-acquires-aras",
+      "path": "Articles/RenesasAras.md",
+      "titleJa": "ルネサス、PLMのArasを22.5億ドルで買収へ。設計データの背骨を握る",
+      "category": "industry",
+      "tags": [
+        "renesas",
+        "aras",
+        "plm",
+        "semiconductor"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-18T12:00:00+09:00",
+      "announcedAt": "2026-12-18T12:00:00+09:00",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S22"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Renesas to Acquire Aras"
+    },
+    {
+      "id": "flint-embodied-benchmark",
+      "path": "Articles/FlintBenchmark.md",
+      "titleJa": "遅報: Flintベンチマーク、一人称の物理パズル283件でモデル成功率が半年で25.6%から98.1%へ",
+      "category": "computer-science",
+      "tags": [
+        "benchmark",
+        "embodied-ai",
+        "arxiv"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S23"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Benchmarking Embodied Fluid Intelligence",
+      "firstReportedLate": true
+    }
+  ],
+  "reviewRef": "Review.json"
+}

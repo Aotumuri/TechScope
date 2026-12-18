@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-18",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "title": "Introducing Gemini Live Duplex 1 and Gemini Live 1",
+      "publisher": "Google DeepMind",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-19T00:11:20+09:00",
+      "locator": "全文。2026年12月16日付、対象期間外の補遺",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S2",
+      "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1",
+      "title": "Gemini Live Duplex 1 model card",
+      "publisher": "Google DeepMind",
+      "kind": "primary",
+      "announcedAt": "2026-12-16",
+      "retrievedAt": "2026-12-19T00:11:45+09:00",
+      "locator": "基盤、コンテキスト、限界、知識カットオフ",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S3",
+      "url": "https://artificialanalysis.ai/speech-to-speech#sts-quality-index",
+      "title": "Speech to Speech Index",
+      "publisher": "Artificial Analysis",
+      "kind": "secondary",
+      "announcedAt": null,
+      "retrievedAt": "2026-12-19T00:12:10+09:00",
+      "locator": "独立評価・検証。評価方法。取得時点で両モデルの個別スコアは本文で確認できず",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S4",
+      "url": "https://news.sulat.com/2026/12/17/gemini-live-duplex-1/",
+      "title": "Gemini Live Duplex 1 tested against Gemini Live 1",
+      "publisher": "Sulat",
+      "kind": "secondary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:18:05+09:00",
+      "locator": "独立評価・検証。API実測、価格と制限。スモークテストである旨の明記含む",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.noetra.co.jp/news/press/20261218_01/",
+      "title": "国産マルチモーダル基盤モデルの実現に向けた第一歩として、大規模言語モデルを開発",
+      "publisher": "Noetra / NEDO",
+      "kind": "primary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-19T00:17:30+09:00",
+      "locator": "全文。2026年12月18日付",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.itmedia.co.jp/aiplus/article/2612/18/2000004177/",
+      "title": "国産AI開発プロジェクト初の成果、Noetra LLM2種類を無償提供",
+      "publisher": "ITmedia AI+",
+      "kind": "secondary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-19T00:18:40+09:00",
+      "locator": "比較対象モデル名と公開時刻2026年12月18日12時13分",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.anthropic.com/conjectures",
+      "title": "Claude Conjectures",
+      "publisher": "Anthropic",
+      "kind": "primary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:12:35+09:00",
+      "locator": "カタログの説明、方法、例。ページに時刻表示なし",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.reuters.com/science/anthropic-offers-scientists-up-100-million-grants-test-biology-conjectures-2026-12-17/",
+      "title": "Anthropic offers scientists up to $100 million in grants to test biology conjectures",
+      "publisher": "Reuters",
+      "kind": "secondary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:13:00+09:00",
+      "locator": "助成条件の内訳。検索結果と要約範囲",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S9",
+      "url": "https://www.nature.com/articles/d41586-026-04156-y",
+      "title": "Anthropic releases hundreds of AI biology conjectures",
+      "publisher": "Nature",
+      "kind": "secondary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:20:15+09:00",
+      "locator": "独立評価・検証。未査読、生体内未確認、研究者の批判と反論",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S10",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "title": "Mistral 5",
+      "publisher": "Mistral",
+      "kind": "primary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:13:25+09:00",
+      "locator": "全文とページmetadataのPublished 2026-12-17T12:00:06Z",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S11",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "title": "Mistral 5 Flash model card",
+      "publisher": "Mistral (Hugging Face)",
+      "kind": "primary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:13:50+09:00",
+      "locator": "必要ハードウェア、AA v5.0.2転載値、限界",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S12",
+      "url": "https://artificialanalysis.ai/models?model-filters=open-source#artificial-analysis-intelligence-index-chart",
+      "title": "Artificial Analysis Intelligence Index",
+      "publisher": "Artificial Analysis",
+      "kind": "secondary",
+      "announcedAt": null,
+      "retrievedAt": "2026-12-19T00:14:15+09:00",
+      "locator": "独立評価・検証。取得時点はv5.1。オープンウェイト上位の表示値",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S13",
+      "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "title": "Inkling Interaction",
+      "publisher": "Thinking Machines Lab",
+      "kind": "primary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:14:40+09:00",
+      "locator": "全文。提供形態、公式ベンチマーク表、限界",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S14",
+      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "title": "Thinking Machines launches its real-time AI model in limited preview",
+      "publisher": "TechCrunch",
+      "kind": "secondary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-19T00:15:05+09:00",
+      "locator": "公開時刻2026-12-18T01:32:25Zと提供条件",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S15",
+      "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+      "title": "GHSA-6g5v-v6mm-qqfv",
+      "publisher": "BerriAI (GitHub Security Advisory)",
+      "kind": "primary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-19T00:15:30+09:00",
+      "locator": "脆弱性の仕組み、影響、緩和策、エンバーゴの記述",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S16",
+      "url": "https://forethreat.com/news/litellm-proxy-critical-flaws-dec-2026/",
+      "title": "LiteLLM proxy critical flaws",
+      "publisher": "ForeThreat",
+      "kind": "secondary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-19T00:15:55+09:00",
+      "locator": "5件の概要、修正版一覧。2026年12月18日08時19分EST",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S17",
+      "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/",
+      "title": "BADFRIEND: Candiru's zero-click exploit against Android WeChat users",
+      "publisher": "Citizen Lab",
+      "kind": "primary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:16:20+09:00",
+      "locator": "連鎖の概要、発見経緯、開示と修正の経過",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S18",
+      "url": "https://hol.org/blog/wechat-badfriend-zero-click",
+      "title": "Candiru BADFRIEND exploit ran code in WeChat via a friend request",
+      "publisher": "HOL",
+      "kind": "secondary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:19:10+09:00",
+      "locator": "6段階の詳細、SQLCipher上流修正、8.0.80の時期",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S19",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "title": "December 2026 JSON.parse vulnerability",
+      "publisher": "Node.js",
+      "kind": "primary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:16:45+09:00",
+      "locator": "全文。影響範囲、実証条件、回避策なし",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S20",
+      "url": "https://www.mend.io/blog/nodejs-cve-2026-143945-json-parse-rce/",
+      "title": "Node.js CVE-2026-143945: JSON.parse Bug Can Lead to RCE",
+      "publisher": "Mend",
+      "kind": "secondary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-19T00:21:00+09:00",
+      "locator": "影響と修正の一覧、再起動手順",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S21",
+      "url": "https://free-linux.com/articles/systemd-263",
+      "title": "systemd 263 is now stable",
+      "publisher": "Free Linux",
+      "kind": "secondary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-19T00:17:05+09:00",
+      "locator": "記事は12月18日付、263公開は12月17日と記載。Debian sidとFedora Rawhideでの実測、互換性変更",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S22",
+      "url": "https://www.businesswire.com/news/home/20261217172695/en/Renesas-to-Acquire-Aras-to-Connect-Product-Data-from-Design-to-Manufacturing-Through-Digital-Thread",
+      "title": "Renesas to Acquire Aras",
+      "publisher": "Renesas (Business Wire)",
+      "kind": "primary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-19T00:16:00+09:00",
+      "locator": "全文。Published 2026-12-18T03:00:00Z",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S23",
+      "url": "https://arxiv.org/abs/2612.29393",
+      "title": "Benchmarking Embodied Fluid Intelligence",
+      "publisher": "arXiv",
+      "kind": "primary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:20:40+09:00",
+      "locator": "要旨のみ。Submitted 17 Dec 2026",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S24",
+      "url": "https://github.com/astral-sh/uv/releases/tag/0.14.0",
+      "title": "Release 0.14.0",
+      "publisher": "Astral (GitHub)",
+      "kind": "primary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-19T00:22:30+09:00",
+      "locator": "リリースノート。キャッシュ、証明書、サイズ上限、破壊的変更",
+      "accessStatus": "read-full"
+    }
+  ]
+}

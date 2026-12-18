@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "id": "gemini-live-duplex-flow",
+  "type": "architecture",
+  "title": "Gemini Live Duplex 1の全二重ストリーム（概念図）",
+  "description": "入力音声、ライブ映像、自らの発話を1本の連続した流れとして並行処理する概念図。順番制ではない点が要点。",
+  "altText": "利用者の音声と映像がモデルへ入り続け、モデルの発話も止まらずに出続ける全二重の概念図。あいづちと割り込みが双方向に起こる。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S1"
+  ],
+  "direction": "LR",
+  "nodes": [
+    {
+      "id": "userVoice",
+      "label": "利用者の音声（連続入力）",
+      "kind": "external",
+      "group": "streams"
+    },
+    {
+      "id": "video",
+      "label": "カメラ・画面のライブ映像",
+      "kind": "external",
+      "group": "streams"
+    },
+    {
+      "id": "model",
+      "label": "Duplex 1: 聞く・見る・話すを並行処理",
+      "kind": "component"
+    },
+    {
+      "id": "modelVoice",
+      "label": "モデルの発話（連続出力）",
+      "kind": "external",
+      "group": "streams"
+    }
+  ],
+  "edges": [
+    {
+      "from": "userVoice",
+      "to": "model",
+      "label": "聞きながら話す（双方向）",
+      "bidirectional": true
+    },
+    {
+      "from": "video",
+      "to": "model",
+      "label": "話しながら見続ける"
+    },
+    {
+      "from": "model",
+      "to": "modelVoice",
+      "label": "あいづち・割り込みも可能"
+    }
+  ],
+  "groups": [
+    {
+      "id": "streams",
+      "label": "並行ストリーム"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "id": "mistral-aa-versions",
+  "title": "Artificial Analysis Intelligence Indexの版違い（混ぜて比較できない）",
+  "description": "ベンダーのモデルカード転載値（v5.0.2、Max推論努力）と、取得時点の評価機関ページ表示（v5.1、整数表示）は版と条件が異なるため、同じ物差しで順位付けできない。空欄はその版で未掲載・未確認を意味し、0点ではない。単位は指数のポイント。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデル",
+      "type": "string"
+    },
+    {
+      "key": "v502",
+      "label": "v5.0.2（カード転載）",
+      "type": "number"
+    },
+    {
+      "key": "v51",
+      "label": "v5.1（取得時点表示）",
+      "type": "number"
+    }
+  ],
+  "rows": [
+    {
+      "model": "Mistral 5 Flash",
+      "v502": 40.4,
+      "v51": 37
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1214",
+      "v502": 40.6,
+      "v51": 38
+    },
+    {
+      "model": "GLM-5.3",
+      "v502": 31.3,
+      "v51": null
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "v502": null,
+      "v51": 43
+    }
+  ],
+  "sourceIds": [
+    "S11",
+    "S12"
+  ]
+}

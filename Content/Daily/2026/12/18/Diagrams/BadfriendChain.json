@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "id": "badfriend-chain",
+  "type": "flowchart",
+  "title": "BADFRIENDの6段階連鎖",
+  "description": "Citizen Labが報告した、友達リクエストから任意コード実行までの連鎖。サーバ側2件とアプリ側4件のバグを順に突く。",
+  "altText": "細工したプロフィール画像URL、友達リクエスト、XML属性インジェクション、SQLインジェクション2件、パス走査とハッシュ検証の欠陥を経て、WeChatの権限でコードが実行される流れ。",
+  "nature": "reported",
+  "sourceIds": [
+    "S17",
+    "S18"
+  ],
+  "direction": "TB",
+  "nodes": [
+    {
+      "id": "avatar",
+      "label": "引用符を含むプロフィール画像URLを登録（URL検証の欠陥）",
+      "kind": "start"
+    },
+    {
+      "id": "request",
+      "label": "友達リクエスト送信（承認は不要）",
+      "kind": "process"
+    },
+    {
+      "id": "xml",
+      "label": "XML属性インジェクションで偽の送信者名を指定",
+      "kind": "process"
+    },
+    {
+      "id": "sql",
+      "label": "友達リクエスト経路とSQLCipherのSQLインジェクション",
+      "kind": "process"
+    },
+    {
+      "id": "download",
+      "label": "パス走査とハッシュ検証の欠陥で細工ファイルを配置",
+      "kind": "process"
+    },
+    {
+      "id": "exec",
+      "label": "WeChatを開く・前面化でアプリ権限のコード実行",
+      "kind": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "avatar",
+      "to": "request"
+    },
+    {
+      "from": "request",
+      "to": "xml"
+    },
+    {
+      "from": "xml",
+      "to": "sql"
+    },
+    {
+      "from": "sql",
+      "to": "download"
+    },
+    {
+      "from": "download",
+      "to": "exec"
+    }
+  ]
+}
