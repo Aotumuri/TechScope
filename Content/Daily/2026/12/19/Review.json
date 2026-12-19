@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-19",
+  "reviewedAt": "2026-12-20T00:34:00+09:00",
+  "draftDigest": "sha256:46f5847e2fcefa05f68db583b7d16b9efec925acb8de154ff189ec7547253f3c",
+  "reviewMethod": "Three independent AI review runs (fact/source; technical, figures and licences; reader), each re-opening sources; major findings were fixed and re-reviewed to pass. AI review is not human verification and does not guarantee facts.",
+  "summaryJa": "事実・出典、技術・図表・ライセンス、読者の3系統で独立審査を実施。初回はmajor計11件（重複含む）でfailとなり、修正後の再審査で全系統passした。AI審査であり、人間による検証ではない。",
+  "checks": [
+    {
+      "name": "fact-source",
+      "nameJa": "事実・出典",
+      "result": "pass"
+    },
+    {
+      "name": "technical-figures-licenses",
+      "nameJa": "技術・図表・ライセンス",
+      "result": "pass"
+    },
+    {
+      "name": "reader",
+      "nameJa": "読者視点",
+      "result": "pass"
+    }
+  ],
+  "decision": "pass",
+  "unresolvedMajorCount": 0,
+  "reviewerCount": 3,
+  "privateRecordNote": "分野別候補と採否理由、省略したminor指摘の詳細は、公開されない作業記録に残されている。",
+  "reviewRoles": [
+    {
+      "role": "fact-source",
+      "decision": "pass",
+      "majorCount": 4,
+      "minorCount": 12,
+      "minorOmittedCount": 8,
+      "summaryJa": "初回はパラメータ包含関係の誤読、RPKI分析の期間判定（遅報）、BIS効力発生時期と対象法人、Acronis対象範囲のmajor 4件でfail。修正後の再審査でpassした。",
+      "improvementPoints": [
+        {
+          "target": "meta-muse-glimmer-1-5",
+          "severity": "major",
+          "finding": "Total parameters read as 29.6B plus a 1.8B encoder; the encoder is included in the total.",
+          "suggestion": "State total including the perception encoder.",
+          "findingJa": "総パラメータに知覚エンコーダが別枠で加わるように読めた。",
+          "suggestionJa": "総計に知覚エンコーダが含まれる形へ修正した。",
+          "addressed": true
+        },
+        {
+          "target": "cloudflare-ripe-rpki-bgp-analysis",
+          "severity": "major",
+          "finding": "Analysis first appeared on RIPE Labs on Dec 17; treating the Cloudflare repost as new misjudged the period.",
+          "suggestion": "Mark as late report with first-publication date.",
+          "findingJa": "初出はRIPE Labsの12月17日で、再掲を新規公開として期間判定が誤っていた。",
+          "suggestionJa": "遅報として明記し初出と再掲の関係を書いた。",
+          "addressed": true
+        },
+        {
+          "target": "bis-entity-list-47-japan-3",
+          "severity": "major",
+          "finding": "Immediate effect was unsupported and the listed entity is a related corporation.",
+          "suggestion": "Remove immediacy, note effective date unconfirmed, name the related corporation.",
+          "findingJa": "効力の即時性に裏付けがなく、掲載対象は関連法人だった。",
+          "suggestionJa": "即時を削除し効力発生時期未確認と明記、関連法人と正確化した。",
+          "addressed": true
+        },
+        {
+          "target": "cisa-kev-mitel-acronis-10",
+          "severity": "major",
+          "finding": "Only one Acronis CVE was confirmed as the cPanel/WHM plugin.",
+          "suggestion": "Limit the plugin claim to that CVE and mark the other unconfirmed.",
+          "findingJa": "cPanel/WHMプラグインと確認できたのはAcronis 1件のみだった。",
+          "suggestionJa": "該当CVEに限定し、もう1件は未確認と明記した。",
+          "addressed": true
+        },
+        {
+          "target": "gemini-helium-efficiency",
+          "severity": "minor",
+          "finding": "Reintroduction of minimal was cited to the wrong source.",
+          "suggestion": "Cite the vendor announcement.",
+          "findingJa": "minimal再導入の出典対応がずれていた。",
+          "suggestionJa": "出典を公式発表へ付け替えた。",
+          "addressed": true
+        },
+        {
+          "target": "epoch-ai-distillation-similarity",
+          "severity": "minor",
+          "finding": "Headline ranking exceeded the source and claim kind misclassified the study.",
+          "suggestion": "Weaken headline and treat as researcher report.",
+          "findingJa": "見出しの順位主張が出典より強く、分類も混同していた。",
+          "suggestionJa": "見出しを弱め研究実施者の報告として表示した。",
+          "addressed": true
+        },
+        {
+          "target": "tesla-texas-semiconductor-grant",
+          "severity": "minor",
+          "finding": "Period basis and planned figures were not disclosed.",
+          "suggestion": "Note time uncertainty and planned values.",
+          "findingJa": "期間判定の根拠と計画値である旨がなかった。",
+          "suggestionJa": "時刻未確認と計画値を明記した。",
+          "addressed": true
+        },
+        {
+          "target": "Sources.json",
+          "severity": "minor",
+          "finding": "Artificial Analysis kind classification may not match the editorial definition.",
+          "suggestion": "Unify classification criteria.",
+          "findingJa": "評価機関の出典分類が編集定義と合わない可能性がある。",
+          "suggestionJa": "分類基準を統一する。",
+          "addressed": false,
+          "reasonNotAddressed": "分類基準の再確認が必要なため今回は変更せず、記事側の独立評価表示で分離を担保した。"
+        }
+      ]
+    },
+    {
+      "role": "technical",
+      "decision": "pass",
+      "majorCount": 6,
+      "minorCount": 14,
+      "minorOmittedCount": 12,
+      "summaryJa": "初回はGitHub記事本文の欠落、Glimmer包含関係とハードウェア条件、Anthropic図の時期混同、CISA深刻度の限定不足、RPKI検証器条件のmajor 6件でfail。修正後の再審査でpassした。",
+      "improvementPoints": [
+        {
+          "target": "github-apps-workload-federation",
+          "severity": "major",
+          "finding": "Usage paragraph was incomplete, omitting limits and preview scope.",
+          "suggestion": "Complete the paragraph from the primary source.",
+          "findingJa": "使い方の段落が欠け、制限と対象範囲がなかった。",
+          "suggestionJa": "一次情報に基づき段落を完成させた。",
+          "addressed": true
+        },
+        {
+          "target": "meta-muse-glimmer-1-5",
+          "severity": "major",
+          "finding": "Parameter inclusion was reversed.",
+          "suggestion": "Fix inclusion relation.",
+          "findingJa": "パラメータ包含関係が逆に読めた。",
+          "suggestionJa": "包含関係を修正した。",
+          "addressed": true
+        },
+        {
+          "target": "meta-muse-glimmer-1-5",
+          "severity": "major",
+          "finding": "Consumer-GPU headline lacked hardware requirements.",
+          "suggestion": "State quantized hardware conditions and memory estimate.",
+          "findingJa": "消費者GPU見出しにハードウェア要件がなかった。",
+          "suggestionJa": "量子化版の対応条件とメモリ概算を明記し題名を条件付きにした。",
+          "addressed": true
+        },
+        {
+          "target": "anthropic-block-before-after",
+          "severity": "major",
+          "finding": "Diagram mixed already-implemented training changes with the next-model block.",
+          "suggestion": "Separate timing and mark internal-model exemption as common.",
+          "findingJa": "図で実施済みの学習方法変更と次期モデルのブロックが混同されていた。",
+          "suggestionJa": "時期を分け、内部モデル制限なしは前後共通とした。",
+          "addressed": true
+        },
+        {
+          "target": "cisa-kev-mitel-acronis-10",
+          "severity": "major",
+          "finding": "Most severe claim ignored CVSS 10.0 entries in the same advisory.",
+          "suggestion": "Limit to KEV-listed entries.",
+          "findingJa": "同じアドバイザリのCVSS 10.0を無視した最重表現だった。",
+          "suggestionJa": "KEV掲載分に限定した。",
+          "addressed": true
+        },
+        {
+          "target": "cloudflare-ripe-rpki-bgp-analysis",
+          "severity": "major",
+          "finding": "Validation loss was stated unconditionally.",
+          "suggestion": "Limit to validators without RFC 10097.",
+          "findingJa": "検証結果消失が無条件に書かれていた。",
+          "suggestionJa": "RFC 10097未実装の検証器に限定した。",
+          "addressed": true
+        },
+        {
+          "target": "openai-gpt-live-1-2-video",
+          "severity": "minor",
+          "finding": "Pricing could read as additive.",
+          "suggestion": "State the combined per-minute total.",
+          "findingJa": "料金が追加料金に読めた。",
+          "suggestionJa": "映像込み合計と内訳を明記した。",
+          "addressed": true
+        },
+        {
+          "target": "aws-djl-model-loading-cve",
+          "severity": "minor",
+          "finding": "Residual file URL caution was missing.",
+          "suggestion": "Add post-update caution.",
+          "findingJa": "更新後も残る注意がなかった。",
+          "suggestionJa": "file URLへの注意を追加した。",
+          "addressed": true
+        }
+      ]
+    },
+    {
+      "role": "reader",
+      "decision": "pass",
+      "majorCount": 1,
+      "minorCount": 25,
+      "minorOmittedCount": 21,
+      "summaryJa": "初回はGlimmer見出しのハードウェア裏付け不足でfail。題名と本文へ条件を明記し、再審査でpassした。",
+      "improvementPoints": [
+        {
+          "target": "meta-muse-glimmer-1-5",
+          "severity": "major",
+          "finding": "Headline claimed consumer-GPU operation without requirements.",
+          "suggestion": "State memory class and hardware conditions or weaken headline.",
+          "findingJa": "見出しの消費者GPU主張に要件の裏付けがなかった。",
+          "suggestionJa": "24〜32GB級と対応ハードウェアを明記し題名も条件付きにした。",
+          "addressed": true
+        },
+        {
+          "target": "gemini-helium-efficiency",
+          "severity": "minor",
+          "finding": "Efficiency mechanism and benchmark meanings were unexplained.",
+          "suggestion": "Note non-disclosure and gloss benchmarks.",
+          "findingJa": "効率化の仕組みと試験の意味が不明だった。",
+          "suggestionJa": "非公表を明記し試験名へ一言添えた。",
+          "addressed": true
+        },
+        {
+          "target": "anthropic-pretraining-research-block",
+          "severity": "minor",
+          "finding": "Practical implications were buried.",
+          "suggestion": "Separate them into their own section.",
+          "findingJa": "実務含意が考察に埋もれていた。",
+          "suggestionJa": "独立した節に切り出した。",
+          "addressed": true
+        },
+        {
+          "target": "cloudflare-ripe-rpki-bgp-analysis",
+          "severity": "minor",
+          "finding": "Validation states were unexplained for general readers.",
+          "suggestion": "Explain Valid, Invalid and NotFound up front.",
+          "findingJa": "検証の三状態が未説明だった。",
+          "suggestionJa": "冒頭で三状態を説明した。",
+          "addressed": true
+        },
+        {
+          "target": "research-record.md",
+          "severity": "minor",
+          "finding": "Coverage record did not distinguish searched-none from unsearched.",
+          "suggestion": "Record coverage and carry-overs.",
+          "findingJa": "調査記録でカバレッジの区別が読めなかった。",
+          "suggestionJa": "補記で区別と次号引き継ぎを記録した。",
+          "addressed": true
+        }
+      ],
+      "comprehensionChecks": [
+        {
+          "target": "gemini-helium-efficiency",
+          "whatIsNew": "Googleが前任Hydrogenの後継Heliumを、API価格据え置きのまま公開した。考える量の設定を5段階に広げ、既定設定で前任の最高設定と同等の独立評価スコアを、より少ない出力トークンと低いタスク単価で出せるようになった。",
+          "differenceFromBefore": "従来は最高性能が欲しければ最高設定の高単価を払う必要があった。Heliumは同じ知能を安い設定で買える一方、知識問題で知らないと言わず誤答する割合が前任8%から18%へ倍増し、設定を下げるほど悪化する。効率化の代償が正確さに出た点が前任との決定的な違い。",
+          "uses": "回数が多く失敗を検知できる処理、例えば範囲の決まったコード修正、並列の調査、文書分析にAPIで即時使える。出典の正確さが要る知識回答では、最高設定でも検証工程を挟む前提になる。"
+        },
+        {
+          "target": "anthropic-pretraining-research-block",
+          "whatIsNew": "Anthropicが次期Opusから、事前学習データやアーキテクチャなどLLM開発の中核研究への支援を全利用者既定でブロックすると発表した。ブロックは可視化され旧モデルへ退避でき、公開モデルの学習方法自体もFable 5.2以降すでに変えて研究能力の伸びを意図的に遅くしている。",
+          "differenceFromBefore": "従来の安全策は有害コンテンツの生成を止めるものだった。今回は「より良いモデルを作る方法そのもの」の配布を止める点が新しい。6月の不可視な応答弱体化と違い可視化されるが、自社内部モデルは制限対象外という非対称が残る。",
+          "uses": "利用者側の実務では、次期OpusをLLM開発の中核研究に使う設計はできず、旧モデルか他社モデルへの退避を用意する必要がある。誤判定で正当な研究も止まりうるため、退避経路の設計が前提になる。"
+        },
+        {
+          "target": "meta-muse-glimmer-1-5",
+          "whatIsNew": "Metaが総計約296億パラメータ（うち知覚エンコーダ約18億）のマルチモーダルモデルGlimmer 1.5をApache 2.0のオープンウェイトで公開した。動画入力、100万トークン超の文脈に加え、24/32GB級消費者ハードウェア向けの4ビット量子化版2種、高速化用ドラフタ、ローカル推論エンジンまで含めて配布される。",
+          "differenceFromBefore": "前任1.0は同規模でもエージェント作業が弱かった。1.5は独立評価で40B未満オープンウェイト最高スコアとなり、端末作業の試験も0.5%から34.8%へ跳ね上がった。反面、知識問題の正答率は28%から21%へ下がり、「知らない」と答えを控えることで誤答を減らしている。",
+          "uses": "公開時点でMetaのAPI提供はなく自前実行が前提。NVFP4はBlackwell世代GPU、INT4はINT8対応ハードウェア向けで、重みだけで約16GB超を要するため24GB級以上が目安になる。ローカルエージェント、コーディング、画面理解に向き、知識を問う汎用アシスタントの置き換えには向かない。"
+        }
+      ]
+    }
+  ]
+}

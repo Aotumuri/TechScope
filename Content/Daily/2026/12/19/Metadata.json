@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-19",
+  "edition": "daily",
+  "rulesRevision": 2,
+  "periodStart": "2026-12-19T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-20T00:00:00+09:00",
+  "scheduledAt": "2026-12-20T07:00:00+09:00",
+  "preparedAt": "2026-12-20T00:33:00+09:00",
+  "finalCheckedAt": "2026-12-20T00:32:00+09:00",
+  "title": "TechScope 日刊 2026-12-19",
+  "summary": "Gemini Heliumの効率と幻覚率、Anthropicの事前学習研究ブロック、Muse Glimmer 1.5、GPT-Live-1.2、米輸出規制リストへの日本3社追加、CISA KEV 10件、GitHubのOIDC連携、RPKI障害分析ほか。",
+  "articles": [
+    {
+      "id": "gemini-helium-efficiency",
+      "path": "Articles/GeminiHelium.md",
+      "titleJa": "Gemini Helium、高頻度処理向けに同価格で効率を上げたが、幻覚率は前任の2倍超に",
+      "category": "ai-ml",
+      "tags": [
+        "google",
+        "gemini",
+        "llm",
+        "api"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-19",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "helium-aa-v51"
+      ],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Gemini Helium: fast AI for high-volume workloads",
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "公式発表は米国12月18日付。9to5Google公開は2026-12-18T16:00:00Z、日本時間12月19日01時00分。"
+      }
+    },
+    {
+      "id": "anthropic-pretraining-research-block",
+      "path": "Articles/AnthropicPretrainingBlock.md",
+      "titleJa": "Anthropic、次期OpusでLLM事前学習の研究支援をブロックへ。自社内部モデルは制限なし",
+      "category": "ai-ml",
+      "tags": [
+        "anthropic",
+        "claude",
+        "safety",
+        "pretraining"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-19",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S4",
+        "S5"
+      ],
+      "relatedArticleIds": [
+        "epoch-ai-distillation-similarity"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "anthropic-block-before-after"
+      ],
+      "correctionRefs": [],
+      "originalTitle": "Expanding our safeguards on AI research",
+      "timeBasis": {
+        "kind": "secondary-report",
+        "note": "公式ページに正確な時刻なし。Reutersは2026-12-19T02:01:15Zに金曜日の発表として報道。日本時間12月19日の出来事として扱う。"
+      }
+    },
+    {
+      "id": "meta-muse-glimmer-1-5",
+      "path": "Articles/MuseGlimmer15.md",
+      "titleJa": "Meta、30BオープンウェイトMuse Glimmer 1.5を公開。24〜32GB級向け量子化版も配布、知識問題は弱い",
+      "category": "ai-ml",
+      "tags": [
+        "meta",
+        "open-weights",
+        "local-inference",
+        "multimodal"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-19T06:16:00+09:00",
+      "announcedAt": "2026-12-18T21:16:00+00:00",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "glimmer-aa-versions"
+      ],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Muse Glimmer 1.5",
+      "timeBasis": {
+        "kind": "secondary-report",
+        "note": "公式告知は2026-12-18T21:16Z、日本時間12月19日06時16分と独立報道が伝える。"
+      }
+    },
+    {
+      "id": "openai-gpt-live-1-2-video",
+      "path": "Articles/GptLive12.md",
+      "titleJa": "GPT-Live-1.2、聞きながら話し映像も見る音声モデルがChatGPT既定に。APIは映像込み毎分0.07ドル",
+      "category": "ai-ml",
+      "tags": [
+        "openai",
+        "voice",
+        "full-duplex",
+        "video"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-19",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S9",
+        "S10"
+      ],
+      "relatedArticleIds": [
+        "gemini-live-duplex-1-supplement"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "gpt-live-duplex"
+      ],
+      "correctionRefs": [],
+      "originalTitle": "Introducing GPT-Live-1.2 with full-duplex video",
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "公式発表は米国12月18日。正確な時刻は確認できておらず、日本時間12月19日の出来事として扱うが不確実性が残る。"
+      }
+    },
+    {
+      "id": "bis-entity-list-47-japan-3",
+      "path": "Articles/BisEntityList.md",
+      "titleJa": "米BIS、輸出規制リストに47件追加。日本3社を横流し関与と米政府が認定",
+      "category": "industry",
+      "tags": [
+        "export-controls",
+        "semiconductor",
+        "bis",
+        "japan"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-19",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S11",
+        "S12"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "US adds 3 Japan-based companies to trade blacklist to prevent chip access",
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "Nikkei Asia報道は2026年12月19日10時10分公開。追加自体の日本時間と効力発生時期は未確認で、報道時刻を基準に扱う。"
+      }
+    },
+    {
+      "id": "cisa-kev-mitel-acronis-10",
+      "path": "Articles/CisaKevMitel.md",
+      "titleJa": "CISA、悪用確認済み脆弱性10件をKEVに追加。Mitel関連8件は修正版へ即時更新を",
+      "category": "security",
+      "tags": [
+        "cisa",
+        "kev",
+        "mitel",
+        "acronis",
+        "vulnerability"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-19",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "CISA発表は米国12月18日付で時刻は確認できていない。日本時間12月19日の出来事として扱うが不確実性が残る。"
+      }
+    },
+    {
+      "id": "github-apps-workload-federation",
+      "path": "Articles/GithubWorkloadFederation.md",
+      "titleJa": "GitHub Apps、ActionsワークフローのOIDCトークンを資格情報として信頼。秘密鍵の保管が不要に",
+      "category": "software-oss",
+      "tags": [
+        "github",
+        "oidc",
+        "ci-cd",
+        "security"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-19T04:13:01+09:00",
+      "announcedAt": "2026-12-18T19:13:01+00:00",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S16"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "github-oidc-exchange"
+      ],
+      "correctionRefs": [],
+      "originalTitle": "GitHub Apps now trust Actions workflows as credentials",
+      "timeBasis": {
+        "kind": "page-metadata",
+        "note": "公式ChangelogのPublishedは2026-12-18T19:13:01Z、日本時間12月19日04時13分。"
+      }
+    },
+    {
+      "id": "cloudflare-ripe-rpki-bgp-analysis",
+      "path": "Articles/RpkiBgpOutage.md",
+      "titleJa": "遅報: RPKI障害でInvalid経路が数千件可視化。CloudflareとRIPE NCCがBGP観測を公開",
+      "category": "networking",
+      "tags": [
+        "rpki",
+        "bgp",
+        "ripe",
+        "cloudflare"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S17"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "rpki-outage-flow"
+      ],
+      "correctionRefs": [],
+      "originalTitle": "Observing BGP during an RPKI outage",
+      "timeBasis": {
+        "kind": "page-metadata",
+        "note": "RIPE Labsで2026年12月17日に初出。Cloudflare再掲は2026-12-18T16:45:08Z、日本時間12月19日01時45分。前号未掲載のため遅報。障害自体は11月18日。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "epoch-ai-distillation-similarity",
+      "path": "Articles/EpochDistillation.md",
+      "titleJa": "Epoch AI、131モデルの出力類似性を測定。Kimi K3とGLM-5.3はClaude Fable 5に強く似る",
+      "category": "ai-ml",
+      "tags": [
+        "epoch-ai",
+        "distillation",
+        "evaluation"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-19T03:42:55+09:00",
+      "announcedAt": "2026-12-18T18:42:55+00:00",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S18"
+      ],
+      "relatedArticleIds": [
+        "anthropic-pretraining-research-block"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Evidence of distillation in AI models' outputs",
+      "timeBasis": {
+        "kind": "page-metadata",
+        "note": "Publishedは2026-12-18T18:42:55Z、日本時間12月19日03時42分。"
+      }
+    },
+    {
+      "id": "anthropic-rattle-verified-language",
+      "path": "Articles/RattleLanguage.md",
+      "titleJa": "遅報: Anthropic Rattle、証明をx86実行バイナリまで運ぶRust風言語の研究プレビュー",
+      "category": "computer-science",
+      "tags": [
+        "anthropic",
+        "programming-language",
+        "formal-verification"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S19"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Rattle",
+      "firstReportedLate": true
+    },
+    {
+      "id": "tesla-texas-semiconductor-grant",
+      "path": "Articles/TeslaTexasFab.md",
+      "titleJa": "Tesla、テキサス州から半導体研究fab向け4000万ドル補助。投資80億ドル・雇用500人は計画値",
+      "category": "hardware",
+      "tags": [
+        "tesla",
+        "semiconductor",
+        "texas",
+        "fab"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-19",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S20"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    },
+    {
+      "id": "aws-djl-model-loading-cve",
+      "path": "Articles/AwsDjlCve.md",
+      "titleJa": "AWS Deep Java Library、モデル読み込みでコード実行の脆弱性。0.37.0へ更新を",
+      "category": "security",
+      "tags": [
+        "aws",
+        "djl",
+        "cve",
+        "ssrf"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-19T04:30:00+09:00",
+      "announcedAt": "2026-12-18T19:30:00+00:00",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S21"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    }
+  ],
+  "reviewRef": "Review.json"
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "id": "gpt-live-duplex",
+  "type": "architecture",
+  "title": "GPT-Live-1.2の全二重音声・映像（概念図）",
+  "description": "利用者の音声と映像が入り続け、モデルの発話が出続ける。複雑な推論はフロンティアモデルへ委任する。",
+  "altText": "利用者とモデルが音声で双方向にやり取りし、カメラ映像がモデルへ入り、複雑な推論は別モデルへ委任される概念図。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S9"
+  ],
+  "direction": "LR",
+  "groups": [
+    {
+      "id": "streams",
+      "label": "並行ストリーム"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "label": "利用者の音声",
+      "kind": "external",
+      "group": "streams"
+    },
+    {
+      "id": "video",
+      "label": "カメラ・画面の映像",
+      "kind": "external",
+      "group": "streams"
+    },
+    {
+      "id": "model",
+      "label": "GPT-Live-1.2 聞く・見る・話すを並行処理",
+      "kind": "component"
+    },
+    {
+      "id": "backend",
+      "label": "フロンティアモデル（複雑な推論を委任）",
+      "kind": "component"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "model",
+      "label": "聞きながら話す（双方向）",
+      "bidirectional": true
+    },
+    {
+      "from": "video",
+      "to": "model",
+      "label": "話しながら見続ける"
+    },
+    {
+      "from": "model",
+      "to": "backend",
+      "label": "必要なときだけ委任",
+      "bidirectional": true
+    }
+  ]
+}

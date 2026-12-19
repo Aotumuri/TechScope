@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "id": "rpki-outage-flow",
+  "type": "flowchart",
+  "title": "RPKI障害で検証結果が消えた経路（概念図）",
+  "description": "未有効のトラストアンカー証明書を取得したRFC 10097未実装の検証器で検証結果が消え、Invalidは可視化しValidは一部不可視化した。",
+  "altText": "未有効のトラストアンカー証明書の取得から、RFC 10097未実装の検証器での検証結果消失へ進み、Invalid経路の可視化とValid経路の不可視化に分かれる概念図。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S17"
+  ],
+  "direction": "TB",
+  "nodes": [
+    {
+      "id": "cert",
+      "label": "未有効のトラストアンカー証明書を公開",
+      "kind": "start"
+    },
+    {
+      "id": "validator",
+      "label": "RFC 10097未実装の検証器が検証結果を消失",
+      "kind": "process"
+    },
+    {
+      "id": "invalid",
+      "label": "Invalid経路がNotFound化し数千件可視化",
+      "kind": "data"
+    },
+    {
+      "id": "valid",
+      "label": "Valid経路がNotFound化し最大85件不可視化",
+      "kind": "data"
+    },
+    {
+      "id": "churn",
+      "label": "RPKI状態をcommunityに格納する網でchurn急増",
+      "kind": "end"
+    },
+    {
+      "id": "update",
+      "label": "BGP UPDATE量が急増",
+      "kind": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cert",
+      "to": "validator"
+    },
+    {
+      "from": "validator",
+      "to": "invalid"
+    },
+    {
+      "from": "validator",
+      "to": "valid"
+    },
+    {
+      "from": "valid",
+      "to": "churn"
+    },
+    {
+      "from": "invalid",
+      "to": "update"
+    },
+    {
+      "from": "valid",
+      "to": "update"
+    }
+  ]
+}

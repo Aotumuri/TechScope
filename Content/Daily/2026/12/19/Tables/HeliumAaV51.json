@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "id": "helium-aa-v51",
+  "title": "Artificial Analysis Intelligence Index v5.1とタスク単価・幻覚率",
+  "description": "評価機関Artificial Analysisの自社測定。指数は複数評価の合成で誤差範囲は未確認。幻覚率はAA-Omniscienceで、HeliumとHydrogenの比較はxhigh同士。既定highの幻覚率は未公表のため空欄で、0ではない。Opus 5.5の幻覚率50%には正答率・回答控え率が併記されておらず、単独では比較条件が読めない。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデル（推論努力）",
+      "type": "string"
+    },
+    {
+      "key": "index",
+      "label": "指数 v5.1",
+      "type": "number",
+      "unit": "ポイント"
+    },
+    {
+      "key": "cost",
+      "label": "タスク単価",
+      "type": "number",
+      "unit": "米ドル/タスク"
+    },
+    {
+      "key": "hallucination",
+      "label": "幻覚率",
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "rows": [
+    {
+      "model": "Gemini Helium (xhigh)",
+      "index": 55,
+      "cost": 3.8,
+      "hallucination": 18
+    },
+    {
+      "model": "Gemini Helium (high・既定)",
+      "index": 50,
+      "cost": 2.28,
+      "hallucination": null
+    },
+    {
+      "model": "Gemini Hydrogen (xhigh)",
+      "index": 50,
+      "cost": 3.61,
+      "hallucination": 8
+    },
+    {
+      "model": "Claude Opus 5.5 (max)",
+      "index": 55,
+      "cost": 11.99,
+      "hallucination": 50
+    }
+  ],
+  "sourceIds": [
+    "S2"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "id": "glimmer-aa-versions",
+  "title": "Artificial Analysis指数の版違い（v5.1とv5.0.2は直接比べられない）",
+  "description": "Metaのモデルカード転載値は旧版v5.0.2、評価機関の現行表示はv5.1。版が違うため同じ物差しで順位付けできない。Glimmer 1.0のみ推論努力high、他はxhighで、設定差も含む数値である。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデル",
+      "type": "string"
+    },
+    {
+      "key": "v51",
+      "label": "v5.1（評価機関表示）",
+      "type": "number",
+      "unit": "ポイント"
+    },
+    {
+      "key": "v502",
+      "label": "v5.0.2（カード転載）",
+      "type": "number",
+      "unit": "ポイント"
+    }
+  ],
+  "rows": [
+    {
+      "model": "Muse Glimmer 1.5 (xhigh)",
+      "v51": 31,
+      "v502": 34
+    },
+    {
+      "model": "Qwen4 35B-A3B (xhigh)",
+      "v51": 24,
+      "v502": 25
+    },
+    {
+      "model": "Muse Glimmer 1.0 (high)",
+      "v51": 6,
+      "v502": 6
+    }
+  ],
+  "sourceIds": [
+    "S6",
+    "S7"
+  ]
+}

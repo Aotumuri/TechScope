@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "id": "github-oidc-exchange",
+  "type": "flowchart",
+  "title": "workload federationによるトークン交換（概念図）",
+  "description": "従来はApp秘密鍵をsecretsに保管していた。ポリシーに一致したワークフローはOIDCトークンを短命のinstallation tokenと交換でき、不一致なら拒否される。",
+  "altText": "ワークフローがOIDCトークンを提示し、ポリシー一致なら短命トークンを受け取り、不一致なら拒否される流れの概念図。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S16"
+  ],
+  "direction": "LR",
+  "nodes": [
+    {
+      "id": "workflow",
+      "label": "信頼したワークフロー",
+      "kind": "start"
+    },
+    {
+      "id": "oidc",
+      "label": "OIDCトークンを提示",
+      "kind": "process"
+    },
+    {
+      "id": "policy",
+      "label": "ポリシー一致を確認",
+      "kind": "decision"
+    },
+    {
+      "id": "token",
+      "label": "短命installation token",
+      "kind": "data"
+    },
+    {
+      "id": "api",
+      "label": "App権限で操作",
+      "kind": "end"
+    },
+    {
+      "id": "reject",
+      "label": "不一致なら拒否（トークン発行なし）",
+      "kind": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "workflow",
+      "to": "oidc"
+    },
+    {
+      "from": "oidc",
+      "to": "policy"
+    },
+    {
+      "from": "policy",
+      "to": "token",
+      "label": "一致した場合"
+    },
+    {
+      "from": "token",
+      "to": "api"
+    },
+    {
+      "from": "policy",
+      "to": "reject",
+      "label": "不一致の場合"
+    }
+  ]
+}
