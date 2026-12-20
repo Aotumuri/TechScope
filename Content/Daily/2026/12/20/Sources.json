@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-20",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.primeintellect.ai/blog/intellect-4",
+      "title": "INTELLECT-4",
+      "publisher": "Prime Intellect",
+      "kind": "primary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-21T00:16:00+09:00",
+      "locator": "全文。2026年12月18日付",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S2",
+      "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "title": "INTELLECT-4 model card",
+      "publisher": "Prime Intellect (Hugging Face)",
+      "kind": "primary",
+      "announcedAt": null,
+      "retrievedAt": "2026-12-21T00:16:11+09:00",
+      "locator": "仕様、MITライセンス、評価条件",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S3",
+      "url": "https://bun.sh/blog/bun-v1.5",
+      "title": "Bun 1.5",
+      "publisher": "Bun",
+      "kind": "primary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-21T00:16:22+09:00",
+      "locator": "bun compile、測定条件、制約",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S4",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2351749",
+      "title": "10 Indian-Designed Chips",
+      "publisher": "Press Information Bureau, Government of India",
+      "kind": "primary",
+      "announcedAt": "2026-12-19",
+      "retrievedAt": "2026-12-21T00:17:33+09:00",
+      "locator": "全文。Semicon 2.0設計の柱と10チップ",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S5",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "title": "Cut AI coding agent token costs with code graphs on Spanner",
+      "publisher": "Google Cloud",
+      "kind": "primary",
+      "announcedAt": "2026-12-19",
+      "retrievedAt": "2026-12-21T00:17:44+09:00",
+      "locator": "全文。Published 2026-12-19",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S6",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "title": "Nemotron-Labs-Cascade-3-30B-A3B model card",
+      "publisher": "NVIDIA (Hugging Face)",
+      "kind": "primary",
+      "announcedAt": null,
+      "retrievedAt": "2026-12-21T00:17:55+09:00",
+      "locator": "仕様、ベンチマーク表、評価条件、OpenMDW 1.1",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S7",
+      "url": "https://openai.com/index/faster-inference-with-etched/",
+      "title": "From better models to faster inference with Etched",
+      "publisher": "OpenAI",
+      "kind": "primary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-21T00:18:06+09:00",
+      "locator": "全文。日付表示なし、発表は12月18日とされる",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.codebeast.ai/blog/typescript-7-1-content-mappers",
+      "title": "TypeScript 7.1: content mappers, a new API and faster checks",
+      "publisher": "CodeBeast",
+      "kind": "secondary",
+      "announcedAt": "2026-12-20",
+      "retrievedAt": "2026-12-21T00:18:17+09:00",
+      "locator": "二次報道。公式発表本文は取得できず",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S9",
+      "url": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+      "title": "November 2026 Security Incident: Root Cause",
+      "publisher": "1Password",
+      "kind": "primary",
+      "announcedAt": null,
+      "retrievedAt": "2026-12-21T00:18:28+09:00",
+      "locator": "全文。根本原因、影響、対策",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004170/",
+      "title": "SBI系提供の銀行アプリに不正アクセス",
+      "publisher": "ITmedia NEWS",
+      "kind": "secondary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-21T00:19:39+09:00",
+      "locator": "2026-12-18T07:56:16+09:00公開",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S11",
+      "url": "https://news.yahoo.co.jp/articles/d699258b5591e1d69a4db8481a6e1a67b8912dc3",
+      "title": "SBI系の銀行アプリ、提供先13行すべてが停止",
+      "publisher": "Yahoo!ニュース（ビジネス＋IT）",
+      "kind": "secondary",
+      "announcedAt": "2026-12-19",
+      "retrievedAt": "2026-12-21T00:19:50+09:00",
+      "locator": "2026-12-19T15:55:06+09:00公開。第2報と13行停止の報道",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.kedglobal.com/electronics/newsView/ked202612200004",
+      "title": "LG Electronics breaks into custom chip design with Meta's Instagram deal",
+      "publisher": "KED Global",
+      "kind": "secondary",
+      "announcedAt": "2026-12-20",
+      "retrievedAt": "2026-12-21T00:19:01+09:00",
+      "locator": "関係者情報による報道。両社未確認",
+      "accessStatus": "read-partial"
+    },
+    {
+      "id": "S13",
+      "url": "https://dongascience.com/en/news/81489",
+      "title": "KAIST Uses Dual AI System to Discover Eight Next-Generation Memory Materials",
+      "publisher": "DongA Science",
+      "kind": "secondary",
+      "announcedAt": "2026-12-20",
+      "retrievedAt": "2026-12-21T00:20:12+09:00",
+      "locator": "2026-12-20T12:00:00+09:00公開",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S14",
+      "url": "https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin",
+      "title": "ConnectWise R1Soft and Continuity Backup 6.18.8 Security fix",
+      "publisher": "ConnectWise",
+      "kind": "primary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-21T00:20:23+09:00",
+      "locator": "全文。CVE-2026-155756、修正版、緩和策",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S15",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/discussions/959",
+      "title": "The Future of libjpeg-turbo",
+      "publisher": "libjpeg-turbo",
+      "kind": "primary",
+      "announcedAt": null,
+      "retrievedAt": "2026-12-21T00:20:34+09:00",
+      "locator": "全文。機能凍結宣言と理由",
+      "accessStatus": "read-full"
+    }
+  ]
+}

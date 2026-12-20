@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "id": "intellect4-benchmarks",
+  "title": "INTELLECT-4の発表元測定（実行基盤はモデルごとに異なる）",
+  "description": "Prime Intellectの自社測定。INTELLECT-4は専用RLM基盤、競合は実運用基盤での自社測定値と公表値の高い方を採用しており、統制比較ではない。他モデル最高は各行で最も高い競合値を匿名で示したものである。独立評価は確認できていない。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "benchmark",
+      "label": "ベンチマーク",
+      "type": "string"
+    },
+    {
+      "key": "intellect4",
+      "label": "INTELLECT-4",
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "key": "bestOther",
+      "label": "比較表内の他モデル最高",
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "rows": [
+    {
+      "benchmark": "Terminal-Bench 2.1",
+      "intellect4": 81.0,
+      "bestOther": 84.3
+    },
+    {
+      "benchmark": "DeepSWE 1.1",
+      "intellect4": 58.0,
+      "bestOther": 72.1
+    },
+    {
+      "benchmark": "AutomationBench",
+      "intellect4": 74.5,
+      "bestOther": 70.0
+    },
+    {
+      "benchmark": "APEX-Agents",
+      "intellect4": 64.3,
+      "bestOther": 56.2
+    },
+    {
+      "benchmark": "HLE-Diamond（テキストのみ）",
+      "intellect4": 68.3,
+      "bestOther": 64.3
+    }
+  ],
+  "sourceIds": [
+    "S1",
+    "S2"
+  ]
+}

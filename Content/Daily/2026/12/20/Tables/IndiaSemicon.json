@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "id": "india-semicon-targets",
+  "title": "Semicon 1.0の実績とSemicon 2.0の目標（政府発表）",
+  "description": "インド政府発表に基づく。実績と目標は性質が異なるため、達成見込みを示すものではない。総枠1兆2,750億ルピーは計画値。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "item",
+      "label": "項目",
+      "type": "string"
+    },
+    {
+      "key": "value",
+      "label": "数値",
+      "type": "number",
+      "unit": "件・%・社（項目による）"
+    }
+  ],
+  "rows": [
+    {
+      "item": "Semicon 1.0 承認プロジェクト（件）",
+      "value": 12
+    },
+    {
+      "item": "Semicon 1.0 商業生産開始（件）",
+      "value": 5
+    },
+    {
+      "item": "Semicon 1.0 テープアウト（件）",
+      "value": 440
+    },
+    {
+      "item": "現在の設計人材シェア（%）",
+      "value": 20
+    },
+    {
+      "item": "2032年目標 設計人材シェア（%）",
+      "value": 40
+    },
+    {
+      "item": "2032年目標 設計企業数（社）",
+      "value": 200
+    }
+  ],
+  "sourceIds": [
+    "S4"
+  ]
+}
