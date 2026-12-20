@@ -22,6 +22,7 @@ New issues use schema version 2 (`Schemas/V2/`, `schemaVersion: 2` in every JSON
 - Never conclude "announced on JST date D" only because the US date is D-1 (or because a post is dated D in some other zone). Establish the time from timestamped publication data, an official API, page metadata, or another reliable timestamped source, and record how in the article's `timeBasis` (`kind`: `official-api`, `page-metadata`, `timestamped-publication`, `secondary-report`, `date-only-inference`, `unknown`; optional `note`). `timeBasis` is required for `major` and `notable` articles (revision 2). If the time cannot be determined, use `datePrecision` `date` or `unknown`, set `timeBasis.kind` to `date-only-inference` or `unknown`, and write the uncertainty into `timeBasis.note` and into the article's limits section; `datetime` precision is not allowed with those kinds (revision 2).
 - If research started before the period ended, re-check the sources after the period ended and record the time of that last re-check in `Metadata.json` `finalCheckedAt` (offset date-time, not before `periodEndExclusive`, not after `preparedAt`; required in revision 2). Anything that appeared before that moment is covered; later items go to the next issue.
 - The 07:00 JST publication target is a service-level objective and is not the publication time. `scheduledAt` is the target; the actual time is `publishedAt` (set at build time). Never write the target as if it were the actual time.
+- Keep three more times apart in every report and record: the publication target (07:00 JST), the push time, and the successful deploy time. Also keep the announcement time apart from the time a news outlet reported it.
 - Prefer new public releases and significant updates of the previous day. If a past event is first reported inside the period, say so in the article and set `firstReportedLate`.
 
 ## Coverage and selection
@@ -81,6 +82,45 @@ For `major` (and when useful `notable`) items go beyond the official announcemen
 - When a primary source cannot be fetched (access error, bot challenge, paywall, rate limit), do not finish a major article from secondary reporting alone. Try the ladder: official blog, model card, technical report, paper (arXiv, proceedings), official repository, documentation, other official channels (release notes, official social posts, talks). Never bypass bot protection, paywalls or rate limits; state the limitation in the article and set `accessStatus` honestly. If the primary source becomes readable later and adds something important, supplement it in the next issue with a `corrections[]` entry of kind `supplement`. Example: the pi.website π1 post (https://www.pi.website/blog/pi1) explains how earlier approaches adapt a vision-language model to robot control while π1 builds actions into pretraining; when it was blocked, the model card, paper, official repository and other official posts were the ladder to climb, and the gap should have been disclosed.
 - Never rank results whose comparison conditions (evaluation set, version, hardware, unit, date) differ. Present them side by side with their conditions, or leave them unranked.
 
+## Following the primary source
+
+A press release is a pointer, not the end of research. For every `major` article (and `notable` when useful), list the official links in the announcement and the pages those link to, and follow every one that bears on a main claim: technical blog, model card, technical report, paper body, evaluation method and data, official documentation, official repository, license and terms of use.
+
+- Record each followed link in `Sources.json` (or note in the private record why it was not followed). A reachable linked document that was not read is a miss, not an "undisclosed" item.
+- Write "not disclosed" or "not confirmed" only after the vendor's linked documents and model pages were read. Phrase it "in the documents read (retrieval time)", never as a fact about the vendor.
+- Typical items such a document settles: parameter counts including active parameters, context length, evaluation conditions (versions, effort or reasoning settings, harness, measurement date, comparison models), known weaknesses the vendor itself reports, serving or inference requirements, license.
+- Newsletter and summary versions of a study are not the study: read the full report and its methodology before describing the method.
+- Independent review has an explicit check for this: "was a primary document linked from the announcement left unread?"
+
+## Reading a metric
+
+Before printing a value, find out what it measures and write the definition once (glossary or body). Keep these apart and say which one a number is:
+
+- Correct rate vs error rate; share of all samples vs a conditional share (state the denominator; a rate over only the non-correct answers is not the error rate over all questions). Example: Artificial Analysis defines the AA-Omniscience hallucination rate as incorrect / (incorrect + partial + not attempted); an 18% rate is not "18% of all questions answered wrongly".
+- Absolute vs relative values; reported vs TechScope-computed values (label computed ones and show the arithmetic basis); metric or benchmark versions; reasoning effort, harness and tool settings; min-max normalized or rank-based scores vs raw scores.
+- Correlation vs causation. Two changes seen together (cheaper inference and a higher error rate) are not a cause and an effect unless a source shows it. Say "observed together" and name the unmeasured alternatives.
+- Statistical vs practical difference: no significance from a gap, and no "practical" claim without a use and a threshold.
+
+## Research articles
+
+For papers, reports and benchmarks, the method matters as much as the result. As far as the importance justifies, cover: the research question; the difference from prior work; the method (the measuring instrument itself, for example how a similarity score is computed); the experimental design (datasets, prompts, sample sizes, controls); the evaluation targets; the main result; what the result supports; and what it does not support. These are not fixed headings.
+
+- A measurement is not what it is used to infer. Similarity of outputs is not proof of distillation; a benchmark gain is not proof of a method's effect. State the inference chain and its weakest link, and keep related articles consistent with it (for example, say "output similarity was measured", not "traces of distillation were detected").
+
+## High-stakes claims (law, regulation, named companies)
+
+Reports of illegal conduct, export controls, administrative actions, sanctions or court matters need stricter sourcing than other news.
+
+- Prefer the government or regulator's own document (Federal Register or its public inspection copy, official gazettes, agency pages) and the party's own statement. A newspaper report is a pointer to those, not a substitute.
+- Separate: effective date vs publication date (they can differ, and a public-inspection copy has a scheduled publication date); the exact legal names of the entities as written in the document (not "related companies" unless the document says so); the scope (license requirement, review policy, what is not covered); what the government determined vs what a court established vs what the party says.
+- If the primary text cannot be read at publication, say so and add it as a `supplement` as soon as it can be read, naming the new document and its retrieval time (see `Editorial/Corrections.md`).
+
+## Analysis quality
+
+- "Important" or "worth watching" needs the reason: what changes for whom, compared with what.
+- Do not write a strong judgement without a stated basis. "Reached a practical level" must say for which use, by which measure and against which requirement; a large improvement on a benchmark is not sufficiency for operation.
+- Keep four voices apart: the vendor's claim, independent evaluation, third-party reporting or criticism, and TechScope's analysis. Press coverage or a critical post is not an independent experimental verification and must not be called one.
+
 ## Article format
 
 - Metadata of every article is listed in `Metadata.json` (`id`, `path`, `titleJa`, `originalTitle` when applicable, `category`, `tags`, `importance`, `eventAt`, `announcedAt`, `datePrecision`, `sourceIds`, `relatedArticleIds`, `chartRefs`, `tableRefs`, `diagramRefs`, `correctionRefs`). Article IDs are stable, lowercase, hyphenated and globally unique.
@@ -102,6 +142,8 @@ Figures serve understanding, not decoration. Make them for structure, process an
   - Nested or included quantities are not listed as independent numbers. In `statCards` give cards an `id` and mark an included card with `partOf` (the id of the containing card). Example: earlier investment, additional investment, and the factory-construction cost that is part of the additional investment.
   - A figure does not merely repeat the adjacent text.
   - Use the existing figure forms where they suffice; do not add new packages or schema fields for their own sake.
+  - A model-update article first organizes what the reader chooses by: old vs new performance, weaknesses and regressions, cost (price and cost per task), and conditions of use (license, availability, hardware). A table of evaluation versions alone does not let the reader choose a model.
+  - A concept diagram shows what goes in, what changes and what comes out, not a list of technical terms.
 - Never invent values. Missing values are `null`. One metric per chart. Distinguish reported values from computed ones (`valueOrigin`). A table shared with a chart is stored once and referenced with `tableRef`.
 - Place a figure right after the text it explains with a directive alone on its line: `{{chart:ID}}`, `{{table:ID}}` or `{{diagram:ID}}`. Every placed figure must be listed in the article's `chartRefs`, `tableRefs` or `diagramRefs`. Listed figures without a directive appear after the body.
 - Photos and figures from other works need a license check and a record in `Assets/Rights.json`; if the license is unclear, do not use the image.
