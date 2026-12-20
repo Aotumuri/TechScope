@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "id": "semiconductor-investments",
+  "title": "今週の半導体投資発表（計画値、内数に注意）",
+  "description": "2028年はApple向けメモリの生産開始予定。投資額は計画値。Samsung総額1330億ドルには追加960億ドルが含まれ、750億ドルはその内数。AppleとMicronの85億ドルは購入等を含む財務コミットメント。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "project",
+      "label": "案件",
+      "type": "string"
+    },
+    {
+      "key": "kind",
+      "label": "金額の種類",
+      "type": "string"
+    },
+    {
+      "key": "amount",
+      "label": "金額（加算不可）",
+      "type": "number",
+      "unit": "億ドル"
+    },
+    {
+      "key": "start",
+      "label": "生産開始予定",
+      "type": "integer",
+      "unit": "年"
+    }
+  ],
+  "rows": [
+    {
+      "project": "TSMCテキサス新キャンパス",
+      "kind": "設備投資計画",
+      "amount": 226,
+      "start": null
+    },
+    {
+      "project": "Samsung米国投資総額（追加960億ドル含む）",
+      "kind": "設備投資総額",
+      "amount": 1330,
+      "start": null
+    },
+    {
+      "project": "MicronマーシーHBM後工程",
+      "kind": "設備投資計画",
+      "amount": 250,
+      "start": 2031
+    },
+    {
+      "project": "AppleとMicron財務コミットメント（設備投資ではない）",
+      "kind": "財務コミットメント",
+      "amount": 85,
+      "start": 2028
+    }
+  ],
+  "sourceIds": [
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+  ]
+}

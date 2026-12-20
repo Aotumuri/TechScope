@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 2,
+  "issueId": "weekly-2026-W51",
+  "edition": "weekly",
+  "rulesRevision": 2,
+  "periodStart": "2026-12-14T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-21T00:00:00+09:00",
+  "scheduledAt": "2026-12-21T07:00:00+09:00",
+  "preparedAt": "2026-12-21T00:44:00+09:00",
+  "finalCheckedAt": "2026-12-21T00:43:12+09:00",
+  "title": "TechScope 週刊 2026-W51",
+  "summary": "連続ストリーム型AI、決定モデル、フロンティア統制、米国半導体投資、KEV波37件、Rattleなど。12月14・15日の欠号分は独立調査で補った。",
+  "articles": [
+    {
+      "id": "weekly-full-duplex-stream",
+      "path": "Articles/FullDuplex.md",
+      "titleJa": "ターン制から連続ストリームへ: 画面と音声を流し続けるAIが同週に3つ出た。速さと正確さの順位は評価で割れる",
+      "category": "ai-ml",
+      "tags": [
+        "full-duplex",
+        "voice",
+        "computer-use",
+        "skydive",
+        "gemini-live"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-16",
+      "announcedAt": null,
+      "datePrecision": "date",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "relatedArticleIds": [
+        "gemini-live-duplex-1-supplement",
+        "openai-gpt-live-1-2-video"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [
+        "duplex-before-after"
+      ],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "各発表は日付のみで時刻の明記がない。週内の出来事として扱い、個別の日本時間換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-decision-models",
+      "path": "Articles/DecisionModels.md",
+      "titleJa": "文章を書かず確率だけ返す「決定モデル」が米国日付で同日に2社から出た。較正まで測る評価も整った",
+      "category": "ai-ml",
+      "tags": [
+        "decision-model",
+        "routing",
+        "evaluation",
+        "gemini",
+        "nemotron"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-15",
+      "announcedAt": "2026-12-15",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "relatedArticleIds": [
+        "gemini-decision-2"
+      ],
+      "chartRefs": [],
+      "tableRefs": [
+        "decision-models-compare"
+      ],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "Gemini Decision 2は日付のみ、Nemotronは日本時間12月16日01時の公開時刻が確認できる。米国日付で同日、日本時間では日付がずれる。"
+      }
+    },
+    {
+      "id": "weekly-frontier-governance",
+      "path": "Articles/FrontierGovernance.md",
+      "titleJa": "能力の拡散をどう止めるか: 研究ブロック、審査制提供、自社インフラ、防衛の4つの答えが同週に揃った",
+      "category": "ai-ml",
+      "tags": [
+        "governance",
+        "safety",
+        "anthropic",
+        "titanium",
+        "mistral",
+        "deepseek"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S7",
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "relatedArticleIds": [
+        "anthropic-pretraining-research-block",
+        "gemini-titanium-cyber-model",
+        "mistral-5-nano-flash-late"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [
+        "governance-compare"
+      ],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "AnthropicとMistralは公開時刻が確認できるが、他は日付のみのため週内の出来事として扱う。"
+      }
+    },
+    {
+      "id": "weekly-us-semiconductor-investment",
+      "path": "Articles/UsSemiconductor.md",
+      "titleJa": "テキサスとニューヨークへ集まる半導体投資。金額は計画値と内数を分けて読む必要がある",
+      "category": "industry",
+      "tags": [
+        "semiconductor",
+        "tsmc",
+        "samsung",
+        "micron",
+        "hbm",
+        "texas"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-15",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S11",
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "relatedArticleIds": [
+        "samsung-texas-fab-investment",
+        "tesla-texas-semiconductor-grant"
+      ],
+      "chartRefs": [],
+      "tableRefs": [
+        "semiconductor-investments"
+      ],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "各発表は現地日付のみで時刻の明記が一部に限られる。週内の発表として扱い、日本時間換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-kev-wave",
+      "path": "Articles/KevWave.md",
+      "titleJa": "悪用確認済み脆弱性が4日で37件。直すだけでなく「入られていないか」の確認が求められる週",
+      "category": "security",
+      "tags": [
+        "cisa",
+        "kev",
+        "cisco",
+        "mitel",
+        "fortiweb",
+        "trend-micro"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "relatedArticleIds": [
+        "cisa-kev-22-additions",
+        "cisa-kev-mitel-acronis-10"
+      ],
+      "chartRefs": [
+        "kev-additions"
+      ],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "CISAの日付は米国日付で時刻の明記が限られる。日本時間への換算は断定せず米国日付として扱う。"
+      }
+    },
+    {
+      "id": "weekly-rattle-verification",
+      "path": "Articles/Rattle.md",
+      "titleJa": "証明を実行バイナリまで運ぶ言語Rattle。検証済みパーサの「バグ」が示す仕様と意図の差",
+      "category": "computer-science",
+      "tags": [
+        "rattle",
+        "formal-verification",
+        "programming-language",
+        "anthropic"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S18",
+        "S19"
+      ],
+      "relatedArticleIds": [
+        "anthropic-rattle-verified-language"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [
+        "rattle-trust-boundary"
+      ],
+      "timeBasis": {
+        "kind": "official-api",
+        "note": "リポジトリ作成時刻2026-12-17T15:10:54Zを日本時間12月18日に換算した。"
+      }
+    },
+    {
+      "id": "weekly-bun-typescript",
+      "path": "Articles/BunTypeScript.md",
+      "titleJa": "型が実行を速くする週: Bun 1.5の事前コンパイル",
+      "category": "software-oss",
+      "tags": [
+        "bun",
+        "typescript",
+        "compiler",
+        "aot"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S20"
+      ],
+      "relatedArticleIds": [
+        "bun-1-5-aot-compile",
+        "typescript-7-1-content-mappers"
+      ],
+      "chartRefs": [],
+      "tableRefs": [
+        "bun-startup"
+      ],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "公式ブログは日付のみで時刻の明記がない。日本時間換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-kubernetes-138",
+      "path": "Articles/Kubernetes138.md",
+      "titleJa": "Kubernetes 1.38、リソース管理の単位がコンテナからPodへ広がりGPU分割が安定版に",
+      "category": "software-oss",
+      "tags": [
+        "kubernetes",
+        "gpu",
+        "scheduling",
+        "dra"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S21"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "公式ブログは日付のみで時刻の明記がない。日本時間換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-pi1-horizon",
+      "path": "Articles/Pi1.md",
+      "titleJa": "ロボットの「作業時間の地平線」が39秒から7分弱へ。π1の評価条件と残る課題",
+      "category": "ai-ml",
+      "tags": [
+        "robotics",
+        "pi1",
+        "physical-intelligence",
+        "evaluation"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-16",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S22"
+      ],
+      "relatedArticleIds": [
+        "physical-intelligence-pi1"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [
+        "pi1-horizon"
+      ],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "公式ブログは日付のみで時刻の明記がない。日本時間換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-open-weights-licenses",
+      "path": "Articles/OpenWeights.md",
+      "titleJa": "「オープン」の内実が割れた週: 条件付きライセンス、Apache 2.0、日付版更新の3形態",
+      "category": "ai-ml",
+      "tags": [
+        "open-weights",
+        "license",
+        "mistral",
+        "deepseek",
+        "glimmer"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-14",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S9",
+        "S10",
+        "S23"
+      ],
+      "relatedArticleIds": [
+        "mistral-5-nano-flash-late",
+        "meta-muse-glimmer-1-5"
+      ],
+      "chartRefs": [],
+      "tableRefs": [
+        "open-weights-compare"
+      ],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "各発表の日付表記が混在するため、週内の出来事として扱い個別換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-bis-export-controls",
+      "path": "Articles/BisControls.md",
+      "titleJa": "輸出規制が同盟国向けにも許可制へ。量子と裏面電源供給の技術が世界規模の対象に",
+      "category": "industry",
+      "tags": [
+        "bis",
+        "export-control",
+        "quantum",
+        "bspd",
+        "semiconductor"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-15",
+      "announcedAt": "2026-12-15",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S24"
+      ],
+      "relatedArticleIds": [
+        "bis-entity-list-47-japan-3"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "規則は12月15日公表・発効とされるが、一次本文を直接確認できていないため日付は二次解説による。"
+      }
+    },
+    {
+      "id": "weekly-field-summary-watch",
+      "path": "Articles/FieldSummary.md",
+      "titleJa": "残りの分野別総括と来週の注目点: 欠号2日分を含め、週の残りの重要事項",
+      "category": "other",
+      "tags": [
+        "summary",
+        "weekly",
+        "watch-points"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-20",
+      "announcedAt": "2026-12-20",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": []
+    }
+  ],
+  "dailyRefs": [
+    "daily-2026-12-16",
+    "daily-2026-12-17",
+    "daily-2026-12-18",
+    "daily-2026-12-19",
+    "daily-2026-12-20"
+  ],
+  "missingDailyDates": [
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "reviewRef": "Review.json"
+}

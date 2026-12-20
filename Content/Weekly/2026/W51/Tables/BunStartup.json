@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "bun-startup",
+  "title": "Bun公式測定の起動時間とメモリ（Express、Linux x64）",
+  "description": "Bun公式測定の中央値。暖機後はJITが速い場合があることも公式に明記されている。独立再現は未確認。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "mode",
+      "label": "方式",
+      "type": "string"
+    },
+    {
+      "key": "startup",
+      "label": "起動時間",
+      "type": "number",
+      "unit": "ミリ秒"
+    },
+    {
+      "key": "memory",
+      "label": "ピークメモリ",
+      "type": "number",
+      "unit": "MiB"
+    }
+  ],
+  "rows": [
+    {
+      "mode": "bun compile（AOT）",
+      "startup": 22,
+      "memory": 53
+    },
+    {
+      "mode": "Bun JIT",
+      "startup": 78,
+      "memory": 88
+    },
+    {
+      "mode": "Node.js 26",
+      "startup": 112,
+      "memory": 98
+    }
+  ],
+  "sourceIds": [
+    "S20"
+  ]
+}

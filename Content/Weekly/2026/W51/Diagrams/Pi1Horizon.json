@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "id": "pi1-horizon",
+  "type": "statCards",
+  "title": "物理作業の地平線（自社評価）",
+  "description": "推定進捗50%となる作業時間の目安。合成生成した300超の指示、未見場面での自社評価。",
+  "altText": "π0.5は8秒、π0.7は39秒、π1は7分弱。いずれも自社評価の目安。",
+  "nature": "reported",
+  "sourceIds": [
+    "S22"
+  ],
+  "cards": [
+    {
+      "id": "pi05",
+      "label": "π0.5",
+      "value": "8",
+      "unit": "秒",
+      "sourceIds": [
+        "S22"
+      ]
+    },
+    {
+      "id": "pi07",
+      "label": "π0.7（8か月前）",
+      "value": "39",
+      "unit": "秒",
+      "sourceIds": [
+        "S22"
+      ]
+    },
+    {
+      "id": "pi1",
+      "label": "π1",
+      "value": "7弱",
+      "unit": "分",
+      "note": "推定進捗50%の目安（420秒弱）",
+      "sourceIds": [
+        "S22"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "issueId": "weekly-2026-W51",
+  "reviewedAt": "2026-12-21T00:46:00+09:00",
+  "draftDigest": "sha256:7aaedc8ac939facfd7108d49b1056119b0802d6794c1cee90756110395c5be21",
+  "reviewMethod": "3 independent AI review runs (fact-source, technical, reader), each re-reading sources; major findings fixed and re-reviewed. AI review is not human verification.",
+  "checks": [
+    {
+      "name": "fact-source review",
+      "result": "pass",
+      "nameJa": "事実・出典審査",
+      "noteJa": "初回major 3件を修正し再審査でpass"
+    },
+    {
+      "name": "technical review",
+      "result": "pass",
+      "nameJa": "技術・図表・ライセンス審査"
+    },
+    {
+      "name": "reader review",
+      "result": "pass",
+      "nameJa": "読者審査"
+    },
+    {
+      "name": "self validation",
+      "result": "pass",
+      "nameJa": "自作検証（スキーマ・参照・数値列unit・ダイジェスト）",
+      "noteJa": "リポジトリのvalidateは実行環境の制約で未実行。規則本文に基づく自作検証で代替"
+    }
+  ],
+  "decision": "pass",
+  "unresolvedMajorCount": 0,
+  "reviewerCount": 3,
+  "summaryJa": "独立審査3系統を実施。事実・出典審査の初回major 3件（出典で支えられない主張、同日表現、発表日の根拠）を修正し、再審査で3系統ともpass。AIによる審査であり、人による検証ではない。",
+  "reviewRoles": [
+    {
+      "role": "fact-source",
+      "reviewerRunId": "weekly-w51-fact-20261221",
+      "decision": "pass",
+      "majorCount": 3,
+      "minorCount": 11,
+      "minorOmittedCount": 6,
+      "summaryJa": "初回fail（major 3件）から修正・再審査でpass。出典29件を照合。",
+      "improvementPoints": [
+        {
+          "target": "weekly-kev-wave",
+          "severity": "major",
+          "finding": "FortiWebの影響版訂正と管理者アカウント残存の主張が引用先S16にない。Ciscoの先行修正の記述もS16の趣旨とずれる。",
+          "suggestion": "主張を削除し、Ciscoは修正版表だけでは別advisoryの修正を含まない旨に書き換える。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-decision-models",
+          "severity": "major",
+          "finding": "「同日に2社から出た」は日本時間では成り立たない（Nemotronは日本時間12月16日01時公開）。",
+          "suggestion": "「米国日付で同日に」と基準を明示する。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-full-duplex-stream",
+          "severity": "major",
+          "finding": "Skydive発表日2026-12-14を支える出典が号内にない。Trend Microを欠号期間の出来事とする根拠もない。",
+          "suggestion": "announcedAtをnullにし、総括の列挙から外して12月16日発表として位置付ける。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-full-duplex-stream",
+          "severity": "minor",
+          "finding": "利用枠の範囲がPro 500 Fastestの週2.7時間を除いており、独立検証節に利用条件が混在する。",
+          "suggestion": "範囲を2.7時間から25時間とし、利用条件を独立見出しへ分離する。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-us-semiconductor-investment",
+          "severity": "minor",
+          "finding": "要約の生産開始時期がTSMC・Samsungの未公表を覆い隠す。",
+          "suggestion": "「公表されたものでは」と限定し未公表を明記する。",
+          "addressed": true
+        },
+        {
+          "target": "Sources.json",
+          "severity": "minor",
+          "finding": "一部出典のaccessStatusが実態より強く、S28の公開日とS10の日付根拠が未記載。",
+          "suggestion": "read-partial化とlocatorへの留保、announcedAtのnull化を行う。",
+          "addressed": true
+        },
+        {
+          "target": "Metadata.json",
+          "severity": "minor",
+          "finding": "preparedAtが審査時点より未来で時系列が不自然。",
+          "suggestion": "実際の準備完了時刻に合わせる。",
+          "addressed": true
+        },
+        {
+          "target": "Metadata.json",
+          "severity": "minor",
+          "finding": "daily-2026-12-20のmain上の実在をクローンでは確認できない。",
+          "suggestion": "公開直前にmainのheadとActionsで実在を確認する。",
+          "addressed": true
+        }
+      ]
+    },
+    {
+      "role": "technical",
+      "reviewerRunId": "weekly-w51-tech-20261221",
+      "decision": "pass",
+      "majorCount": 0,
+      "minorCount": 16,
+      "minorOmittedCount": 8,
+      "summaryJa": "図表unit・nature・ライセンス・スキーマ適合を確認しpass。",
+      "improvementPoints": [
+        {
+          "target": "semiconductor-investments",
+          "severity": "minor",
+          "finding": "財務コミットメントが投資額表に同列で入り加算できてしまう。",
+          "suggestion": "金額の種類列と「加算不可」ラベルを追加する。",
+          "addressed": true
+        },
+        {
+          "target": "bun-startup",
+          "severity": "minor",
+          "finding": "Node.jsメモリが出典にある98MiBでなくnullになっている。",
+          "suggestion": "98を入れる。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-open-weights-licenses",
+          "severity": "minor",
+          "finding": "Mistral商用ライセンスとDeepSeek同名更新の表現が公式の範囲を超える。題名と表にも旧表現が残る。",
+          "suggestion": "「無料利用の対象外」「API互換の日付版更新」に揃える。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-bis-export-controls",
+          "severity": "minor",
+          "finding": "summaryがハードウェア対象を欠き、ライセンス例外の「など」が誤解を招く。",
+          "suggestion": "ハードウェアを含め、例外は2つのみと明記する。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-kev-wave",
+          "severity": "minor",
+          "finding": "summaryの「ID基盤」に根拠がなく、vendor-claim宣言がない。",
+          "suggestion": "「境界機器と管理面」に改め、vendor-claimを宣言する。",
+          "addressed": true
+        },
+        {
+          "target": "rattle-trust-boundary",
+          "severity": "minor",
+          "finding": "図の開始ノードが処理順序を誤読させる。governance図の表現が本文より強い。",
+          "suggestion": "ノード名と図内文言を本文に合わせる。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-kubernetes-138",
+          "severity": "minor",
+          "finding": "ランタイム側対応への言及がなく、修正文の句読点が崩れている。",
+          "suggestion": "移行注意に追加し文を整える。",
+          "addressed": true
+        },
+        {
+          "target": "Metadata.json",
+          "severity": "minor",
+          "finding": "daily-2026-12-20と関連記事2件をクローンでは解決確認できない。",
+          "suggestion": "公開直前にmainで確認する。",
+          "addressed": true
+        }
+      ]
+    },
+    {
+      "role": "reader",
+      "reviewerRunId": "weekly-w51-reader-20261221",
+      "decision": "pass",
+      "majorCount": 0,
+      "minorCount": 27,
+      "minorOmittedCount": 19,
+      "summaryJa": "major記事の理解可能性と分野網羅を確認しpass。",
+      "improvementPoints": [
+        {
+          "target": "weekly-full-duplex-stream",
+          "severity": "minor",
+          "finding": "題名が本文の限界より強く、OSWorld等の説明がない。",
+          "suggestion": "題名を弱め、用語説明と用途例を追加する。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-decision-models",
+          "severity": "minor",
+          "finding": "同日表現の日付基準が分かりにくく、F1等の説明がない。",
+          "suggestion": "米国日付と明記し用語を説明する。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-frontier-governance",
+          "severity": "minor",
+          "finding": "要約の「自己改善能力の測定」が本文より強い。",
+          "suggestion": "「自己改善に必要な能力の測定」に弱める。",
+          "addressed": true
+        },
+        {
+          "target": "semiconductor-investments",
+          "severity": "minor",
+          "finding": "金額の種類が表で分からず、空欄の意味も不明。",
+          "suggestion": "種類列と加算不可を明示する。空欄は未公表として本文で補う。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-kev-wave",
+          "severity": "minor",
+          "finding": "BOD、CVSS等の未説明語が多い。",
+          "suggestion": "初出で短い説明を添える。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-rattle-verification",
+          "severity": "minor",
+          "finding": "MIR、AnTT等の未説明語が多く図の順序も分かりにくい。",
+          "suggestion": "言い換えを追加し図の開始ノードを改める。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-bun-typescript",
+          "severity": "minor",
+          "finding": "題名でTypeScriptが並列だが本文はBun中心。",
+          "suggestion": "題名をBun中心に寄せる。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-field-summary-watch",
+          "severity": "minor",
+          "finding": "題名と内容範囲がずれ、欠号補完の範囲も不明瞭。",
+          "suggestion": "「残りの分野別総括」とし、主なものに限ると明記する。",
+          "addressed": true
+        }
+      ],
+      "comprehensionChecks": [
+        {
+          "target": "weekly-full-duplex-stream",
+          "whatIsNew": "画面操作と音声会話の両方で、AIが映像と音声を連続して受け取りながら応答する方式が同週に複数出たことです。途中で人が割り込んで方向を変えられる点も新しい使い方です。",
+          "differenceFromBefore": "従来はスクリーンショットを送って結果を待つ往復や、順番に話す会話でした。今週の方式は操作中・発話中も見聞きし続けるため、待ち時間と割り込みの扱いが変わります。",
+          "uses": "パソコン操作の代行、音声での共同作業、途中で指示を変えたい対話型支援に使えます。ただし速さと正確さの優劣は評価項目で割れており、映像部分の独立検証はまだ不足しています。"
+        },
+        {
+          "target": "weekly-decision-models",
+          "whatIsNew": "文章を生成せず、固定した質問に対する選択肢の確率だけを返す決定モデルが、GoogleとNVIDIAから米国日付で同日に出たことです。確率の較正まで測る評価指数も併せて示されています。",
+          "differenceFromBefore": "従来は小さな判断でも言語モデルに文章で答えさせ、結果を解析する必要がありました。決定モデルは確率を直接返すため、確信度が低い場合だけ大きなモデルや人へ回せます。",
+          "uses": "ツール選択、安全確認、文書分類、エージェントの振り分けなど、大量の小さな判断を速く処理する用途に向きます。入力形式とデータの置き場所が選定条件になります。"
+        },
+        {
+          "target": "weekly-frontier-governance",
+          "whatIsNew": "強いAI能力の拡散を止める方法として、研究テーマのブロック、利用者審査、自社インフラでの実行、自己改善に必要な能力の測定という異なる設計が同週に並びました。",
+          "differenceFromBefore": "従来の議論は利用規約や出力フィルタが中心でした。今週は、能力そのものの配布、渡す相手、実行場所、将来の自己改善能力まで統制対象が広がっています。",
+          "uses": "サイバー防衛や研究支援で、誰にどの能力を渡すかを設計する判断材料になります。ただし各措置の効果を独立に検証した公開評価はまだありません。"
+        },
+        {
+          "target": "weekly-us-semiconductor-investment",
+          "whatIsNew": "TSMC、Samsung、Micron、AppleとMicronの発表により、先端ロジック、HBM後工程、モデム用メモリまで米国で製造する計画が同週に揃いました。",
+          "differenceFromBefore": "従来の米国回帰は前工程の工場建設が中心に見えました。今週は後工程やメモリまで含み、供給網の各層を地理的に分散させる動きが明確になりました。",
+          "uses": "将来の調達先分散や地政学リスク対策の選択肢として意味があります。ただし金額は計画値で、公表された生産開始は2028年から2031年と先のため、現在の供給不足を解消するものではありません。"
+        },
+        {
+          "target": "weekly-kev-wave",
+          "whatIsNew": "実際に悪用が確認された脆弱性が4日間で37件追加され、境界機器や管理面を中心に、短い期限と侵害確認が求められる状況になりました。",
+          "differenceFromBefore": "従来は修正版を当てることが中心でした。今週の事例では、修正版表だけでは別advisoryの修正を含まない場合があるため、更新済みでも侵害が残っていないか確認する必要があります。",
+          "uses": "VPN機器、Web管理画面、CMS、通信機器などの優先点検に使えます。更新に加えて、設定変更や侵害痕跡の確認が実務上の要点です。"
+        },
+        {
+          "target": "weekly-rattle-verification",
+          "whatIsNew": "関数の契約と証明を、実行ファイルのバイト列に近い段階まで運ぶことを狙う言語Rattleが公開されました。公開直後には、検証済みパーサが意図したプログラムを拒否する例も報告されています。",
+          "differenceFromBefore": "Rustはメモリ安全性を保証しますが、機能的な正しさは保証しません。Rattleは契約証明でその空白を埋めようとしますが、フロントエンド変換や実機モデルなど信頼する部分は残ります。",
+          "uses": "将来的には、LLMが書いたコードや重要ソフトウェアの正しさを検証する基盤になりえます。現時点では研究プレビューであり、本番利用や信頼できないコードの検証には使えません。"
+        }
+      ]
+    }
+  ],
+  "privateRecordNote": "分野別候補の採用と不採用、審査指摘の省略分の詳細は非公開の運用記録に残した。"
+}

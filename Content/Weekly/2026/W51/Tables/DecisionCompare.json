@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "id": "decision-models-compare",
+  "title": "決定モデル2社の条件比較（遅延は条件が違い順位付けできない）",
+  "description": "入力形式、提供形態、価格、遅延の測定条件を並べた。遅延はAPI往復とローカル単体GPUで条件が異なる。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデル",
+      "type": "string"
+    },
+    {
+      "key": "input",
+      "label": "入力",
+      "type": "string"
+    },
+    {
+      "key": "form",
+      "label": "提供形態",
+      "type": "string"
+    },
+    {
+      "key": "latency",
+      "label": "遅延の主張",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "model": "Gemini Decision 2",
+      "input": "テキスト・画像・音声・動画・PDF",
+      "form": "API（入力0.10ドル/100万トークン、出力0ドル）",
+      "latency": "API往復120から170ミリ秒（Google主張）"
+    },
+    {
+      "model": "Nemotron 3.5 Decision",
+      "input": "テキスト・JSON",
+      "form": "重み公開、自社追加学習レシピ公開",
+      "latency": "ローカル単体GPU中央値約18ミリ秒（NVIDIA主張）"
+    }
+  ],
+  "sourceIds": [
+    "S4",
+    "S5"
+  ]
+}

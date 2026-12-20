@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "open-weights-compare",
+  "title": "オープンウェイト3形態のライセンスと提供形態",
+  "description": "重み公開の有無だけでなく、商用条件とAPI提供の有無が違う。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデル",
+      "type": "string"
+    },
+    {
+      "key": "license",
+      "label": "ライセンス",
+      "type": "string"
+    },
+    {
+      "key": "form",
+      "label": "提供形態",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "model": "Mistral 5 Nano/Flash",
+      "license": "改変MIT（大企業・ホスターは無料利用の対象外）",
+      "form": "重み公開とAPIプレビュー"
+    },
+    {
+      "model": "Muse Glimmer 1.5",
+      "license": "Apache 2.0（二次報道）",
+      "form": "重み公開のみ、APIなし"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "license": "公式ページに明記なし",
+      "form": "API互換の日付版更新、重み公開とAPI"
+    }
+  ],
+  "sourceIds": [
+    "S9",
+    "S10",
+    "S23"
+  ]
+}
