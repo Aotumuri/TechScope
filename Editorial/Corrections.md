@@ -42,6 +42,9 @@ Minor corrections and supplements (new evidence, a follow-up that changes how an
 - The site computes backlinks at build time and shows a notice on the past article's page (reason, summary, date, link to the issue that carries it). The past issue's files, digest and review stay unchanged.
 - The new issue should also say the correction in an article or in `Index.md` when readers benefit; `corrections[]` is the machine-readable record.
 
+- A document that could not be read at publication and later becomes readable (a regulator's text, a vendor's linked technical blog, a study's full report) is added as a `supplement` that names the document, says it was obtained after the original issue, and gives the retrieval time. If the new document shows that the original sentence was wrong in a way that changes a conclusion, it is a material error instead.
+- A statement of the form "not disclosed" that a later-read vendor document disproves is at least a `minor` correction; whether it is material depends on whether the missing item changes a reader's decision (for example an omitted weakness or a limit such as context length). The project owner decides in doubtful cases.
+
 ## Deciding between a supplement or minor correction and a material fix
 
 Ask: would the corrected fact have changed what a reasonable reader decides or concludes? If yes, it is material (`fix:` commit). If the error is a likely-wrong statement of fact that does not change the reader's judgement, or if new evidence merely adds to the story, it goes into `corrections[]` of the next issue (`minor` for a wrong detail, `supplement` for new or newly readable information). Wording or comparison-only improvements (a clearer phrasing, a better comparison form, a nicer figure) never rewrite a published article; if they matter, an improved treatment appears in a later issue.

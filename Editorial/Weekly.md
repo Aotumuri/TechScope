@@ -15,6 +15,8 @@ Rules for the TechScope weekly issue. English only; articles are Japanese. Bindi
 - Include: important items, technical analysis, a summary by field, and "next week's watch points". Predictions must be labelled as predictions and kept apart from facts.
 - Cover every field (AI/ML, computer science fundamentals and papers, software/OSS, programming languages, semiconductors, hardware, security, networking) in the independent pass and keep the private candidate and adopt/reject record per field, as for dailies (that record is reviewed independently, see `Editorial/Review.md`). Choose by technical importance, not by scale or fame. Do not force a count per field.
 - Set `rulesRevision: 2` and `finalCheckedAt` (the last re-check after the week ended) as for dailies, record `timeBasis` for major and notable articles, and apply the research-depth, structure, language, figure and reader-need rules of `Editorial/Daily.md` unchanged. If a primary source that was blocked during the week became readable, say what it adds.
+- Extract the technical trends shared by several items of the week and explain, per trend: the background, how each company or project approaches it, what differs, and the unsolved technical problems. A weekly article that only restates dailies in order is not acceptable.
+- Look below the models too: benchmarks and evaluation methods, training methods, programming languages and compilers, compute infrastructure and the other technologies that make the products possible.
 - Weekly articles add understanding: connect developments, explain what changed over the week and why, and use figures (timelines, comparison tables, before/after) where they help.
 
 ## References to dailies
