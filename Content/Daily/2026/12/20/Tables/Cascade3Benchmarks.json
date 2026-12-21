@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "id": "cascade3-benchmarks",
+  "title": "Cascade-3のモデルカード数値（NVIDIA自社測定）",
+  "description": "競合数値は出典と実行基盤が混在するため、ここではCascade-3自身の値だけを示す。独立再現は確認できていない。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "benchmark",
+      "label": "ベンチマーク",
+      "type": "string"
+    },
+    {
+      "key": "score",
+      "label": "Cascade-3",
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "rows": [
+    {
+      "benchmark": "Terminal Bench 2.1",
+      "score": 85.3
+    },
+    {
+      "benchmark": "SWE Verified",
+      "score": 75.7
+    },
+    {
+      "benchmark": "NL2Repo",
+      "score": 55.6
+    },
+    {
+      "benchmark": "CyberGym",
+      "score": 74.5
+    },
+    {
+      "benchmark": "GPQA-Diamond",
+      "score": 84.8
+    },
+    {
+      "benchmark": "HLE（道具なし）",
+      "score": 15.4
+    }
+  ],
+  "sourceIds": [
+    "S6"
+  ]
+}

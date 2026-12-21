@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "id": "rattle-trust-boundary",
+  "type": "flowchart",
+  "direction": "LR",
+  "title": "Rattleの証明と信頼境界",
+  "description": "表層コードと契約からMIR（中間表現）、検証済みバックエンド、実行バイナリまでの証明の流れと、信頼する部分。",
+  "altText": "契約証明はMIRから検証済みバックエンドを通って実行バイナリまで運ばれる。フロントエンド変換と実機モデルは信頼する部分。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S18"
+  ],
+  "nodes": [
+    {
+      "id": "contract",
+      "label": "表層コードと契約",
+      "kind": "start"
+    },
+    {
+      "id": "frontend",
+      "label": "フロントエンド変換",
+      "kind": "process",
+      "note": "信頼する部分"
+    },
+    {
+      "id": "mir",
+      "label": "MIR（中間表現）の証明義務",
+      "kind": "process"
+    },
+    {
+      "id": "backend",
+      "label": "検証済みバックエンド",
+      "kind": "process"
+    },
+    {
+      "id": "binary",
+      "label": "x86-64実行バイナリ",
+      "kind": "end",
+      "note": "証明はモデルで終わる"
+    }
+  ],
+  "edges": [
+    {
+      "from": "contract",
+      "to": "frontend"
+    },
+    {
+      "from": "frontend",
+      "to": "mir"
+    },
+    {
+      "from": "mir",
+      "to": "backend"
+    },
+    {
+      "from": "backend",
+      "to": "binary"
+    }
+  ]
+}

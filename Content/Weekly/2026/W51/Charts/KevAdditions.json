@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "kev-additions",
+  "type": "bar",
+  "title": "CISA KEVへの追加件数（米国日付）",
+  "description": "2026年12月15日から18日に追加された悪用確認済み脆弱性の件数。二次集計による。",
+  "altText": "12月15日2件、16日22件、17日3件、18日10件、合計37件。",
+  "x": {
+    "key": "day",
+    "label": "追加日（米国日付）",
+    "kind": "category"
+  },
+  "y": {
+    "key": "count",
+    "label": "追加件数",
+    "unit": "件",
+    "min": 0
+  },
+  "valueOrigin": "reported",
+  "nature": "reported",
+  "conditions": "CISA KEVデータフィードを基にした二次集計。日付は米国日付。",
+  "rows": [
+    {
+      "day": "12月15日",
+      "count": 2
+    },
+    {
+      "day": "12月16日",
+      "count": 22
+    },
+    {
+      "day": "12月17日",
+      "count": 3
+    },
+    {
+      "day": "12月18日",
+      "count": 10
+    }
+  ],
+  "sourceIds": [
+    "S16"
+  ]
+}

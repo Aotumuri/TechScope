@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "id": "spannercg-flow",
+  "type": "flowchart",
+  "title": "SpannerCGによる探索の置き換え（概念図）",
+  "description": "CI/CDで索引したコードグラフを、エージェントがMCP経由で照会し、コード片と影響範囲を受け取る。ソースは利用者環境に残り、構造メタデータがSpannerに置かれる。",
+  "altText": "リポジトリをCI/CDで索引してSpanner上のグラフを作り、エージェントが照会してコード片と影響範囲を受け取る流れの概念図。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S5"
+  ],
+  "direction": "LR",
+  "nodes": [
+    {
+      "id": "repo",
+      "label": "リポジトリ",
+      "kind": "start"
+    },
+    {
+      "id": "index",
+      "label": "CI/CDで索引・増分同期",
+      "kind": "process"
+    },
+    {
+      "id": "graph",
+      "label": "Spanner上のコードグラフ",
+      "kind": "data"
+    },
+    {
+      "id": "agent",
+      "label": "コーディングエージェント",
+      "kind": "process"
+    },
+    {
+      "id": "result",
+      "label": "コード片・呼び出し元・影響範囲",
+      "kind": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "repo",
+      "to": "index"
+    },
+    {
+      "from": "index",
+      "to": "graph"
+    },
+    {
+      "from": "agent",
+      "to": "graph",
+      "label": "MCPで照会",
+      "bidirectional": true
+    },
+    {
+      "from": "graph",
+      "to": "result"
+    },
+    {
+      "from": "result",
+      "to": "agent",
+      "label": "結果を受け取る"
+    }
+  ]
+}

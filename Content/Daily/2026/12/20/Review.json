@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-20",
+  "reviewedAt": "2026-12-21T00:25:00+09:00",
+  "draftDigest": "sha256:de67cea5b1749857092f493243dc8b12d20a955af661beab0d4390961ac8d325",
+  "reviewMethod": "Three independent AI review runs (fact/source; technical, figures and licences; reader), each re-opening sources; major findings were fixed and re-reviewed to pass. AI review is not human verification and does not guarantee facts.",
+  "summaryJa": "事実・出典、技術・図表・ライセンス、読者の3系統で独立審査を実施。初回はmajor計6件でfailとなり、修正後の再審査で全系統passした。AI審査であり、人間による検証ではない。",
+  "checks": [
+    {
+      "name": "fact-source",
+      "nameJa": "事実・出典",
+      "result": "pass"
+    },
+    {
+      "name": "technical-figures-licenses",
+      "nameJa": "技術・図表・ライセンス",
+      "result": "pass"
+    },
+    {
+      "name": "reader",
+      "nameJa": "読者視点",
+      "result": "pass"
+    }
+  ],
+  "decision": "pass",
+  "unresolvedMajorCount": 0,
+  "reviewerCount": 3,
+  "privateRecordNote": "分野別候補と採否理由、省略したminor指摘の詳細は、公開されない作業記録に残されている。",
+  "reviewRoles": [
+    {
+      "role": "fact-source",
+      "decision": "pass",
+      "majorCount": 1,
+      "minorCount": 18,
+      "minorOmittedCount": 15,
+      "summaryJa": "初回はINTELLECT-4訓練基盤ライセンス見出しのmajor 1件でfail。修正後の再審査でpassした。",
+      "improvementPoints": [
+        {
+          "target": "prime-intellect-intellect-4",
+          "severity": "major",
+          "finding": "Headline implied the whole training stack is MIT; prime-rl is Apache-2.0.",
+          "suggestion": "Separate weight and stack licences in headline and body.",
+          "findingJa": "訓練基盤全体がMITと読める見出しだった。",
+          "suggestionJa": "見出しと本文で重みと基盤のライセンスを分けて明記した。",
+          "addressed": true
+        },
+        {
+          "target": "sbi-neobanking-volt-mx",
+          "severity": "minor",
+          "finding": "Summary merged log contents and token leak into one claim.",
+          "suggestion": "Separate log contents from token leak.",
+          "findingJa": "summaryでログ内容とトークン漏えいが合成されていた。",
+          "suggestionJa": "本文に合わせて分離した。",
+          "addressed": true
+        },
+        {
+          "target": "libjpeg-turbo-feature-freeze",
+          "severity": "minor",
+          "finding": "Email reporting condition was not in the cited source.",
+          "suggestion": "Remove unsupported claim.",
+          "findingJa": "出典にない報告条件の記述があった。",
+          "suggestionJa": "該当記述を削除した。",
+          "addressed": true
+        },
+        {
+          "target": "Sources.json",
+          "severity": "minor",
+          "finding": "Source IDs had gaps.",
+          "suggestion": "Renumber sources consecutively.",
+          "findingJa": "出典IDに欠番があった。",
+          "suggestionJa": "欠番を解消して振り直した。",
+          "addressed": true
+        }
+      ]
+    },
+    {
+      "role": "technical",
+      "decision": "pass",
+      "majorCount": 3,
+      "minorCount": 22,
+      "minorOmittedCount": 20,
+      "summaryJa": "初回はライセンス見出し、競合スコア採用方法、Bun暖機後指標の混線のmajor 3件でfail。修正後の再審査でpassした。",
+      "improvementPoints": [
+        {
+          "target": "prime-intellect-intellect-4",
+          "severity": "major",
+          "finding": "Training stack licence headline was wrong.",
+          "suggestion": "State each component licence.",
+          "findingJa": "訓練基盤ライセンスの見出しが誤っていた。",
+          "suggestionJa": "構成要素ごとに明記した。",
+          "addressed": true
+        },
+        {
+          "target": "intellect4-benchmarks",
+          "severity": "major",
+          "finding": "Competitor score method was misstated.",
+          "suggestion": "Note best-of measured and published values.",
+          "findingJa": "競合スコアの採用方法の説明が公式と食い違っていた。",
+          "suggestionJa": "自社測定値と公表値の高い方採用と明記した。",
+          "addressed": true
+        },
+        {
+          "target": "bun-1-5-aot-compile",
+          "severity": "major",
+          "finding": "Warm-up percentages were attached to the wrong metric.",
+          "suggestion": "Separate throughput claim from CPU-time table.",
+          "findingJa": "暖機後の割合とCPU時間表が混線していた。",
+          "suggestionJa": "指標を分けて書き直した。",
+          "addressed": true
+        },
+        {
+          "target": "bun15-startup",
+          "severity": "minor",
+          "finding": "Memory column was asymmetric.",
+          "suggestion": "Add JIT and Node memory columns.",
+          "findingJa": "メモリ列がコンパイル版のみだった。",
+          "suggestionJa": "JITとNodeの列を追加した。",
+          "addressed": true
+        },
+        {
+          "target": "india-semicon-targets",
+          "severity": "minor",
+          "finding": "Unit column mixes counts, percent and companies.",
+          "suggestion": "Split table or unit column in future.",
+          "findingJa": "単位が1列に混在している。",
+          "suggestionJa": "将来の表分割候補として記録した。",
+          "addressed": false,
+          "reasonNotAddressed": "行ラベルに単位があり読解に支障がないため、今回は表を維持した。"
+        }
+      ]
+    },
+    {
+      "role": "reader",
+      "decision": "pass",
+      "majorCount": 2,
+      "minorCount": 20,
+      "minorOmittedCount": 17,
+      "summaryJa": "初回はインド記事の図表欠如とReview記録のmajor 2件でfail。表追加と記録再生成後の再審査でpassした。",
+      "improvementPoints": [
+        {
+          "target": "india-semicon-2-design",
+          "severity": "major",
+          "finding": "Major article had no figure despite dense numbers.",
+          "suggestion": "Add results-versus-targets table.",
+          "findingJa": "数値密度が高いのに図表がなかった。",
+          "suggestionJa": "実績と目標の表を追加した。",
+          "addressed": true
+        },
+        {
+          "target": "Review.json",
+          "severity": "major",
+          "finding": "Review record still held previous issue content.",
+          "suggestion": "Regenerate for this issue and reseal digest.",
+          "findingJa": "審査記録が前号の内容のままだった。",
+          "suggestionJa": "本号の審査結果で再生成しダイジェストを確定した。",
+          "addressed": true
+        },
+        {
+          "target": "typescript-7-1-content-mappers",
+          "severity": "minor",
+          "finding": "Secondary reporting was only disclosed in limits section.",
+          "suggestion": "Disclose in summary.",
+          "findingJa": "二次報道である旨が限界欄まで分からなかった。",
+          "suggestionJa": "summary冒頭に明記した。",
+          "addressed": true
+        },
+        {
+          "target": "Index.md",
+          "severity": "minor",
+          "finding": "Late reports were grouped with in-period items.",
+          "suggestion": "Separate late items in index.",
+          "findingJa": "遅報が期間内記事と同一行に混ざっていた。",
+          "suggestionJa": "Index行を分けて遅報を明記した。",
+          "addressed": true
+        },
+        {
+          "target": "research-record.md",
+          "severity": "minor",
+          "finding": "Late-report count disagreed with metadata.",
+          "suggestion": "Correct private record count.",
+          "findingJa": "調査記録の遅報件数が実数と食い違っていた。",
+          "suggestionJa": "10件に修正した。",
+          "addressed": true
+        }
+      ],
+      "comprehensionChecks": [
+        {
+          "target": "prime-intellect-intellect-4",
+          "whatIsNew": "Prime Intellectが総量284B・稼働13B・文脈100万トークンのINTELLECT-4をMITライセンスで公開した。コードを書いて道具を使い、副作業を委譲し、文脈を自己圧縮しながら長時間働く再帰言語モデルとして訓練され、訓練・実行基盤まで公開された。",
+          "differenceFromBefore": "従来のエージェントは会話履歴に作業記録を積み上げ、上限近くで外部仕組みが要約していた。INTELLECT-4は常駐Python実行環境の中で作業を組み立て、文脈圧縮もモデル自身の振る舞いとして訓練されている。事前学習はDeepSeek-V4-Flash-Base依存である。",
+          "uses": "調査、コード修正、文書作業など数時間単位で道具を使う作業向け。専用基盤、API、自己ホストで使えるが、テキスト専用で、ベンチマークは発表元測定のため順位を鵜呑みにできない。"
+        },
+        {
+          "target": "bun-1-5-aot-compile",
+          "whatIsNew": "Bun 1.5のbun compileが、npmパッケージを含む既存JS/TSをJITなしのネイティブ実行ファイルへ事前変換できるようになった。型検査やリンタの内蔵も含め、配布形態を単一バイナリに近づけた版である。",
+          "differenceFromBefore": "従来は起動のたびに解析とJIT最適化を行い終了時に捨てていた。AOT化で仕事をビルド時へ移し、型情報を最適化に使う。公式測定では起動とメモリが改善する一方、暖機後の処理速度ではJITより遅い例も公式が示している。",
+          "uses": "CLI、サーバーレス関数、短命なサーバーなど冷間起動が効く用途。長時間サーバーでは暖機後性能の実測が必要で、型エラーや一部パッケージ非対応などの制約もある。"
+        },
+        {
+          "target": "india-semicon-2-design",
+          "whatIsNew": "インド政府がSemicon 2.0の設計支援と申請窓口を開始し、12nmエッジAIを含む国内設計チップ10種を披露した。2032年までに設計企業200社と世界の設計人材40%を国内に置く目標を掲げた。",
+          "differenceFromBefore": "従来は製造誘致と後払い償還が中心だった。Semicon 2.0は共同投資とマイルストーン連動の前払いへ切り替え、知的財産と収益を国内に残す設計主権へ軸足を移した。",
+          "uses": "設計委託先や部品調達先の選択肢が増える可能性を示す。ただし披露チップの多くは2027年生産計画段階で、2027年に顧客へ届くかが判定材料になる。"
+        }
+      ]
+    }
+  ]
+}

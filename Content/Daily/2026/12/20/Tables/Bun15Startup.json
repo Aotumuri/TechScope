@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "id": "bun15-startup",
+  "title": "Bun 1.5公式測定の起動時間とピークメモリ（Linux x64）",
+  "description": "Bunチーム測定の中央値。Linux x64、Node.js 26.15.0。起動は初回応答まで、メモリは負荷時のピーク。暖機後の処理ではJITが勝つ例も公式が示している。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "app",
+      "label": "対象",
+      "type": "string"
+    },
+    {
+      "key": "compiledMs",
+      "label": "コンパイル版 起動",
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "key": "jitMs",
+      "label": "Bun JIT 起動",
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "key": "nodeMs",
+      "label": "Node.js 起動",
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "key": "compiledMem",
+      "label": "コンパイル版 ピークメモリ",
+      "type": "number",
+      "unit": "MiB"
+    },
+    {
+      "key": "jitMem",
+      "label": "JIT ピークメモリ",
+      "type": "number",
+      "unit": "MiB"
+    },
+    {
+      "key": "nodeMem",
+      "label": "Node.js ピークメモリ",
+      "type": "number",
+      "unit": "MiB"
+    }
+  ],
+  "rows": [
+    {
+      "app": "Express",
+      "compiledMs": 22,
+      "jitMs": 78,
+      "nodeMs": 112,
+      "compiledMem": 53,
+      "jitMem": 88,
+      "nodeMem": 98
+    },
+    {
+      "app": "Fastify",
+      "compiledMs": 22,
+      "jitMs": 103,
+      "nodeMs": 140,
+      "compiledMem": 51,
+      "jitMem": 88,
+      "nodeMem": 178
+    },
+    {
+      "app": "Hono",
+      "compiledMs": 9,
+      "jitMs": 22,
+      "nodeMs": 104,
+      "compiledMem": 36,
+      "jitMem": 56,
+      "nodeMem": 173
+    }
+  ],
+  "sourceIds": [
+    "S3"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "id": "governance-compare",
+  "type": "beforeAfter",
+  "title": "能力統制の4つの置き場所",
+  "description": "研究ブロック、利用者審査、実行場所の主権、自己改善の測定という4設計の比較。beforeAfter型で課題と設計の対応を示す。",
+  "altText": "Anthropicは能力配布、Googleは利用者審査、Mistralは実行場所、DeepSeekは自己改善測定に統制を置いた。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+  ],
+  "before": {
+    "label": "共通の課題",
+    "items": [
+      "能力は攻撃や拡散に転用できる",
+      "アルゴリズムは回収できない"
+    ]
+  },
+  "after": {
+    "label": "今週の4つの答え",
+    "items": [
+      "Anthropic: 研究ブロックと学習変更",
+      "Google: 審査制提供",
+      "Mistral: 自社インフラで実行",
+      "DeepSeek: 自己改善に必要な能力を測定"
+    ]
+  }
+}

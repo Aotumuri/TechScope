@@ -15,7 +15,7 @@
 3. `pnpm validate` と `pnpm publish:issue`（排他制御、最新main取得、変更範囲検査、トレーラー、1コミット、通常push、リモートSHA確認）。1号1コミット: `news: publish daily YYYY-MM-DD` / `news: publish weekly YYYY-Www`。force push は禁止。
 4. `main` への push で Deploy が動きます: 型検査、単体テスト、検証、通常ビルド、フィクスチャビルド＋E2E、Pagesへデプロイ。デプロイ失敗は再コミットせず再実行します。
 5. メール（最初は運営者のみ）は公開URLが号IDとともに応答してから外部で送信し、送信済みは非公開で管理します。
-6. 品質に達しない日はコミットしません。重要な未報事項は次号の補遺に書きます。訂正: 過去記事への軽微な訂正・補足は次号の `Metadata.json` の `corrections[]` に書きます（発行コミットは追加のみ。サイトがビルド時に逆リンクを計算して過去記事に注記を表示し、過去の号のファイルは変更しません）。重大な誤報のみ、その号を変更する `fix: correct material error in <ID>` を1コミット（`Editorial/Corrections.md`）。push前には、最新の `main` に更新したクローンで、CIと同じ検証（`pnpm install --frozen-lockfile && pnpm typecheck && pnpm test && pnpm validate`、コミットには `pnpm check-commits`）を実行します。CIは `pnpm build:samples` も実行するので同じく実行し、Deployはさらに E2E と本番ビルドを実行します。検証は実際にpushするデータで行い（審査後に単位1つでも変えたら、検証と封印をやり直す）、pushは07:00 JSTの公開目標まで保留します（運営者が承認した場合のみ早く行う）。Museの定期タスクに設定した公開時刻とこの規則が一致しているかを、どちらかを変えるたびに照合します。報告では、07:00の目標、実際のpush時刻、Deploy成功時刻を区別して記録します。pushの後にVerifyやDeployが失敗したら止まって報告し、既存の号を `fix: repair failed publication of <ID>` で直します。同じ号を再度追加してはいけません。
+6. 品質に達しない日はコミットしません。重要な未報事項は次号の補遺に書きます。訂正: 過去記事への軽微な訂正・補足は次号の `Metadata.json` の `corrections[]` に書きます（発行コミットは追加のみ。サイトがビルド時に逆リンクを計算して過去記事に注記を表示し、過去の号のファイルは変更しません）。重大な誤報のみ、その号を変更する `fix: correct material error in <ID>` を1コミット（`Editorial/Corrections.md`）。push前には、最新の `main` に更新したクローンで、CIと同じ検証（`pnpm install --frozen-lockfile && pnpm typecheck && pnpm test && pnpm validate`、コミットには `pnpm check-commits`）を実行します。CIは `pnpm build:samples` も実行するので同じく実行し、Deployはさらに E2E と本番ビルドを実行します。検証は実際にpushするデータで行い（審査後に単位1つでも変えたら、検証と封印をやり直す）、pushは07:00 JSTの公開目標まで保留します（運営者が承認した場合のみ早く行う）。Museの定期タスクに設定した公開時刻とこの規則が一致しているかを、どちらかを変えるたびに照合します。報告では、07:00の目標、実際のpush時刻、Deploy成功時刻を区別して記録します。pushの後は `Verify` と `Deploy` の完了まで確認します。失敗したらジョブのログを読み、新しい号の内容が原因なら `fix: repair failed publication of <ID>` で既存の号を直します（変更部分の再審査、再度のダイジェスト確定、全検証、修復は最大2回）。一時的な障害なら再コミットせず再実行し、号のファイル以外が原因なら変更せず報告します。同じ号を再度追加してはいけません。
 
 ## 審査指摘の編集工程への反映
 
@@ -45,7 +45,7 @@ pnpm test:e2e         # 両方をビルドし /TechScope/ 配下で配信して 
 1. 非公開ディレクトリで作成し、独立審査を行います。最後に `pnpm exec tsx Scripts/SealReview.ts <号のディレクトリ>` でダイジェストを確定し、このリポジトリのクローンで検証します（最新のスキーマと、`corrections[]`・`relatedArticleIds` が指す既存記事を使うため）。号をクローンの `Content/` にコピーして `pnpm validate` を実行するか、非公開ディレクトリに `pnpm validate --content <親ディレクトリ> --partial` を使います（未解決の訂正対象・関連記事は警告のみ。CIが実際に検査します）。
 2. `main` に、`Content/` 配下の号ディレクトリの全ファイルを追加するだけの1コミットを作ります。件名は `news: publish daily YYYY-MM-DD` または `news: publish weekly YYYY-Www`、空行のあと `.claude/settings.json` の `Co-Authored-By` トレーラーを付けます。他のブランチ・他のパスには書かず、同じ号を再コミットして再試行しません。
 3. pushで `Verify` と `Deploy` が動きます。`pnpm check-commits` は、トレーラー欠落、新規の号ディレクトリ以外に触れる（または既存ファイルの変更・削除を含む）発行コミット、`Content/` を変更する非ニュースのコミットを拒否します。デプロイ失敗は再コミットではなく再実行します。
-4. CIが拒否した場合、編集側は止まって報告し、修復か取り消しは人が判断します。履歴の書き換えはしません。
+4. CIが拒否した場合、編集側はログを読み、既存の号を修復します（上の6と `Editorial/Corrections.md`）。原因が号のファイル以外なら報告して止まります。履歴の書き換えはしません。
 
 ## 本運用（Phase 5）: PATとGitHub REST APIによる自動発行
 
@@ -59,7 +59,7 @@ pnpm test:e2e         # 両方をビルドし /TechScope/ 配下で配信して 
   - PAT期限切れ・認証エラー（401、またはレート制限でない403）: 発行を止めてオーナーに報告します。再発行と再登録はオーナーが行います。期限はオーナーが発行時に記録し、期限30日前に再発行します。
   - API障害・レート制限（403で `x-ratelimit-remaining: 0` または二次レート制限の明示がある場合）: その回は発行せず、次回実行時に未発行号として再試行します。同じ号を二重にコミットしません。日刊が欠号になった場合は週刊の `missingDailyDates` に記録します。
   - 利用枠不足（編集環境のクォータ等）: 発行せず報告します。有料APIは追加契約しません。
-  - CI失敗: Verify失敗（内容起因）は再コミットせずエラーを報告して止まり、修復は人が判断します。Deploy失敗は再実行で回復する場合があり、再実行は人が判断します。
+  - CI失敗: Verify失敗（その号の内容が原因）は、編集者が `fix: repair failed publication of <ID>` で直します（新しい号のコミットはしない）。Deploy失敗はまず再実行します。号のファイル以外が原因なら、報告して止まります。
 - 発行後はVerifyとDeployの成功と、公開URLに号IDが表示されることを確認してから完了とします。
 - メール送信は本運用の対象外とし、別途オーナーの承認を得てから有効化します。
 

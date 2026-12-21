@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-20",
+  "edition": "daily",
+  "rulesRevision": 2,
+  "periodStart": "2026-12-20T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-21T00:00:00+09:00",
+  "scheduledAt": "2026-12-21T07:00:00+09:00",
+  "preparedAt": "2026-12-21T00:24:00+09:00",
+  "finalCheckedAt": "2026-12-21T00:24:00+09:00",
+  "title": "TechScope 日刊 2026-12-20",
+  "summary": "INTELLECT-4、Bun 1.5、インドSemicon 2.0、SpannerCG、Cascade-3、Etched向けカーネル、TypeScript 7.1、1Password根本原因、SBI銀行アプリ停止ほか。日曜日のため遅報が多い号。",
+  "articles": [
+    {
+      "id": "prime-intellect-intellect-4",
+      "path": "Articles/Intellect4.md",
+      "titleJa": "遅報: INTELLECT-4、コードを書きながら文脈を圧縮して働き続ける284Bオープン重み。重みはMIT、訓練基盤も公開",
+      "category": "ai-ml",
+      "tags": [
+        "prime-intellect",
+        "open-weights",
+        "agent",
+        "rlm"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-19",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "intellect4-benchmarks"
+      ],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "INTELLECT-4",
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "公式発表は米国12月18日付で時刻なし。日本時間12月19日の出来事として遅報に分類したが不確実性が残る。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "bun-1-5-aot-compile",
+      "path": "Articles/Bun15.md",
+      "titleJa": "遅報: Bun 1.5、JS/TSを事前に機械語化して起動を速める。ただし暖機後の処理ではJITが勝つ場合も",
+      "category": "software-oss",
+      "tags": [
+        "bun",
+        "javascript",
+        "typescript",
+        "compiler"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S3"
+      ],
+      "relatedArticleIds": [
+        "typescript-7-1-content-mappers"
+      ],
+      "chartRefs": [],
+      "tableRefs": [
+        "bun15-startup"
+      ],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Bun 1.5",
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "公式ブログは12月18日付で時刻なし。対象期間外の遅報として扱う。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "india-semicon-2-design",
+      "path": "Articles/IndiaSemicon.md",
+      "titleJa": "遅報: インド、Semicon 2.0でチップ設計を最優先に。国内設計10種と2032年に設計人材40%の目標",
+      "category": "industry",
+      "tags": [
+        "india",
+        "semiconductor",
+        "chip-design",
+        "policy"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-19",
+      "announcedAt": "2026-12-19",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S4"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "india-semicon-targets"
+      ],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "10 Indian-Designed Chips",
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "政府発表は12月19日付。対象期間外の遅報。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "google-spannercg-code-graph",
+      "path": "Articles/SpannerCG.md",
+      "titleJa": "SpannerCG、コードのつながりをグラフで引いてエージェントの探索を減らす。トークン最大50%減は社内測定",
+      "category": "software-oss",
+      "tags": [
+        "google",
+        "spanner",
+        "mcp",
+        "coding-agent"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-20",
+      "announcedAt": "2026-12-19",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S5"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "spannercg-flow"
+      ],
+      "correctionRefs": [],
+      "originalTitle": "Cut AI coding agent token costs with code graphs on Spanner",
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "公式ページは米国12月19日付で時刻なし。日本時間12月20日の出来事として扱うが不確実性が残る。"
+      }
+    },
+    {
+      "id": "nvidia-cascade-3",
+      "path": "Articles/Cascade3.md",
+      "titleJa": "遅報: NVIDIA Cascade-3、約32B総量・3B稼働でエージェント型コーディング特化。知識問題は比較表で最低",
+      "category": "ai-ml",
+      "tags": [
+        "nvidia",
+        "open-weights",
+        "coding",
+        "moe"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-19",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S6"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "cascade3-benchmarks"
+      ],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Nemotron-Labs Cascade-3",
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "モデルカードに公開時刻の明記なし。日本時間12月19日の公開として遅報に分類したが不確実性が残る。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "openai-etched-kernel",
+      "path": "Articles/EtchedKernel.md",
+      "titleJa": "遅報: OpenAI、未知のEtched向けカーネルを28時間で理論上限の97%へ。絶対性能と計算予算は非公表",
+      "category": "ai-ml",
+      "tags": [
+        "openai",
+        "etched",
+        "kernel",
+        "inference"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-19",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S7"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "From better models to faster inference with Etched",
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "公式発表は米国12月18日付で時刻なし。日本時間12月19日の出来事として遅報に分類したが不確実性が残る。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "typescript-7-1-content-mappers",
+      "path": "Articles/TypeScript71.md",
+      "titleJa": "遅報: TypeScript 7.1、VueやSQLファイルをコンパイラ自身が型検査。外部コード実行の明示が必須",
+      "category": "software-oss",
+      "tags": [
+        "typescript",
+        "compiler",
+        "vue",
+        "tooling"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S8"
+      ],
+      "relatedArticleIds": [
+        "bun-1-5-aot-compile"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "originalTitle": "Announcing TypeScript 7.1",
+      "timeBasis": {
+        "kind": "secondary-report",
+        "note": "公開は12月17日と二次報道が伝える。公式発表本文は取得できていない。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "onepassword-root-cause-2026",
+      "path": "Articles/OnePassword.md",
+      "titleJa": "遅報: 1Password、偽の採用面接から本番コード投入まで。ボールトへのアクセス証拠はないと公表",
+      "category": "security",
+      "tags": [
+        "1password",
+        "incident",
+        "supply-chain",
+        "github"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S9"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "onepassword-chain"
+      ],
+      "correctionRefs": [],
+      "originalTitle": "November 2026 Security Incident: Root Cause",
+      "timeBasis": {
+        "kind": "secondary-report",
+        "note": "根本原因公表は2026-12-17T17:23-05:00、日本時間12月18日朝と確認。対象期間外の遅報。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "sbi-neobanking-volt-mx",
+      "path": "Articles/SbiBanking.md",
+      "titleJa": "遅報: SBIネオバンキング、Volt MX脆弱性で提供先13行すべてのアプリ停止。口座番号とトークン漏えい",
+      "category": "security",
+      "tags": [
+        "sbi",
+        "banking",
+        "vulnerability",
+        "japan"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S10",
+        "S11"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "第1報12月17日、第2報12月18日。対象期間外の遅報。"
+      },
+      "firstReportedLate": true
+    },
+    {
+      "id": "lg-meta-instagram-asic-report",
+      "path": "Articles/LgMeta.md",
+      "titleJa": "LG電子、MetaのInstagram映像処理チップを共同開発と報道。両社の公式確認はなし",
+      "category": "hardware",
+      "tags": [
+        "lg",
+        "meta",
+        "asic",
+        "instagram"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-20",
+      "announcedAt": "2026-12-20",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S12"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    },
+    {
+      "id": "kaist-antiferromagnet-candidates",
+      "path": "Articles/KaistMaterial.md",
+      "titleJa": "KAIST、作るAIと選ぶAIの連携で反強磁性体候補8種。計算段階で合成と実験はこれから",
+      "category": "computer-science",
+      "tags": [
+        "kaist",
+        "materials",
+        "ai",
+        "memory"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-20T12:00:00+09:00",
+      "announcedAt": "2026-12-20",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S13"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    },
+    {
+      "id": "connectwise-r1soft-cve",
+      "path": "Articles/ConnectWise.md",
+      "titleJa": "遅報: ConnectWise R1Soft、認証なしでBackup Managerになりすまし可能。緊急更新と1167番ポート制限を",
+      "category": "security",
+      "tags": [
+        "connectwise",
+        "cve",
+        "backup"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-18",
+      "announcedAt": "2026-12-18",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S14"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "firstReportedLate": true
+    },
+    {
+      "id": "libjpeg-turbo-feature-freeze",
+      "path": "Articles/LibjpegTurbo.md",
+      "titleJa": "遅報: libjpeg-turbo、AI生成バグ報告の急増で2028年まで機能凍結。半年で300時間の無償労働",
+      "category": "software-oss",
+      "tags": [
+        "libjpeg-turbo",
+        "oss",
+        "maintainer",
+        "ai"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S15"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "firstReportedLate": true
+    }
+  ],
+  "reviewRef": "Review.json"
+}
