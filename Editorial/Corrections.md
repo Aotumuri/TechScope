@@ -58,8 +58,9 @@ A material error may get one extraordinary commit: `fix: correct material error 
 
 ## Repairing an issue whose publication failed
 
-If the push of a new issue fails `Verify` or `Deploy` (for example a validation error), the issue never went live and nothing was read by anyone. Do not add the issue again. Fix the existing issue with one commit `fix: repair failed publication of <ID>` (for example `fix: repair failed publication of daily-2026-12-18`), with the required `Co-Authored-By` trailer, as a normal fast-forward push; it may add or modify files of that issue only and must not delete files. CI (`pnpm check-commits`) enforces this scope. Rules:
+After pushing a new issue, the editor watches `Verify` and `Deploy` to completion and reads the failed job's log. If the push fails `Verify` or `Deploy` (for example a validation error), the issue never went live and nothing was read by anyone. Do not add the issue again. Fix the existing issue with one commit `fix: repair failed publication of <ID>` (for example `fix: repair failed publication of daily-2026-12-18`), with the required `Co-Authored-By` trailer, as a normal fast-forward push; it may add or modify files of that issue only and must not delete files. CI (`pnpm check-commits`) enforces this scope. Rules:
 
+- The editor makes the repair itself (at most 2 repair commits per issue; then it stops and reports). A transient Deploy failure is re-run, not repaired. If the cause is outside the issue's files (site code, another issue, CI config), do not repair; report instead.
 - Use it only while the issue has not been successfully deployed. After a successful deploy, use the correction rules above instead.
 - If the repair changes content (not just a formatting or schema field that the review already covered), the changed parts need independent re-review first; then re-seal with `pnpm exec tsx Scripts/SealReview.ts <issue directory>`. A pure schema/unit fix may be re-sealed without re-review, but say so in the commit body.
 - Run the full pipeline before pushing (see `Docs/Operations.md`): the failure happened because a pre-push check was skipped or run on a stale clone.
