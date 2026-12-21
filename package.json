@@ -37,6 +37,7 @@
     "check-commits": "tsx Scripts/CheckCommits.ts",
     "dev": "astro dev",
     "format": "prettier --write .",
+    "preflight": "tsx Scripts/Preflight.ts",
     "preview": "astro preview",
     "preview:fixtures": "cross-env TECHSCOPE_CONTENT_DIR=Tests/Fixtures TECHSCOPE_BUILD_FIXTURES=1 SITE_OUT_DIR=dist-fixtures astro preview",
     "publish:issue": "tsx Scripts/Publish.ts",

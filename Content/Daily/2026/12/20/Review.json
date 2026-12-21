@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "issueId": "daily-2026-12-20",
   "reviewedAt": "2026-12-21T00:25:00+09:00",
-  "draftDigest": "sha256:de67cea5b1749857092f493243dc8b12d20a955af661beab0d4390961ac8d325",
-  "reviewMethod": "Three independent AI review runs (fact/source; technical, figures and licences; reader), each re-opening sources; major findings were fixed and re-reviewed to pass. AI review is not human verification and does not guarantee facts.",
+  "draftDigest": "sha256:45583ebd655f3da3c237a5a64234e221b0492db7a4227a6086d9cecb7bdbcc9a",
+  "reviewMethod": "Three independent AI review runs (fact/source; technical, figures and licences; reader), each re-opening sources; major findings were fixed and re-reviewed to pass. AI review is not human verification and does not guarantee facts. Content changed after the first seal; re-reviewed 2026-12-21 (3 runs, no major finding; only 1 of 15 sources re-opened).",
   "summaryJa": "事実・出典、技術・図表・ライセンス、読者の3系統で独立審査を実施。初回はmajor計6件でfailとなり、修正後の再審査で全系統passした。AI審査であり、人間による検証ではない。",
   "checks": [
     {
