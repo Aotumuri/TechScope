@@ -64,7 +64,7 @@
 時刻: 候補のpushとmainの更新は07:00 JST以降（運営者の承認がある場合を除く）。
 候補: candidate/<号ID>-<番号> に置きます。検証用は仮ダイジェストの回を含め4本まで。mainが動いた場合の載せ直しは別に3回まで。mainはforceなしで、Candidateが成功したコミットだけに進めます。
 後始末: 発行後にVerify、Deploy、公開URLの号IDを確認し、自分が作った candidate/** ブランチを削除します。
-月曜: 週刊は日曜分の日刊がmainに入るか保留報告されるまでdailyRefsを確定しません。07:30 JSTを過ぎたら missingDailyDates に入れて進めます。
+月曜: 週刊は日曜分の日刊がmainに入るか保留報告されるまでdailyRefsを確定しません。08:00 JSTを過ぎたら missingDailyDates に入れて進めます。
 保留: 上の手順で発行できないときだけ保留し、質問ではなく次の形式で報告して終了します。
   結果: 発行保留 <号ID>
   止まった段階: <調査 / 審査 / 候補作成 / Candidate / main更新 / Deploy / 公開確認>

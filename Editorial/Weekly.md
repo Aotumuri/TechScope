@@ -6,7 +6,7 @@ Rules for the TechScope weekly issue. English only; articles are Japanese. Bindi
 
 - The target period is the previous ISO week: `[Monday 00:00, next Monday 00:00)` in `Asia/Tokyo`, with explicit `+09:00` offsets. Mind ISO year boundaries (for example 2026-12-28 to 2027-01-03 is `2026-W53`).
 - Issue ID: `weekly-YYYY-Www`. The directory is `Content/Weekly/YYYY/Www/`.
-- Target publication is Monday 07:00 JST. On Mondays both a daily issue (previous day) and a weekly issue (previous week) are published, daily first, as separate commits. One failing does not block the other. The weekly fixes `dailyRefs` and `missingDailyDates` only after the Sunday daily is on `main` or reported as held (or 07:30 JST has passed).
+- Target publication is Monday 07:00 JST. On Mondays both a daily issue (previous day) and a weekly issue (previous week) are published, daily first, as separate commits. One failing does not block the other. The weekly fixes `dailyRefs` and `missingDailyDates` only after the Sunday daily is on `main` or reported as held (or 08:00 JST has passed).
 
 ## Independence
 
