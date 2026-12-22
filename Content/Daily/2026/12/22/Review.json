@@ -1,0 +1,107 @@
+{
+ "checks": [
+  {
+   "name": "fact-source",
+   "nameJa": "事実・出典",
+   "result": "pass"
+  },
+  {
+   "name": "technical-figures-licenses",
+   "nameJa": "技術・図表・ライセンス",
+   "result": "pass"
+  },
+  {
+   "name": "reader",
+   "nameJa": "読者",
+   "result": "pass"
+  }
+ ],
+ "decision": "pass",
+ "draftDigest": "sha256:6cd369839342ec7a575555c00b961bc6bda2e3f62a83340fc090d6328fd48c27",
+ "issueId": "daily-2026-12-22",
+ "privateRecordNote": "分野別候補と採否理由、審査の全経緯と省略した指摘の詳細は、公開されない作業記録に残されている。",
+ "reviewMethod": "Three independent AI review runs (fact-source, technical-figures-licenses, reader), separate from the editor. Fact-source and technical tracks initially failed; majors were fixed and affected tracks re-reviewed until all passed with zero unresolved majors. AI review is not human verification.",
+ "reviewRoles": [
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "Sources.jsonのretrievedAtが21出典とも短時間に収まっており、長文出典の実読時刻としては圧縮されている。",
+     "reasonNotAddressed": "minor指摘であり公開を妨げないため、次号以降の改善として記録する。",
+     "severity": "minor",
+     "suggestion": "実際の取得時刻に合わせて記録する。",
+     "target": "daily-2026-12-22"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 1,
+   "minorOmittedCount": 0,
+   "role": "fact-source",
+   "summaryJa": "初回major2件（Movable Typeの認証要否の断定、Claudeのeffort条件の誤記）を修正し、再審査と最終確認でpass。残るminor1件は公開を妨げない。"
+  },
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "独立評価版AutomationBench-AAでは首位である旨に触れておらず、発表元表の劣位だけが残る。",
+     "reasonNotAddressed": "minor指摘であり公開を妨げないため、次号以降の改善として記録する。",
+     "severity": "minor",
+     "suggestion": "条件の異なる独立評価版の結果を一言添える。",
+     "target": "anthropic-claude-opus-sonnet-5-6"
+    },
+    {
+     "addressed": false,
+     "finding": "Sonnet 5.6 (xhigh)の点数が空欄のままである。理由は表の説明に明記済み。",
+     "reasonNotAddressed": "直接確認できない数値を載せない判断を優先し、次号以降の改善として記録する。",
+     "severity": "minor",
+     "suggestion": "導出値を入れるか、直接確認できた時点で補う。",
+     "target": "claude-56-cost"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 2,
+   "minorOmittedCount": 0,
+   "role": "technical",
+   "summaryJa": "初回major2件（claimKinds対応見出しの欠落、期間前eventAtの遅報記録欠落）を修正し、再審査でpass。残るminor2件は公開を妨げない。"
+  },
+  {
+   "comprehensionChecks": [
+    {
+     "differenceFromBefore": "単価は据え置きのまま、同じ課題を少ないトークンで解くため課題あたり費用が下がり、低effort設定でも前世代の最高設定を上回る場合がある。思考は常時有効になり切れず、Sonnet 5.6は無料プランの既定になった。一方、長い知識労働のAA-Briefcaseでは前世代より後退した。",
+     "target": "anthropic-claude-opus-sonnet-5-6",
+     "uses": "コーディング、科学研究、シミュレーションや3D作成などの視覚・空間把握を伴う作業。実務ではまずlowかmediumのeffortで自社課題を測り、必要な場合だけ上げる運用が費用面で合理的とされる。生物・暗号・事前学習に近い研究では旧モデルが答える場合があるため、応答モデル名の確認が前提になる。",
+     "whatIsNew": "Opus 5.6とSonnet 5.6が前世代と同単価で公開され、独立評価Intelligence Index v5.1でOpus 5.6（max）が65点で首位になった。あわせて、生物・サイバー・暗号・事前学習の一部依頼を分類器が旧モデルへ回す対策が広がった。"
+    },
+    {
+     "differenceFromBefore": "従来の「公開日に誰でも使える」最先端モデルとは逆に、最も強いモデルが審査と問題設定を経た相手だけに渡る形になった。チップ設計では仕様から64ビットRISC-Vコアを設計し、合格設計の推定スループットが参照コア平均5.0倍と主張されるが、シミュレーション推定で実測ではなく、独立評価の結果も公表されていない。",
+     "target": "openai-voyager-gpt-ada",
+     "uses": "CPUコア設計、GPUカーネル最適化、ソフトウェア工学、ロボット制御、ゲーム開発など、初期利用先として半導体・EC・ゲーム企業が名指しされている。一般利用者にとっては当面、得られた知見が通常モデルへいつ移るかが意味の中心になる。",
+     "whatIsNew": "OpenAIが招待制プログラムVoyagerを始め、未公開モデルGPT-Adaを、解きたい問題ごとに審査した企業・研究機関だけにCodex、API、提携基盤経由で提供し始めた。一般公開の価格も日程もない。"
+    }
+   ],
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "カテゴリ表示上はhardware、networking、computer-scienceの記事がなく、分野が偏って見える。内容面ではチップ設計と認可の記事がその役割を担っている。",
+     "reasonNotAddressed": "記事選定自体は妥当と判断され、公開を妨げないため次号以降の改善として記録する。",
+     "severity": "minor",
+     "suggestion": "次号以降、カテゴリと実内容の対応を意識する。",
+     "target": "daily-2026-12-22"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 1,
+   "minorOmittedCount": 0,
+   "role": "reader",
+   "summaryJa": "初回からpass。minor指摘の多くは修正済みで、残るminor1件は公開を妨げない。"
+  }
+ ],
+ "reviewedAt": "2026-12-23T00:28:00+09:00",
+ "reviewerCount": 3,
+ "schemaVersion": 2,
+ "summaryJa": "初回審査は事実・出典と技術・図表・ライセンスがfail（major計4件）、読者はpass。majorを修正して該当系統を再審査し、最終的に全系統pass、未解決major 0となった。AI審査は人手検証ではない。",
+ "unresolvedMajorCount": 0
+}

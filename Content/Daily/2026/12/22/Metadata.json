@@ -1,0 +1,325 @@
+{
+ "schemaVersion": 2,
+ "issueId": "daily-2026-12-22",
+ "edition": "daily",
+ "rulesRevision": 2,
+ "periodStart": "2026-12-22T00:00:00+09:00",
+ "periodEndExclusive": "2026-12-23T00:00:00+09:00",
+ "scheduledAt": "2026-12-23T07:00:00+09:00",
+ "preparedAt": "2026-12-23T00:20:00+09:00",
+ "finalCheckedAt": "2026-12-23T00:19:00+09:00",
+ "title": "TechScope 日刊 2026-12-22",
+ "summary": "Claude Opus/Sonnet 5.6、OpenAI Voyager遅報、米AIチップ輸出規制法案の両院可決、GPT-6.2 Cyber、Kimi K3.2 Flash、iOS 27.3.1、Movable Type脆弱性、Muse Network、Voxtral 3.1、Keycloak委任解説。",
+ "reviewRef": "Review.json",
+ "articles": [
+  {
+   "id": "anthropic-claude-opus-sonnet-5-6",
+   "path": "Articles/Claude56.md",
+   "titleJa": "Claude Opus 5.6とSonnet 5.6、価格据え置きで独立評価首位。ただし生物・暗号・事前学習の依頼は旧モデルへ自動で回される",
+   "category": "ai-ml",
+   "tags": [
+    "anthropic",
+    "claude",
+    "llm",
+    "safety"
+   ],
+   "importance": "major",
+   "eventAt": "2026-12-22T04:36:00+09:00",
+   "announcedAt": "2026-12-21",
+   "datePrecision": "datetime",
+   "sourceIds": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "relatedArticleIds": [
+    "openai-voyager-gpt-ada"
+   ],
+   "chartRefs": [],
+   "tableRefs": [
+    "claude-56-cost"
+   ],
+   "diagramRefs": [],
+   "correctionRefs": [],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "公式発表は12月21日付。公式アカウント投稿19:36 UTC（日本時間12月22日4:36）は二次報道による。"
+   }
+  },
+  {
+   "id": "openai-voyager-gpt-ada",
+   "path": "Articles/VoyagerAda.md",
+   "titleJa": "遅報: OpenAI、未公開モデルGPT-Adaを選ばれた企業だけに開くVoyagerを開始。CPUコア設計は参照比5.0倍と主張、価格は未公表",
+   "category": "ai-ml",
+   "tags": [
+    "openai",
+    "gpt-ada",
+    "chip-design",
+    "agents"
+   ],
+   "importance": "major",
+   "eventAt": "2026-12-21T22:58:01+09:00",
+   "announcedAt": "2026-12-21",
+   "datePrecision": "datetime",
+   "sourceIds": [
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "relatedArticleIds": [
+    "anthropic-claude-opus-sonnet-5-6",
+    "openai-gpt-6-2-cyber-daybreak"
+   ],
+   "chartRefs": [],
+   "tableRefs": [],
+   "diagramRefs": [
+    "voyager-access"
+   ],
+   "correctionRefs": [],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "発表は2026-12-21T13:58:01Z（日本時間22:58）で前号期間内。前号で予告したため遅報として扱う。"
+   },
+   "firstReportedLate": true
+  },
+  {
+   "id": "us-chip-export-bill-s6088",
+   "path": "Articles/ChipExportLaw.md",
+   "titleJa": "米AIチップ輸出規制法案、下院を331対0で通過し大統領へ。成立すればクラウド経由の利用と製造装置の同盟国整合まで規制が広がる",
+   "category": "industry",
+   "tags": [
+    "export-controls",
+    "ai-chips",
+    "united-states",
+    "policy"
+   ],
+   "importance": "notable",
+   "eventAt": "2026-12-22T06:33:00+09:00",
+   "announcedAt": "2026-12-21",
+   "datePrecision": "datetime",
+   "sourceIds": [
+    "S19",
+    "S20",
+    "S21"
+   ],
+   "relatedArticleIds": [],
+   "chartRefs": [],
+   "tableRefs": [],
+   "diagramRefs": [],
+   "correctionRefs": [],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "下院公式記録の投票時刻21-Dec-2026 4:33 PM（東部時間）を日本時間に換算。"
+   }
+  },
+  {
+   "id": "openai-gpt-6-2-cyber-daybreak",
+   "path": "Articles/GptCyber.md",
+   "titleJa": "GPT-6.2 Cyber、既知の脆弱性からChromeでコード実行まで到達した割合は82.7%。提供は審査済み防御側のみ",
+   "category": "security",
+   "tags": [
+    "openai",
+    "cybersecurity",
+    "exploit",
+    "daybreak"
+   ],
+   "importance": "notable",
+   "eventAt": "2026-12-22T06:18:00+09:00",
+   "announcedAt": "2026-12-21",
+   "datePrecision": "datetime",
+   "sourceIds": [
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "relatedArticleIds": [
+    "openai-voyager-gpt-ada"
+   ],
+   "chartRefs": [],
+   "tableRefs": [],
+   "diagramRefs": [],
+   "correctionRefs": [],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "公式発表は米国12月21日。報道時刻21:18 UTC（日本時間12月22日6:18）をeventAtとする。"
+   }
+  },
+  {
+   "id": "moonshot-kimi-k3-2-flash",
+   "path": "Articles/KimiFlash.md",
+   "titleJa": "Kimi K3.2 Flash、100万トークン文脈のまま入力0.30ドルへ。ただしAPIと重みはまだ来ていない",
+   "category": "ai-ml",
+   "tags": [
+    "moonshot",
+    "kimi",
+    "llm",
+    "china"
+   ],
+   "importance": "notable",
+   "eventAt": "2026-12-22",
+   "announcedAt": "2026-12-22",
+   "datePrecision": "date",
+   "sourceIds": [
+    "S10"
+   ],
+   "relatedArticleIds": [],
+   "chartRefs": [],
+   "tableRefs": [],
+   "diagramRefs": [],
+   "correctionRefs": [],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式ブログは12月22日付で時刻なし。日付のみ確定できる。"
+   }
+  },
+  {
+   "id": "apple-ios-27-3-1-zero-day",
+   "path": "Articles/AppleIos.md",
+   "titleJa": "iOS 27.3.1、標的型攻撃で悪用された可能性がある脆弱性を修正。証明書検証とPrivate Relayの不備も",
+   "category": "security",
+   "tags": [
+    "apple",
+    "ios",
+    "zero-day",
+    "vulnerability"
+   ],
+   "importance": "notable",
+   "eventAt": "2026-12-21",
+   "announcedAt": "2026-12-21",
+   "datePrecision": "date",
+   "sourceIds": [
+    "S17"
+   ],
+   "relatedArticleIds": [],
+   "chartRefs": [],
+   "tableRefs": [],
+   "diagramRefs": [],
+   "correctionRefs": [],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "Apple公式ページは12月21日付で時刻なし。日本時間の帰属は確定できないため日付のみ記録する。"
+   },
+   "firstReportedLate": true
+  },
+  {
+   "id": "movable-type-vulnerabilities-20261222",
+   "path": "Articles/MovableType.md",
+   "titleJa": "Movable Typeに脆弱性4件、1件は攻撃を観測。修正版9.3.3などへ更新を",
+   "category": "security",
+   "tags": [
+    "movable-type",
+    "vulnerability",
+    "japan",
+    "cms"
+   ],
+   "importance": "notable",
+   "eventAt": "2026-12-22",
+   "announcedAt": "2026-12-22",
+   "datePrecision": "date",
+   "sourceIds": [
+    "S15",
+    "S16"
+   ],
+   "relatedArticleIds": [],
+   "chartRefs": [],
+   "tableRefs": [],
+   "diagramRefs": [],
+   "correctionRefs": [],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式告知は12月22日付。本文に時刻の明記がないため日付のみ記録する。"
+   }
+  },
+  {
+   "id": "meta-muse-network",
+   "path": "Articles/MuseNetwork.md",
+   "titleJa": "Meta Muse Network、自分のエージェントと相手のエージェントが予定調整を代行。共有範囲は接続ごとに設定",
+   "category": "other",
+   "tags": [
+    "meta",
+    "agents",
+    "muse",
+    "privacy"
+   ],
+   "importance": "brief",
+   "eventAt": "2026-12-22T09:43:00+09:00",
+   "announcedAt": "2026-12-21",
+   "datePrecision": "datetime",
+   "sourceIds": [
+    "S13",
+    "S14"
+   ],
+   "relatedArticleIds": [
+    "keycloak-multi-hop-delegation"
+   ],
+   "chartRefs": [],
+   "tableRefs": [],
+   "diagramRefs": [],
+   "correctionRefs": [],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "報道時刻2026年12月21日16:43 PSTを日本時間に換算。Meta公式ブログ本文は特定できていない。"
+   }
+  },
+  {
+   "id": "mistral-voxtral-3-1",
+   "path": "Articles/Voxtral31.md",
+   "titleJa": "Mistral Voxtral 3.1、音声モデル4種を更新。文字起こしは1分0.0035ドルから、公開プレビュー",
+   "category": "ai-ml",
+   "tags": [
+    "mistral",
+    "speech",
+    "transcription",
+    "tts"
+   ],
+   "importance": "brief",
+   "eventAt": "2026-12-21",
+   "announcedAt": "2026-12-21",
+   "datePrecision": "date",
+   "sourceIds": [
+    "S11",
+    "S12"
+   ],
+   "relatedArticleIds": [],
+   "chartRefs": [],
+   "tableRefs": [],
+   "diagramRefs": [],
+   "correctionRefs": [],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式リリースノートは12月21日付で時刻・タイムゾーンなし。日本時間の帰属は確定できない。"
+   },
+   "firstReportedLate": true
+  },
+  {
+   "id": "keycloak-multi-hop-delegation",
+   "path": "Articles/KeycloakDelegation.md",
+   "titleJa": "Keycloak、エージェント連鎖の委任をOAuth 2.0で追跡する公式解説。土台は対応済み、委任クレームはプレビュー",
+   "category": "software-oss",
+   "tags": [
+    "keycloak",
+    "oauth",
+    "agents",
+    "authorization"
+   ],
+   "importance": "brief",
+   "eventAt": "2026-12-22",
+   "announcedAt": "2026-12-22",
+   "datePrecision": "date",
+   "sourceIds": [
+    "S18"
+   ],
+   "relatedArticleIds": [
+    "meta-muse-network"
+   ],
+   "chartRefs": [],
+   "tableRefs": [],
+   "diagramRefs": [],
+   "correctionRefs": [],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式ブログは12月22日付。本文に時刻の明記がないため日付のみ記録する。"
+   }
+  }
+ ]
+}

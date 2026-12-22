@@ -1,0 +1,52 @@
+{
+ "altText": "企業・研究機関が解きたい問題を提示し、適格性・地域・プレビュー条件の審査を受ける。承認されればCodex、OpenAI API、提携プラットフォームでGPT-Adaを使える。一般利用者向けの公開価格と日程はない。",
+ "description": "一般公開ではなく、問題ごとの審査を経た相手だけがCodex、API、提携プラットフォームで使える。価格と一般公開日は未公表。",
+ "direction": "TB",
+ "edges": [
+  {
+   "from": "apply",
+   "to": "review"
+  },
+  {
+   "from": "review",
+   "label": "承認された場合",
+   "to": "use"
+  },
+  {
+   "from": "review",
+   "label": "一般利用者には",
+   "to": "public"
+  }
+ ],
+ "id": "voyager-access",
+ "nature": "reported",
+ "nodes": [
+  {
+   "id": "apply",
+   "kind": "start",
+   "label": "企業・研究機関が問題を提示"
+  },
+  {
+   "id": "review",
+   "kind": "decision",
+   "label": "適格性・地域・条件の審査"
+  },
+  {
+   "id": "use",
+   "kind": "process",
+   "label": "Codex／API／提携基盤で利用"
+  },
+  {
+   "id": "public",
+   "kind": "end",
+   "label": "一般公開の価格・日程は未公表"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S4",
+  "S5"
+ ],
+ "title": "Voyagerのアクセス経路（OpenAI発表と報道）",
+ "type": "flowchart"
+}

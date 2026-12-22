@@ -1,0 +1,66 @@
+{
+ "columns": [
+  {
+   "key": "model",
+   "label": "モデルとeffort",
+   "type": "string"
+  },
+  {
+   "key": "score",
+   "label": "Intelligence Index v5.1",
+   "type": "number",
+   "unit": "点"
+  },
+  {
+   "key": "cost",
+   "label": "課題あたり費用",
+   "type": "number",
+   "unit": "USD/タスク"
+  }
+ ],
+ "description": "単価ではなく課題あたり費用で比べるための表。費用はArtificial Analysisの指標課題の平均で、実際の請求額ではない。評価はAnthropicの既定フォールバック有効。Opus 5.6 (xhigh)とFable 5.2の点数は評価元の比較記述からの導出。Sonnet 5.6 (xhigh)の点数は直接確認できなかったため空欄。",
+ "id": "claude-56-cost",
+ "nature": "reported",
+ "rows": [
+  {
+   "cost": 1.42,
+   "model": "Claude Opus 5.6 (low)",
+   "score": 59
+  },
+  {
+   "cost": 3.35,
+   "model": "Claude Opus 5.6 (xhigh)",
+   "score": 62
+  },
+  {
+   "cost": null,
+   "model": "Claude Opus 5.6 (max)",
+   "score": 65
+  },
+  {
+   "cost": 1.4,
+   "model": "Claude Sonnet 5.6 (high)",
+   "score": 54
+  },
+  {
+   "cost": 2.8,
+   "model": "Claude Sonnet 5.6 (xhigh)",
+   "score": null
+  },
+  {
+   "cost": 12.22,
+   "model": "Claude Opus 5.5 (max)",
+   "score": 55
+  },
+  {
+   "cost": 32.63,
+   "model": "Claude Fable 5.2 (max)",
+   "score": 62
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S2"
+ ],
+ "title": "Artificial Analysis Intelligence Index v5.1と課題あたり費用（評価元報告）"
+}
