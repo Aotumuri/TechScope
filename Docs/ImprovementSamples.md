@@ -45,7 +45,7 @@ Fixed during this work: bar chart category labels overlapped (horizontal labels,
 Remaining problems:
 
 - A table with many columns (Diffusers.js, 6 columns) scrolls horizontally at 375 px and its caption is clipped inside the scroll region; the empty columns are honest but visually weak.
-- The architecture layout (`src/Lib/DiagramLayout.ts`) is layered and simple: edges can pass behind nodes when a node links to several others in one column, and long edge labels are cut off. Keep architecture diagrams small.
+- The architecture layout (`src/Lib/DiagramLayout.ts`) routes edges around nodes and wraps long edge labels, but many edges in one stacked column still run side by side. Keep architecture diagrams small.
 - The takeaway and the many "not confirmed" notes make the articles longer without new knowledge: the real gain needs real research (see `Index.md`), which this sample could not do.
 - The sample uses the same issue id as the published issue (separate builds only); `serve:samples` uses port 4333 and the E2E servers use 4331 and 4332.
 
@@ -62,4 +62,4 @@ A second sample, `daily-2026-12-17` (fixture only, `rulesRevision: 2`, titled as
 
 UI added with the sample: glossary tooltip, inline label badges, two-way arrowheads, nested stat cards and the extra administrative fields (see `ContentFormat.md`). Screenshots (not committed) are in `/tmp/shots/compare2/`.
 
-Remaining problems seen in the browser: a table caption lives inside the horizontally scrolling table region, so on a phone a long table title is clipped; the architecture layout draws the narrow (stacked) variant of a graph where a node links to several non-adjacent nodes through the nodes in between, so the sample keeps the Hydra diagram to two peers (the layout needs edge routing around nodes to show more); the sample still repeats some caveats ("not confirmed") because real research was not possible here.
+Remaining problems seen in the browser: a table caption lives inside the horizontally scrolling table region, so on a phone a long table title is clipped; the sample keeps the Hydra diagram to two peers; the sample still repeats some caveats ("not confirmed") because real research was not possible here.

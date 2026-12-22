@@ -37,12 +37,12 @@ const legend = kinds.filter((k) => k !== "process");
     {layout.edges.map((e) => (
       <g class="dg-edge">
         <path d={e.d} fill="none" marker-start={e.bidirectional ? `url(#${markerId})` : undefined} marker-end={`url(#${markerId})`} data-bidirectional={e.bidirectional ? "true" : undefined} />
-        {e.label && e.labelBox && (
-          <>
-            <rect class="dg-label-bg" x={e.labelBox.rx} y={e.labelBox.ry} width={e.labelBox.rw} height={e.labelBox.rh} rx="3" />
-            <text x={e.labelBox.tx} y={e.labelBox.ty} text-anchor={e.labelBox.anchor} class="dg-edge-label" font-size={DIAGRAM_FONT - 1}>{e.label}</text>
-          </>
-        )}
+      </g>
+    ))}
+    {layout.edges.map((e) => e.label && e.labelBox && (
+      <g class="dg-edge">
+        <rect class="dg-label-bg" x={e.labelBox.rx} y={e.labelBox.ry} width={e.labelBox.rw} height={e.labelBox.rh} rx="3" />
+        <text text-anchor={e.labelBox.anchor} class="dg-edge-label" font-size={DIAGRAM_FONT - 1}>{e.labelBox.lines.map((line, i) => <tspan x={e.labelBox!.tx} y={e.labelBox!.ty + i * 16}>{line}</tspan>)}</text>
       </g>
     ))}
     {layout.nodes.map((n) => {
