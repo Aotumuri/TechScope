@@ -397,6 +397,9 @@ interface Row {
   top: number;
   bottom: number;
   above: number;
+  /** Sides of the group box holding the node: everything in its column lies between them. */
+  left: number;
+  right: number;
 }
 
 /** Frame information the router needs about the placed nodes. */
@@ -435,11 +438,14 @@ function RouteEdge(a: LaidNode, b: LaidNode, others: LaidNode[], frame: Frame, u
   if (!others.some((n) => CrossesRect(p1, p2, { x: n.x - 4, y: n.y - 4, w: n.w + 8, h: n.h + 8 }))) return [p1, p2];
   const acx = a.x + a.w / 2;
   const bcx = b.x + b.w / 2;
+  const from = frame.rows.get(a.id) as Row;
+  const to = frame.rows.get(b.id) as Row;
   if (!frame.tb) {
     const acy = a.y + a.h / 2;
     const bcy = b.y + b.h / 2;
-    if (Math.abs(acx - bcx) < 2) {
-      const x = Math.max(a.x + a.w, b.x + b.w) + CHANNEL_STEP * ++used.right;
+    if (from.left === to.left) {
+      // Channels cycle so they stay inside the gap before the next column.
+      const x = from.right + CHANNEL_STEP * ((used.right++ % 4) + 1);
       return [
         [a.x + a.w, acy],
         [x, acy],
@@ -450,8 +456,8 @@ function RouteEdge(a: LaidNode, b: LaidNode, others: LaidNode[], frame: Frame, u
     // Skipping a column: pass underneath everything.
     const right = bcx > acx;
     const y = frame.bottom + CHANNEL_STEP * ++used.bottom;
-    const xa = right ? a.x + a.w + 20 : a.x - 20;
-    const xb = right ? b.x - 20 : b.x + b.w + 20;
+    const xa = right ? from.right + 20 : from.left - 20;
+    const xb = right ? to.left - 20 : to.right + 20;
     return [
       [right ? a.x + a.w : a.x, acy],
       [xa, acy],
@@ -461,8 +467,6 @@ function RouteEdge(a: LaidNode, b: LaidNode, others: LaidNode[], frame: Frame, u
       [right ? b.x : b.x + b.w, bcy],
     ];
   }
-  const from = frame.rows.get(a.id) as Row;
-  const to = frame.rows.get(b.id) as Row;
   const down = to.top > from.top;
   const sameRow = to.top === from.top;
   // Exit into the gap next to the source row, enter from the gap next to the target row.
@@ -487,6 +491,20 @@ function RouteEdge(a: LaidNode, b: LaidNode, others: LaidNode[], frame: Frame, u
   const side = frame.single || (acx + bcx) / 2 > (frame.left + frame.right) / 2 ? "right" : "left";
   const x = side === "right" ? frame.right + CHANNEL_STEP * used.right++ + 10 : frame.left - CHANNEL_STEP * used.left++ - 10;
   return [start, [start[0], ya], [x, ya], [x, yb], [end[0], yb], end];
+}
+
+/** The closest box to the wanted one, inside the canvas width, that collides with nothing; below the drawing there is always room. */
+function NearestFree(wanted: Rect, width: number, collides: (box: Rect) => boolean): Rect {
+  const step = 6;
+  for (let radius = step; ; radius += step) {
+    for (let dy = -radius; dy <= radius; dy += step) {
+      const reach = radius - Math.abs(dy);
+      for (const dx of [-reach, reach]) {
+        const box = { ...wanted, x: Math.round(Math.min(Math.max(wanted.x + dx, 4), width - wanted.w - 4)), y: Math.round(wanted.y + dy) };
+        if (!collides(box)) return box;
+      }
+    }
+  }
 }
 
 /**
@@ -536,6 +554,13 @@ function FitLabel(label: string, route: Point[], routes: Point[][], obstacles: R
         }
       });
     }
+  }
+  // Crowded routes: move away from the middle of the route until the label covers nothing.
+  const collides = (box: Rect): boolean => obstacles.some((o) => Overlaps(box, o));
+  if (collides(best)) {
+    const [mx, my] = route[Math.floor(route.length / 2)] as Point;
+    const [px, py] = route[Math.floor(route.length / 2) - 1] as Point;
+    best = NearestFree({ x: (mx + px) / 2 - rw / 2, y: (my + py) / 2 - rh / 2, w: rw, h: rh }, width, collides);
   }
   return { lines, tx: Math.round(best.x + rw / 2), ty: Math.round(best.y + 13), anchor: "middle", rx: Math.round(best.x), ry: Math.round(best.y), rw, rh };
 }
@@ -619,7 +644,7 @@ export function LayoutArchitecture(spec: ArchitectureDiagram, direction: LayoutD
       line.forEach((s, i) => {
         if (i > 0) x += gapBetween(line[i - 1] as Sized, s);
         placedNodes.set(s.node.id, ToLaid(s, Math.round(x), Math.round(y + ((b.lineHeights[li] as number) - s.h) / 2)));
-        rows.set(s.node.id, { top: y, bottom: y + (b.lineHeights[li] as number), above });
+        rows.set(s.node.id, { top: y, bottom: y + (b.lineHeights[li] as number), above, left: gx, right: gx + gw });
         x += s.w;
       });
       y += (b.lineHeights[li] as number) + (b.gaps[li] ?? 0);
@@ -658,18 +683,22 @@ export function LayoutArchitecture(spec: ArchitectureDiagram, direction: LayoutD
 
   // Channels and labels may reach outside the group boxes; shift and size the canvas to contain them.
   const xs = [MARGIN, right, ...routes.flat().map((p) => p[0]), ...boxesOfLabels.flatMap((l) => (l ? [l.rx, l.rx + l.rw] : []))];
-  const ys = [bottom, ...routes.flat().map((p) => p[1]), ...boxesOfLabels.flatMap((l) => (l ? [l.ry + l.rh] : []))];
+  const ys = [MARGIN, bottom, ...routes.flat().map((p) => p[1]), ...boxesOfLabels.flatMap((l) => (l ? [l.ry, l.ry + l.rh] : []))];
   const dx = Math.ceil(Math.max(0, 4 - Math.min(...xs)));
-  for (const item of [...nodes, ...groups]) item.x += dx;
+  const dy = Math.ceil(Math.max(0, 4 - Math.min(...ys)));
+  for (const item of [...nodes, ...groups]) {
+    item.x += dx;
+    item.y += dy;
+  }
   const edges: LaidEdge[] = drawn.map((e, i) => {
-    const points = (routes[i] as Point[]).map(([x, y]): Point => [Math.round(x + dx), Math.round(y)]);
+    const points = (routes[i] as Point[]).map(([x, y]): Point => [Math.round(x + dx), Math.round(y + dy)]);
     const box = boxesOfLabels[i];
-    const labelBox = box ? { ...box, tx: box.tx + dx, rx: box.rx + dx } : undefined;
+    const labelBox = box ? { ...box, tx: box.tx + dx, ty: box.ty + dy, rx: box.rx + dx, ry: box.ry + dy } : undefined;
     const lx = labelBox ? labelBox.tx : Math.round(((points[0] as Point)[0] + (points.at(-1) as Point)[0]) / 2);
     const ly = labelBox ? labelBox.ty : Math.round(((points[0] as Point)[1] + (points.at(-1) as Point)[1]) / 2);
     return { from: e.from, to: e.to, label: e.label, bidirectional: e.bidirectional === true, d: points.map(([x, y], k) => `${k === 0 ? "M" : "L"}${x} ${y}`).join(" "), lx, ly, labelBox };
   });
   const width = Math.ceil(Math.max(...xs) + dx + MARGIN);
-  const height = Math.ceil(Math.max(...ys) + MARGIN);
+  const height = Math.ceil(Math.max(...ys) + dy + MARGIN);
   return { width, height, nodes, edges, groups };
 }

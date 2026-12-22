@@ -46,6 +46,8 @@ function ExpectReadable(layout: GraphLayout): void {
   labels.forEach((l, i) => {
     expect(l.x).toBeGreaterThanOrEqual(0);
     expect(l.x + l.w).toBeLessThanOrEqual(layout.width);
+    expect(l.y).toBeGreaterThanOrEqual(0);
+    expect(l.y + l.h).toBeLessThanOrEqual(layout.height);
     expect(layout.nodes.filter((n) => hit(l, n))).toEqual([]);
     expect(labels.slice(i + 1).filter((m) => hit(l, m))).toEqual([]);
   });
@@ -105,5 +107,27 @@ describe("flowchart layout", () => {
       ],
     };
     ExpectReadable(LayoutFlowchart(loop));
+  });
+});
+
+describe("architecture layout on generated graphs", () => {
+  it("keeps edges clear of other nodes and labels uncovered and inside the canvas", () => {
+    let seed = 1;
+    const Pick = (n: number): number => (seed = (seed * 48271) % 2147483647) % n;
+    for (let run = 0; run < 300; run++) {
+      seed = run * 7919 + 1;
+      const groups = Array.from({ length: 1 + Pick(3) }, (_, i) => ({ id: `g${i}`, label: `グループ${i}` }));
+      const nodes = Array.from({ length: 2 + Pick(8) }, (_, i) => ({ id: `n${i}`, label: Pick(3) === 0 ? "とても長いノード名と説明".repeat(1 + Pick(3)) : `A${i}`, group: `g${Pick(groups.length)}` }));
+      const edges = Array.from({ length: 1 + Pick(8) }, () => ({ from: `n${Pick(nodes.length)}`, to: `n${Pick(nodes.length)}`, label: Pick(2) === 0 ? "説明ラベル".repeat(1 + Pick(7)) : undefined }));
+      const random: ArchitectureDiagram = { ...base, id: "random", type: "architecture", groups, nodes, edges };
+      for (const layout of [LayoutArchitecture(random, "TB"), LayoutArchitecture(random, "TB", 1), LayoutArchitecture(random, "LR")]) {
+        for (const e of layout.edges) {
+          const others = layout.nodes.filter((n) => n.id !== e.from && n.id !== e.to);
+          const points = Sample(e.d);
+          expect(others.filter((n) => points.some(([x, y]) => x > n.x + 1 && x < n.x + n.w - 1 && y > n.y + 1 && y < n.y + n.h - 1))).toEqual([]);
+        }
+        ExpectReadable(layout);
+      }
+    }
   });
 });
