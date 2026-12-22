@@ -19,6 +19,8 @@ const LABEL_WRAP = 118;
 const LABEL_LINE = 16;
 const ROW_GAP = 18;
 const CHANNEL_STEP = 14;
+/** Closest an attachment point gets to the side of its node. */
+const PORT_INSET = 18;
 
 /** A positioned node. */
 export interface LaidNode {
@@ -466,12 +468,14 @@ function RouteEdge(a: LaidNode, b: LaidNode, others: LaidNode[], frame: Frame, u
   // Exit into the gap next to the source row, enter from the gap next to the target row.
   const ya = down || sameRow ? from.bottom + ROW_GAP / 2 : from.above;
   const yb = sameRow ? ya : down ? to.above : to.bottom + ROW_GAP / 2;
-  /** Next free attachment point of a node: in a single column, near its right edge and stepping inwards. */
+  /** Next attachment point of a node: near its right edge in a single column, else from the middle. Points are reused once the node is full. */
   const port = (n: LaidNode, side: string): number => {
     const key = `${n.id} ${side}`;
     const taken = used.ports.get(key) ?? 0;
     used.ports.set(key, taken + 1);
-    return frame.single ? n.x + n.w - 18 - taken * CHANNEL_STEP : n.x + n.w / 2 + taken * CHANNEL_STEP;
+    const room = frame.single ? n.w - 2 * PORT_INSET : n.w / 2 - PORT_INSET;
+    const offset = (taken % (Math.floor(room / CHANNEL_STEP) + 1)) * CHANNEL_STEP;
+    return frame.single ? n.x + n.w - PORT_INSET - offset : n.x + n.w / 2 + offset;
   };
   const start: Point = [port(a, down || sameRow ? "bottom" : "top"), down || sameRow ? a.y + a.h : a.y];
   const end: Point = [port(b, down ? "top" : "bottom"), down ? b.y : b.y + b.h];

@@ -65,6 +65,24 @@ describe("architecture layout", () => {
       ExpectReadable(layout);
     });
   }
+  it("keeps every edge attached to its nodes when many detoured edges share one side", () => {
+    const ids = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+    const rest = ids.slice(2);
+    const hub: ArchitectureDiagram = {
+      ...base,
+      id: "hub",
+      type: "architecture",
+      groups: [{ id: "g", label: "g" }],
+      nodes: ids.map((id) => ({ id, label: id, group: "g" })),
+      edges: [...rest.map((to) => ({ from: "1", to })), ...rest.map((from) => ({ from, to: "2" }))],
+    };
+    const layout = LayoutArchitecture(hub, "TB", 1);
+    const Touches = (id: string, x: number, y: number): boolean => layout.nodes.some((n) => n.id === id && x >= n.x && x <= n.x + n.w && y >= n.y && y <= n.y + n.h);
+    for (const e of layout.edges) {
+      const points = Sample(e.d);
+      expect([e.from, e.to, Touches(e.from, ...points[0]!), Touches(e.to, ...points.at(-1)!)]).toEqual([e.from, e.to, true, true]);
+    }
+  });
   it("wraps a crowded line so the wide drawing fits the article column", () => {
     expect(LayoutArchitecture(spec).width).toBeLessThanOrEqual(740);
   });
