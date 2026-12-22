@@ -1,0 +1,50 @@
+name: Candidate
+
+# Pre-publish gate for editors that cannot run repository code: verifies one candidate commit on a candidate/** branch before main is fast-forwarded to it. No research, LLM calls, e-mail or deployment.
+on:
+  push:
+    branches: ["candidate/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: candidate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require exactly one publication or repair commit on top of main
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [ "$(git rev-parse HEAD^)" = "$(git rev-parse origin/main)" ] || fail "The candidate commit's parent must be the current main"
+          git log -1 --format=%s | grep -Eq '^(news: publish|fix: repair failed publication of) ' || fail "Subject must be a publication or repair commit"
+          changed="$(git diff --name-only origin/main HEAD)"
+          [ -n "$changed" ] && ! echo "$changed" | grep -qv '^Content/' || fail "Only files under Content/ may change"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check commit trailer and scope
+        run: pnpm check-commits --base origin/main --head HEAD
+      - name: Validate and report errors as annotations
+        run: |
+          status=0
+          pnpm validate > validate.log 2>&1 || status=$?
+          cat validate.log
+          grep '^ERROR' validate.log | sed 's/^/::error::/' || true
+          exit $status
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build:samples
+      - name: Production build (real content, not deployed)
+        run: pnpm build
