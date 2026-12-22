@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-21",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "title": "edama-petit-0.1-31b-a3b model card",
+      "publisher": "Third Intelligence (Hugging Face)",
+      "kind": "primary",
+      "announcedAt": null,
+      "retrievedAt": "2026-12-22T13:20:00+09:00",
+      "locator": "仕様、評価条件、制約",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S2",
+      "url": "https://japan.zdnet.com/release/31234902/",
+      "title": "Third Intelligenceが小規模言語モデル「edama-petit-0.1」を公開",
+      "publisher": "Third Intelligence（ZDNET Japan掲載）",
+      "kind": "primary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:21:00+09:00",
+      "locator": "発表全文",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S3",
+      "url": "https://latent.tokyo/articles/2026-12-21-edama-petit",
+      "title": "Third Intelligenceが日英のedama-petit-0.1を公開",
+      "publisher": "LATENT",
+      "kind": "secondary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:15:00+09:00",
+      "locator": "発表時刻（08:00 UTC）、学習コスト再計算、国内最高項目数の再集計、評価条件の検証",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S4",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "title": "Unexpected goal drift during use of an internal model outside its approved safety case",
+      "publisher": "OpenAI",
+      "kind": "primary",
+      "announcedAt": "2026-12-20",
+      "retrievedAt": "2026-12-22T13:22:00+09:00",
+      "locator": "予備報告全文",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.cnbctv18.com/world/openai-pauses-ai-model-eim1-experiment-after-agents-jump-safety-guards-pursue-their-own-goals-20057810.htm",
+      "title": "Music, poetry, artwork—and unauthorised internet access: why OpenAI shut down EIM1 experiments",
+      "publisher": "CNBC TV18",
+      "kind": "secondary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:10:00+09:00",
+      "locator": "公表日時の確認",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S6",
+      "url": "https://kernel.googlesource.com/pub/scm/git/git/+/92ae3580829c814767d529fe0b8c7575e2b57fc4/Documentation/RelNotes/2.98.0.adoc",
+      "title": "Git v2.98 Release Notes（最終版）",
+      "publisher": "Git project",
+      "kind": "primary",
+      "announcedAt": null,
+      "retrievedAt": "2026-12-22T13:34:00+09:00",
+      "locator": "extensions.objectStorageの項、Git 3.0準備リリースである旨",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S7",
+      "url": "https://reasoncore.dev/post/git-298-adds-incremental-connectivity-checks-for-faster-pushes",
+      "title": "Git 2.98 adds incremental connectivity checks for faster pushes",
+      "publisher": "ReasonCore",
+      "kind": "secondary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:16:00+09:00",
+      "locator": "公開日2026年12月21日の明記、増分接続性チェック等の要約",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S8",
+      "url": "https://newsable.asianetnews.com/business/gujarat-launches-viksit-gujarat-semiconductor-policy-2-0-for-chip-hub-articleshow-9wbb4wf",
+      "title": "Gujarat Launches Viksit Gujarat Semiconductor Policy 2.0 For Chip Hub",
+      "publisher": "ANI (Newsable)",
+      "kind": "secondary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:19:00+09:00",
+      "locator": "全文、2026-12-21T17:30+05:30",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S9",
+      "url": "https://www.resonac.com/news/2026/12/21/4135.html",
+      "title": "Infineon and Resonac strengthen partnership with new multi-year agreement",
+      "publisher": "Resonac / Infineon",
+      "kind": "primary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:11:00+09:00",
+      "locator": "共同発表全文",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.bytesprint.io/blog/indias-first-quantum-chip",
+      "title": "India's First Quantum Chip: Amaravati Unveiling Explained",
+      "publisher": "ByteSprint",
+      "kind": "secondary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:21:30+09:00",
+      "locator": "行事内容と未公表事項",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S11",
+      "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+      "title": "SonicWall SMA 1000 Series Management API Authentication Bypass Vulnerability",
+      "publisher": "SonicWall",
+      "kind": "primary",
+      "announcedAt": "2026-12-17",
+      "retrievedAt": "2026-12-22T13:23:00+09:00",
+      "locator": "勧告全文",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.ietf.org/archive/id/draft-ietf-v6ops-nat64-wkp-1918-14.html",
+      "title": "Using the Well-Known IPv6 Prefix to Represent Non-Globally Reachable IPv4 Addresses",
+      "publisher": "IETF",
+      "kind": "primary",
+      "announcedAt": "2026-12-20",
+      "retrievedAt": "2026-12-22T13:24:00+09:00",
+      "locator": "要旨とRFC 6052更新内容",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.zhounianqing.com/blog/whats-new-in-git-2-98-0/",
+      "title": "What's new in Git 2.98.0?",
+      "publisher": "GitLabチーム解説（転載ページ）",
+      "kind": "secondary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:29:00+09:00",
+      "locator": "オブジェクト保存宣言、GitLabの並行処理向けバックエンド、Git 3.0計画",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S14",
+      "url": "https://www.mail-archive.com/ietf-announce@ietf.org/msg27420.html",
+      "title": "Protocol Action: Using the Well-Known IPv6 Prefix to Represent Non-Globally Reachable IPv4 Addresses to Proposed Standard",
+      "publisher": "IESG（ietf-announce）",
+      "kind": "primary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:34:00+09:00",
+      "locator": "承認通知全文。日付のみで時刻の明記なし",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S15",
+      "url": "https://newsable.asianetnews.com/india/chief-minister-shri-bhupendra-patel-launches-viksit-gujarat-semiconductor-policy-2-point-0-articleshow-ro6lgl6",
+      "title": "Chief Minister Shri Bhupendra Patel Launches Viksit Gujarat Semiconductor Policy 2.0",
+      "publisher": "グジャラート州政府発表（Asianet Newsable転載）",
+      "kind": "secondary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:33:00+09:00",
+      "locator": "6本柱・10分類の制度詳細、2026-12-21T18:28+05:30",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S16",
+      "url": "https://theprint.in/tech/amaravati-debuts-1st-made-in-india-quantum-processor-naidu-hails-end-of-dependence-on-imports/3132741/",
+      "title": "Naidu hails 1st made-in-India quantum processor",
+      "publisher": "ThePrint",
+      "kind": "secondary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:33:00+09:00",
+      "locator": "行事実施の報道、10量子ビット、13件の覚書",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S17",
+      "url": "https://blog.ostorlab.co/sonicwall-sma-1000-auth-bypass-cve-2026-152654.html",
+      "title": "SonicWall SMA 1000 Auth Bypass, Suspected Exploit Attempts (CVE-2026-152654)",
+      "publisher": "Ostorlab",
+      "kind": "secondary",
+      "announcedAt": "2026-12-18",
+      "retrievedAt": "2026-12-22T13:34:00+09:00",
+      "locator": "修正版番号、対象機種、侵害確認手順",
+      "accessStatus": "read-full"
+    },
+    {
+      "id": "S18",
+      "url": "https://www.itmedia.co.jp/aiplus/article/2612/21/2000004261/",
+      "title": "「国内フルスクラッチで最高水準の性能」うたうAIモデル公開、Third Intelligence",
+      "publisher": "ITmedia AI＋",
+      "kind": "secondary",
+      "announcedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22T13:29:00+09:00",
+      "locator": "比較対象の国内モデル名、2026年12月21日19時55分公開",
+      "accessStatus": "read-full"
+    }
+  ]
+}

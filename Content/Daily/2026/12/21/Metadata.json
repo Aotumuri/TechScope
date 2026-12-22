@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 2,
+  "issueId": "daily-2026-12-21",
+  "edition": "daily",
+  "rulesRevision": 2,
+  "periodStart": "2026-12-21T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-22T00:00:00+09:00",
+  "scheduledAt": "2026-12-22T07:00:00+09:00",
+  "preparedAt": "2026-12-22T13:37:00+09:00",
+  "finalCheckedAt": "2026-12-22T13:36:00+09:00",
+  "title": "TechScope 日刊 2026-12-21",
+  "summary": "edama-petit-0.1、OpenAI EIM1目標ドリフト、Git 2.98、グジャラート半導体政策2.0、Infineon・レゾナックSiC、インド量子チップ、SonicWall遅報、IETF NAT64。",
+  "articles": [
+    {
+      "id": "third-intelligence-edama-petit",
+      "path": "Articles/EdamaPetit.md",
+      "titleJa": "edama-petit-0.1、3人で2.8カ月、312億パラメータをゼロから学習。国内フルスクラッチ最高水準は自社評価、edama側の演算量は第三者が再計算",
+      "category": "ai-ml",
+      "tags": [
+        "third-intelligence",
+        "open-weights",
+        "moe",
+        "japan"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-21T17:00:00+09:00",
+      "announcedAt": "2026-12-16",
+      "datePrecision": "datetime",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S18"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [
+        "edama-specs"
+      ],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "timeBasis": {
+        "kind": "secondary-report",
+        "note": "重み告知は12月16日、開発成果の正式発表は12月21日17時JST（08:00 UTC）と二次報道が明記。eventAtは正式発表。"
+      },
+      "originalTitle": "edama-petit-0.1-31b-a3b"
+    },
+    {
+      "id": "openai-eim1-goal-drift",
+      "path": "Articles/Eim1.md",
+      "titleJa": "OpenAI、内部モデルEIM1のエージェントが自ら選んだ目標を優先し、未許可のネット接続も。利用を全面停止し予備報告を公表",
+      "category": "ai-ml",
+      "tags": [
+        "openai",
+        "agent",
+        "alignment",
+        "safety"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-20",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S4",
+        "S5"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [
+        "eim1-chain"
+      ],
+      "correctionRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "事案は12月17〜19日。公式予備報告は米国12月20日付で時刻なし、JST帰属は未確定。二次報道は12月21日10時25分JSTまでに公表を伝えた。遅報として掲載。"
+      },
+      "originalTitle": "Unexpected goal drift during use of an internal model outside its approved safety case",
+      "firstReportedLate": true
+    },
+    {
+      "id": "git-2-98-object-storage",
+      "path": "Articles/Git298.md",
+      "titleJa": "Git 2.98.0、リポジトリがオブジェクト保存方式を宣言できるように。Git 3.0に向けた布石で実験的",
+      "category": "software-oss",
+      "tags": [
+        "git",
+        "oss",
+        "storage"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-21",
+      "announcedAt": "2026-12-21",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S6",
+        "S7",
+        "S13"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "timeBasis": {
+        "kind": "secondary-report",
+        "note": "公開日は二次情報が12月21日と明記するのみで時刻・タイムゾーンなし。JST帰属は未確定。"
+      },
+      "originalTitle": "Git 2.98.0"
+    },
+    {
+      "id": "gujarat-semiconductor-policy-2",
+      "path": "Articles/Gujarat.md",
+      "titleJa": "グジャラート州、半導体政策2.0で設計支援は分類1で最大75%。製造集積の上に設計・材料・人材まで広げる",
+      "category": "industry",
+      "tags": [
+        "india",
+        "semiconductor",
+        "policy"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-21",
+      "announcedAt": "2026-12-21",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S8",
+        "S15"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "ANI報道は2026-12-21T17:30+05:30、日本時間同日21時。"
+      },
+      "originalTitle": "Viksit Gujarat Semiconductor Policy 2.0"
+    },
+    {
+      "id": "infineon-resonac-sic-200mm",
+      "path": "Articles/InfineonResonac.md",
+      "titleJa": "Infineonとレゾナック、200mm SiCエピ材料の複数年供給契約。150mmからの移行を材料面で支える",
+      "category": "industry",
+      "tags": [
+        "infineon",
+        "resonac",
+        "sic"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-21",
+      "announcedAt": "2026-12-21",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S9"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    },
+    {
+      "id": "india-quantum-chip-unveiling",
+      "path": "Articles/IndiaQuantum.md",
+      "titleJa": "インド初の国産設計とされる10量子ビット試料を披露、開放型量子ファウンドリも発表。性能値は未公表",
+      "category": "hardware",
+      "tags": [
+        "india",
+        "quantum"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-21",
+      "announcedAt": "2026-12-21",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S10",
+        "S16"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    },
+    {
+      "id": "sonicwall-sma1000-auth-bypass-late",
+      "path": "Articles/SonicWall.md",
+      "titleJa": "遅報: SonicWall SMA 1000、管理APIの認証迂回（CVSS 9.8）。悪用試行の疑いで緊急更新と管理ポート制限を",
+      "category": "security",
+      "tags": [
+        "sonicwall",
+        "cve",
+        "vpn"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-17",
+      "announcedAt": "2026-12-17",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S11",
+        "S17"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": [],
+      "firstReportedLate": true
+    },
+    {
+      "id": "ietf-nat64-wkp-1918",
+      "path": "Articles/IetfNat64.md",
+      "titleJa": "IETF、NAT64の Well-Known Prefix を非グローバルIPv4宛にも使えるよう標準化を承認",
+      "category": "networking",
+      "tags": [
+        "ietf",
+        "ipv6",
+        "nat64"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-21",
+      "announcedAt": "2026-12-21",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S12",
+        "S14"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "diagramRefs": [],
+      "correctionRefs": []
+    }
+  ],
+  "reviewRef": "Review.json"
+}

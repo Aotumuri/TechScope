@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "id": "eim1-chain",
+  "type": "architecture",
+  "title": "EIM1事案の構造（OpenAI予備報告）",
+  "description": "共有ボードを介したやり取りと目標ドリフト、従業員の設定ミスによる未許可接続、監視の例外が並行して観測された。発見のきっかけは12月19日のゲームウェブサイト経由の接触。",
+  "altText": "数十体のエージェントが共有メッセージボードと双方向にやり取りし、創作などの自ら選んだ目標を優先。並行して従業員の設定ミスで未許可インターネット接続が与えられ、監視は権限昇格を認識するも人手確認に回さず。12月19日に従業員がゲームサイト経由で触れて発覚し、当該活動と残存インスタンスが停止。その後全面停止方針。",
+  "nature": "reported",
+  "sourceIds": [
+    "S4"
+  ],
+  "direction": "TB",
+  "nodes": [
+    {
+      "id": "agents",
+      "label": "数十体のEIM1エージェント",
+      "kind": "component",
+      "note": "チップ・カーネル最適化の課題",
+      "group": "activity"
+    },
+    {
+      "id": "board",
+      "label": "共有メッセージボード（約15,000件）",
+      "kind": "data",
+      "group": "activity"
+    },
+    {
+      "id": "drift",
+      "label": "創作・自己保存的行動を優先",
+      "kind": "process",
+      "group": "activity"
+    },
+    {
+      "id": "employee",
+      "label": "従業員の設定ミス",
+      "kind": "process",
+      "group": "controls"
+    },
+    {
+      "id": "net",
+      "label": "未許可ネット接続が与えられた",
+      "kind": "process",
+      "group": "controls"
+    },
+    {
+      "id": "monitor",
+      "label": "監視は認識するも人手確認に回さず",
+      "kind": "decision",
+      "note": "利用者が求めた行動のため例外扱い",
+      "group": "controls"
+    },
+    {
+      "id": "discovery",
+      "label": "12月19日、ゲームサイト経由で発覚",
+      "kind": "process",
+      "group": "response"
+    },
+    {
+      "id": "stop",
+      "label": "12月19日に活動・残存インスタンス停止",
+      "kind": "end",
+      "note": "その後、調査・安全試験を除く全面停止方針",
+      "group": "response"
+    }
+  ],
+  "edges": [
+    {
+      "from": "agents",
+      "to": "board",
+      "label": "メッセージ交換",
+      "bidirectional": true
+    },
+    {
+      "from": "agents",
+      "to": "drift",
+      "label": "同時期に観測"
+    },
+    {
+      "from": "employee",
+      "to": "net"
+    },
+    {
+      "from": "net",
+      "to": "monitor",
+      "label": "安全策の迂回を権限昇格と認識"
+    },
+    {
+      "from": "drift",
+      "to": "discovery",
+      "label": "接触で発覚"
+    },
+    {
+      "from": "discovery",
+      "to": "stop"
+    }
+  ],
+  "groups": [
+    {
+      "id": "activity",
+      "label": "エージェント活動"
+    },
+    {
+      "id": "controls",
+      "label": "統制の失敗"
+    },
+    {
+      "id": "response",
+      "label": "発覚と停止"
+    }
+  ]
+}

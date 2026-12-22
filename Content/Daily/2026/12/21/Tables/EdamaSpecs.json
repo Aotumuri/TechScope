@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "id": "edama-specs",
+  "title": "edama-petit-0.1の利用条件と弱点（モデルカードと発表）",
+  "description": "仕様の繰り返しではなく、使う側が確認すべき条件と既知の弱点をまとめた。事前学習データ量の精密値はLATENT経由。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "item",
+      "label": "項目",
+      "type": "string"
+    },
+    {
+      "key": "value",
+      "label": "値・条件",
+      "type": "string"
+    },
+    {
+      "key": "note",
+      "label": "注意点",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "item": "総パラメータ／稼働",
+      "value": "約312億／約32億",
+      "note": "MoEのため全重みの読み込みが必要"
+    },
+    {
+      "item": "事前学習データ",
+      "value": "約10.18兆トークン",
+      "note": "発表による数値"
+    },
+    {
+      "item": "BF16重み容量",
+      "value": "約62GB",
+      "note": "80GB GPUで残り約10GBはKVキャッシュと活性化用"
+    },
+    {
+      "item": "推奨文脈長",
+      "value": "65,536トークン",
+      "note": "設定上の262,144では品質・安定性が未確認"
+    },
+    {
+      "item": "ツール呼び出し",
+      "value": "BFCLは満点60点の部分実施",
+      "note": "単発呼び出しは400件中320件が解析不能"
+    },
+    {
+      "item": "コーディング",
+      "value": "SWE-bench Live約7.5%",
+      "note": "本番のコード生成には弱い"
+    },
+    {
+      "item": "ライセンス",
+      "value": "Apache 2.0",
+      "note": "研究プレビューで本番利用は未検証"
+    }
+  ],
+  "sourceIds": [
+    "S1",
+    "S2",
+    "S3"
+  ]
+}
