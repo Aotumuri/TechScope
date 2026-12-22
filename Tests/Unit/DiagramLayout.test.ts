@@ -53,6 +53,16 @@ function ExpectReadable(layout: GraphLayout): void {
   });
 }
 
+/** No label background hides a line other than its own. */
+function ExpectLinesUncovered(layout: GraphLayout): void {
+  layout.edges.forEach((e, i) => {
+    const l = e.labelBox;
+    if (!l) return;
+    const hidden = layout.edges.filter((other, k) => k !== i && other.d !== e.d && Sample(other.d).some(([x, y]) => x > l.rx + 1 && x < l.rx + l.rw - 1 && y > l.ry + 1 && y < l.ry + l.rh - 1));
+    expect(hidden.map((other) => `${e.from}->${e.to} hides ${other.from}->${other.to}`)).toEqual([]);
+  });
+}
+
 describe("architecture layout", () => {
   for (const [name, layout] of [
     ["wide", LayoutArchitecture(spec)],
@@ -127,6 +137,7 @@ describe("architecture layout on generated graphs", () => {
           expect(others.filter((n) => points.some(([x, y]) => x > n.x + 1 && x < n.x + n.w - 1 && y > n.y + 1 && y < n.y + n.h - 1))).toEqual([]);
         }
         ExpectReadable(layout);
+        ExpectLinesUncovered(layout);
       }
     }
   });

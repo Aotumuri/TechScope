@@ -515,10 +515,12 @@ function FitLabel(label: string, route: Point[], routes: Point[][], obstacles: R
   const { lines, rw, rh } = SizeLabel(label);
   let best: Rect = { x: 0, y: 0, w: rw, h: rh };
   let bestScore = Infinity;
+  /** True when a label background there would hide an unrelated line. */
+  const hidesLine = (box: Rect): boolean => routes.some((r) => r !== route && r.some((p, k) => k > 0 && CrossesRect(r[k - 1] as Point, p, box)));
+  const collides = (box: Rect): boolean => obstacles.some((o) => Overlaps(box, o)) || hidesLine(box);
   if (preferred) {
     const box = { x: preferred[0], y: preferred[1], w: rw, h: rh };
-    const blocked = obstacles.some((o) => Overlaps(box, o)) || routes.some((r) => r !== route && r.some((p, k) => k > 0 && CrossesRect(r[k - 1] as Point, p, box)));
-    if (!blocked && box.x >= 0) {
+    if (!collides(box) && box.x >= 0) {
       best = box;
       bestScore = -1;
     }
@@ -547,7 +549,7 @@ function FitLabel(label: string, route: Point[], routes: Point[][], obstacles: R
         const lineHits = routes.filter((r) => r !== route && r.some((p, k) => k > 0 && CrossesRect(r[k - 1] as Point, p, near))).length;
         const outside = Math.max(0, -sx) + Math.max(0, sx + rw - width);
         // Short segments cannot visibly own a label.
-        const score = hits * 1000 + lineHits * 200 + outside * 8 + (length < 24 ? 60 : 0) + Math.abs(t - 0.5) * 20 + mode * 3;
+        const score = (hits + (hidesLine(box) ? 1 : 0)) * 1000 + lineHits * 200 + outside * 8 + (length < 24 ? 60 : 0) + Math.abs(t - 0.5) * 20 + mode * 3;
         if (score < bestScore) {
           bestScore = score;
           best = box;
@@ -556,7 +558,6 @@ function FitLabel(label: string, route: Point[], routes: Point[][], obstacles: R
     }
   }
   // Crowded routes: move away from the middle of the route until the label covers nothing.
-  const collides = (box: Rect): boolean => obstacles.some((o) => Overlaps(box, o));
   if (collides(best)) {
     const [mx, my] = route[Math.floor(route.length / 2)] as Point;
     const [px, py] = route[Math.floor(route.length / 2) - 1] as Point;
