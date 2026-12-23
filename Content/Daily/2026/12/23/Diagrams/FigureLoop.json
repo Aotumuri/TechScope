@@ -1,0 +1,68 @@
+{
+ "altText": "ロボット群Aと群Bが並行して皿洗いを行い、5分ごとに成功と失敗を集約し、中央でモデルを微調整し、更新した方策を各群へ配って繰り返す。",
+ "description": "400台を群に分けて異なる学習方法を並行に試し、経験を集めてモデルを微調整し、更新した方策を各群へ戻す周期。成果の数値は公表されていない。",
+ "direction": "TB",
+ "edges": [
+  {
+   "from": "groupa",
+   "to": "upload"
+  },
+  {
+   "from": "groupb",
+   "to": "upload"
+  },
+  {
+   "from": "upload",
+   "to": "train"
+  },
+  {
+   "from": "train",
+   "to": "deploy"
+  },
+  {
+   "from": "deploy",
+   "label": "繰り返す",
+   "to": "groupa"
+  },
+  {
+   "from": "deploy",
+   "label": "繰り返す",
+   "to": "groupb"
+  }
+ ],
+ "id": "figure-loop-cycle",
+ "nature": "reported",
+ "nodes": [
+  {
+   "id": "groupa",
+   "kind": "start",
+   "label": "群A: 学習方法1で皿洗い"
+  },
+  {
+   "id": "groupb",
+   "kind": "start",
+   "label": "群B: 学習方法2で皿洗い"
+  },
+  {
+   "id": "upload",
+   "kind": "process",
+   "label": "5分ごとに成功・失敗を集約"
+  },
+  {
+   "id": "train",
+   "kind": "process",
+   "label": "最大級モデルを微調整"
+  },
+  {
+   "id": "deploy",
+   "kind": "process",
+   "label": "更新した方策を各群へ配布"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S6"
+ ],
+ "title": "The Loopの5分周期（Figure発表）",
+ "type": "flowchart"
+}

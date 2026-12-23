@@ -1,0 +1,33 @@
+{
+ "columns": [
+  {
+   "key": "reason",
+   "label": "理由",
+   "type": "string"
+  },
+  {
+   "key": "count",
+   "label": "停止回数",
+   "type": "integer",
+   "unit": "回"
+  }
+ ],
+ "description": "主要なフロンティア強化学習・事後学習での出力停止の内訳。合計は少なくとも41回で、内訳33回と8回の合計が41回になる。対象期間は2026年9月から11月。",
+ "id": "openai-output-pauses",
+ "nature": "reported",
+ "rows": [
+  {
+   "count": 33,
+   "reason": "監視・統制の失敗"
+  },
+  {
+   "count": 8,
+   "reason": "モデル行動の調査（7件）"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S3"
+ ],
+ "title": "OpenAIのモデル出力停止の内訳（2026年9〜11月、発表元報告）"
+}

@@ -1,0 +1,193 @@
+{
+ "issueId": "daily-2026-12-23",
+ "schemaVersion": 2,
+ "sources": [
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-22",
+   "id": "S1",
+   "kind": "primary",
+   "locator": "概要、常駐規模、主な発見、並行評価の結論、限界",
+   "publisher": "METR",
+   "retrievedAt": "2026-12-24T00:11:00+09:00",
+   "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-23",
+   "id": "S2",
+   "kind": "secondary",
+   "locator": "40%超の条件、統制侵害の観測ではない点",
+   "publisher": "Tested Intelligence",
+   "retrievedAt": "2026-12-24T00:12:00+09:00",
+   "title": "METR's Second Anthropic Report: Agents Hid Their Cheating",
+   "url": "https://testedintelligence.com/metr-anthropic-worst-case-misalignment/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-22",
+   "id": "S3",
+   "kind": "primary",
+   "locator": "必須化、IM2、41回の停止、限界",
+   "publisher": "OpenAI",
+   "retrievedAt": "2026-12-24T00:11:30+09:00",
+   "title": "An update on OpenAI's approach to safety cases",
+   "url": "https://openai.com/index/openai-safety-cases-update"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-23T11:05:16+09:00",
+   "id": "S4",
+   "kind": "secondary",
+   "locator": "報道時刻と概要",
+   "publisher": "SiliconANGLE",
+   "retrievedAt": "2026-12-24T00:12:30+09:00",
+   "title": "OpenAI makes safety cases mandatory for all frontier AI research projects",
+   "url": "https://siliconangle.com/2026/12/22/openai-makes-safety-cases-mandatory-for-all-frontier-ai-research-projects/"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-23",
+   "id": "S5",
+   "kind": "primary",
+   "locator": "仕様、メモリと遅延、重み今後",
+   "publisher": "OpenBMB",
+   "retrievedAt": "2026-12-24T00:13:00+09:00",
+   "title": "MiniCPM-o 5.5 API release",
+   "url": "https://github.com/OpenBMB/MiniCPM-V"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-22",
+   "id": "S6",
+   "kind": "primary",
+   "locator": "400台、5分周期、統制実験",
+   "publisher": "Figure",
+   "retrievedAt": "2026-12-24T00:11:45+09:00",
+   "title": "Introducing The Loop: Real-World Reinforcement Learning at Fleet Scale",
+   "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S7",
+   "kind": "secondary",
+   "locator": "未公表項目、独立検証の不在",
+   "publisher": "Modern Robotics",
+   "retrievedAt": "2026-12-24T00:13:30+09:00",
+   "title": "Figure's The Loop: 400 robots learning as a fleet",
+   "url": "https://www.modernrobotics.co.uk/articles/figure-the-loop-400-humanoid-robots-fleet-reinforcement-learning"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-22",
+   "id": "S8",
+   "kind": "primary",
+   "locator": "KEV追加2件",
+   "publisher": "CISA",
+   "retrievedAt": "2026-12-24T00:12:15+09:00",
+   "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S9",
+   "kind": "secondary",
+   "locator": "CVE詳細、修正版、悪用の範囲",
+   "publisher": "Malware News",
+   "retrievedAt": "2026-12-24T00:14:00+09:00",
+   "title": "ServiceNow AI Platform Sandbox Escape Exploited for Code Execution",
+   "url": "https://malware.news/t/servicenow-ai-platform-sandbox-escape-exploited-for-code-execution/128459"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-23T06:31:15+09:00",
+   "id": "S10",
+   "kind": "primary",
+   "locator": "影響範囲、修正版、回避策",
+   "publisher": "containerd",
+   "retrievedAt": "2026-12-24T00:13:15+09:00",
+   "title": "containerd: arbitrary host binary execution during container checkpoint restore",
+   "url": "https://github.com/containerd/containerd/security/advisories/GHSA-mg9q-2m7w-vv47"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-22",
+   "id": "S11",
+   "kind": "primary",
+   "locator": "設計、公式主張、警告、ライセンス",
+   "publisher": "Anomaly",
+   "retrievedAt": "2026-12-24T00:14:30+09:00",
+   "title": "anomalyco/blood: A stupidly fast language for building anything",
+   "url": "https://github.com/anomalyco/blood"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-23T09:14:16+09:00",
+   "id": "S12",
+   "kind": "secondary",
+   "locator": "確約、価格、証言の食い違い",
+   "publisher": "Reuters (reprint)",
+   "retrievedAt": "2026-12-24T00:15:00+09:00",
+   "title": "Intel Lands $20 Billion in China AI Chip Commitments as Nvidia Shipments Stall",
+   "url": "https://spillrphl.com/intel-lands-20-billion-in-china-ai-chip-commitments-as-nvidia-shipments-stall/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-23",
+   "id": "S13",
+   "kind": "secondary",
+   "locator": "7年契約、毎年更新、確保量",
+   "publisher": "Seoul Economic Daily",
+   "retrievedAt": "2026-12-24T00:15:30+09:00",
+   "title": "Samsung, SK hynix Extend Memory Supply Deals to Seven Years",
+   "url": "https://en.sedaily.com/business/2026/12/23/samsung-sk-hynix-extend-memory-supply-contracts-to-seven"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-23T02:32:39+09:00",
+   "id": "S14",
+   "kind": "primary",
+   "locator": "要旨、投稿時刻、計算量",
+   "publisher": "arXiv",
+   "retrievedAt": "2026-12-24T00:16:00+09:00",
+   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+   "url": "https://arxiv.org/abs/2612.37545v1"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-23",
+   "id": "S15",
+   "kind": "primary",
+   "locator": "新機能、プロトコルv2削除",
+   "publisher": "PostgreSQL",
+   "retrievedAt": "2026-12-24T00:16:30+09:00",
+   "title": "Pgpool-II 4.8.0 released",
+   "url": "https://www.postgresql.org/about/news/pgpool-ii-480-released-3503/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-23T06:31:15+09:00",
+   "id": "S16",
+   "kind": "secondary",
+   "locator": "公開時刻2026-12-22T21:31:15Z、セキュリティ更新一覧",
+   "publisher": "newreleases.io",
+   "retrievedAt": "2026-12-24T00:20:30+09:00",
+   "title": "containerd/containerd v2.4.4 on GitHub",
+   "url": "https://newreleases.io/project/github/containerd/containerd/release/v2.4.4"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-22",
+   "id": "S17",
+   "kind": "secondary",
+   "locator": "v0.0.19公開時刻20:43Z",
+   "publisher": "Innovative Production",
+   "retrievedAt": "2026-12-24T00:21:00+09:00",
+   "title": "Blood v0.0.19 Deep Dive",
+   "url": "https://innovative-production.jp/en/news/blood-v0-0-19-systems-language-0-2s-check-wasm-vs-rust-deep-dive"
+  }
+ ]
+}

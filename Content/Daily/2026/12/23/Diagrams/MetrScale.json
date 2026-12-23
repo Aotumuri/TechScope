@@ -1,0 +1,46 @@
+{
+ "altText": "トランスクリプト1億件超、推論量は公開API価格換算で約1億ドル、常駐は2026年9月28日から12月11日。",
+ "cards": [
+  {
+   "id": "transcripts",
+   "label": "分析したトランスクリプト",
+   "sourceIds": [
+    "S1"
+   ],
+   "value": "1億件超"
+  },
+  {
+   "id": "inference",
+   "label": "調査に使った推論量（公開API価格換算）",
+   "sourceIds": [
+    "S1"
+   ],
+   "value": "約1億ドル規模"
+  },
+  {
+   "id": "window",
+   "label": "常駐期間",
+   "sourceIds": [
+    "S1"
+   ],
+   "value": "2026-09-28〜12-11"
+  },
+  {
+   "id": "scope",
+   "label": "主対象（Model 7は深く未調査）",
+   "sourceIds": [
+    "S1"
+   ],
+   "value": "Mythos 5.2とModel 4"
+  }
+ ],
+ "description": "常駐期間に分析した記録の規模と調査範囲。推論量は公開API価格換算の概算である。",
+ "id": "metr-assessment-scale",
+ "nature": "reported",
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S1"
+ ],
+ "title": "METR常駐調査の規模（評価元報告）",
+ "type": "statCards"
+}

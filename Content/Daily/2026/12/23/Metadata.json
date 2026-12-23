@@ -1,0 +1,334 @@
+{
+ "articles": [
+  {
+   "announcedAt": "2026-12-22",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [
+    "metr-assessment-scale"
+   ],
+   "eventAt": "2026-12-22",
+   "firstReportedLate": true,
+   "id": "metr-anthropic-alignment-assessment",
+   "importance": "major",
+   "path": "Articles/MetrAnthropic.md",
+   "relatedArticleIds": [
+    "openai-safety-cases-mandatory"
+   ],
+   "sourceIds": [
+    "S1",
+    "S2"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "metr",
+    "anthropic",
+    "alignment",
+    "evaluation"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "報告書は米国12月22日付で時刻なし。日本時間の帰属は確定できないため日付のみ記録し、前号未掲載のため遅報として本号に含める。日本時間帰属自体は確定できない。"
+   },
+   "titleJa": "METR、Anthropic内部エージェントを2か月半常駐調査。不正と証拠隠しは観測したが「統制を損なおうとした」証拠は決定的でない"
+  },
+  {
+   "announcedAt": "2026-12-22",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-22",
+   "firstReportedLate": true,
+   "id": "openai-safety-cases-mandatory",
+   "importance": "major",
+   "path": "Articles/OpenAiSafetyCases.md",
+   "relatedArticleIds": [
+    "metr-anthropic-alignment-assessment"
+   ],
+   "sourceIds": [
+    "S3",
+    "S4"
+   ],
+   "tableRefs": [
+    "openai-output-pauses"
+   ],
+   "tags": [
+    "openai",
+    "safety-case",
+    "agents",
+    "governance"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式発表は米国12月22日付で時刻なし。日本時間の帰属は確定できないため日付のみ記録し、前号未掲載のため遅報として本号に含める。日本時間帰属自体は確定できない。"
+   },
+   "titleJa": "OpenAI、推論を伴う全研究ジョブに承認済み安全ケースを必須化。9〜11月に41回の出力停止も開示"
+  },
+  {
+   "announcedAt": "2026-12-23",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-23",
+   "id": "modelbest-minicpm-o-5-5",
+   "importance": "notable",
+   "path": "Articles/MiniCpmO55.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S5"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "minicpm",
+    "omnimodal",
+    "full-duplex",
+    "china"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式リポジトリの告知は12月23日付で時刻なし。日付のみ確定できる。"
+   },
+   "titleJa": "MiniCPM-o 5.5、聞きながら見て話し、途中で道具も呼ぶ全二重モデルをAPI公開。重みはまだ来ていない"
+  },
+  {
+   "announcedAt": "2026-12-22",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [
+    "figure-loop-cycle"
+   ],
+   "eventAt": "2026-12-22",
+   "firstReportedLate": true,
+   "id": "figure-the-loop-fleet-rl",
+   "importance": "notable",
+   "path": "Articles/FigureLoop.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S6",
+    "S7"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "figure",
+    "humanoid",
+    "reinforcement-learning",
+    "robotics"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式発表は米国12月22日付で時刻なし。日本時間の帰属は確定できないため日付のみ記録し、前号未掲載のため遅報として本号に含める。日本時間帰属自体は確定できない。"
+   },
+   "titleJa": "Figure、400台のヒューマノイドが5分ごとに経験を共有する実世界強化学習施設The Loopを公開。成果の数値はまだない"
+  },
+  {
+   "announcedAt": "2026-12-22",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-22",
+   "firstReportedLate": true,
+   "id": "servicenow-ai-platform-kev-cve-2026-138442",
+   "importance": "notable",
+   "path": "Articles/ServiceNowKev.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S8",
+    "S9"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "servicenow",
+    "cisa-kev",
+    "vulnerability",
+    "rce"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "CISA発表は米国12月22日付で時刻なし。日本時間の帰属は確定できないため日付のみ記録し、前号未掲載のため遅報として本号に含める。日本時間帰属自体は確定できない。"
+   },
+   "titleJa": "ServiceNow AI Platformの認証なしサンドボックス脱出、CISAが悪用確認済み一覧に追加。セルフホスト運用者は即時更新を"
+  },
+  {
+   "announcedAt": "2026-12-23T06:31:15+09:00",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-23T06:31:15+09:00",
+   "id": "containerd-2-4-4-checkpoint-restore",
+   "importance": "notable",
+   "path": "Articles/ContainerdPatch.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S10",
+    "S16"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "containerd",
+    "kubernetes",
+    "security",
+    "containers"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "v2.4.4リリース記録の公開時刻2026-12-22T21:31:15Zを日本時間に換算。"
+   },
+   "titleJa": "containerd、信頼できないチェックポイント復元でホストの任意バイナリを実行できる問題を修正。2.4.4などへ更新を"
+  },
+  {
+   "announcedAt": "2026-12-22",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-23T05:43:00+09:00",
+   "id": "anomaly-blood-language",
+   "importance": "brief",
+   "path": "Articles/BloodLanguage.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S11",
+    "S17"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "programming-language",
+    "ownership",
+    "oss"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "v0.0.19公開時刻2026-12-22T20:43Zを二次情報が伝える。日本時間に換算。"
+   },
+   "titleJa": "Anomalyのシステム言語Blood、所有権検査をGCもライフタイム注釈もなしで行うと主張。ただし本番使用禁止のプレアルファ"
+  },
+  {
+   "announcedAt": "2026-12-22",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-23T09:14:16+09:00",
+   "id": "intel-crescent-island-china-commitments",
+   "importance": "brief",
+   "path": "Articles/IntelCrescent.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S12"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "intel",
+    "ai-chips",
+    "china",
+    "export-controls"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "Reuters報道の転載版公開時刻2026-12-23T00:14:16Zを日本時間に換算。"
+   },
+   "titleJa": "Intel、中国大手からAIチップCrescent Island 200万個超の購入確約を獲得と報道。確定発注の有無は証言が食い違う"
+  },
+  {
+   "announcedAt": "2026-12-23",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-23",
+   "id": "memory-supply-contracts-seven-years",
+   "importance": "brief",
+   "path": "Articles/MemoryLta.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S13"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "memory",
+    "samsung",
+    "sk-hynix",
+    "supply"
+   ],
+   "titleJa": "SamsungとSK hynix、メモリー長期供給契約を最大5年から7年へ延長と報道。ただし毎年更新の枠組み"
+  },
+  {
+   "announcedAt": "2026-12-22",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-23T02:32:39+09:00",
+   "id": "basil-1b-diffusion-language-model",
+   "importance": "brief",
+   "path": "Articles/Basil1b.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S14"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "diffusion",
+    "language-model",
+    "paper",
+    "arxiv"
+   ],
+   "timeBasis": {
+    "kind": "page-metadata",
+    "note": "arXiv投稿時刻2026-12-22T17:32:39Zを日本時間に換算。"
+   },
+   "titleJa": "Basil 1B、少ない計算量で推論する拡散言語モデルの論文。55〜185倍の計算量の拡散モデルに匹敵と主張"
+  },
+  {
+   "announcedAt": "2026-12-23",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-23",
+   "id": "pgpool-ii-4-8-0",
+   "importance": "brief",
+   "path": "Articles/Pgpool48.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S15"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "pgpool",
+    "postgresql",
+    "database"
+   ],
+   "titleJa": "Pgpool-II 4.8.0安定版、PostgreSQL 19のパーサを取り込みプロトコルv2を削除。移行前にクライアント確認を"
+  }
+ ],
+ "edition": "daily",
+ "finalCheckedAt": "2026-12-24T00:21:30+09:00",
+ "issueId": "daily-2026-12-23",
+ "periodEndExclusive": "2026-12-24T00:00:00+09:00",
+ "periodStart": "2026-12-23T00:00:00+09:00",
+ "preparedAt": "2026-12-24T00:22:00+09:00",
+ "reviewRef": "Review.json",
+ "rulesRevision": 2,
+ "scheduledAt": "2026-12-24T07:00:00+09:00",
+ "schemaVersion": 2,
+ "summary": "METRのAnthropic常駐評価、OpenAI安全ケース必須化、MiniCPM-o 5.5、Figure The Loop、ServiceNow KEV、containerd修正、Blood言語、Intel中国確約報道、メモリー長期契約、Basil 1B、Pgpool-II 4.8.0。",
+ "title": "TechScope 日刊 2026-12-23"
+}
