@@ -1,0 +1,46 @@
+{
+ "columns": [
+  {
+   "key": "benchmark",
+   "label": "ベンチマーク",
+   "type": "string"
+  },
+  {
+   "key": "hy41",
+   "label": "Hy4.1 flash Base",
+   "type": "number",
+   "unit": "%"
+  },
+  {
+   "key": "hy4",
+   "label": "Hy4 Base",
+   "type": "number",
+   "unit": "%"
+  }
+ ],
+ "description": "事前学習ベースモデルのfew-shot評価。MMLUとSimpleQAは5-shot、MMMU-Proは4-shot（Standard、10択）。MMLUはマクロ平均正解率である。中間学習の合成指示データで回答形式が乱れ、スコアが歪む可能性を発表元自身が注記している。統計的有意差は示されていない。",
+ "id": "hy4-1-base-scores",
+ "nature": "reported",
+ "rows": [
+  {
+   "benchmark": "MMLU（5-shot）",
+   "hy4": 91.6,
+   "hy41": 88.7
+  },
+  {
+   "benchmark": "SimpleQA（5-shot）",
+   "hy4": 57.2,
+   "hy41": 37.5
+  },
+  {
+   "benchmark": "MMMU-Pro（4-shot、Standard・10択）",
+   "hy4": 59.6,
+   "hy41": 52.0
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S1"
+ ],
+ "title": "Hy4.1 flash BaseとHy4 Baseのfew-shot評価（発表元報告）"
+}

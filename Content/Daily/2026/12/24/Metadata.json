@@ -1,0 +1,354 @@
+{
+ "articles": [
+  {
+   "announcedAt": "2026-12-24",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-24",
+   "id": "tencent-hy4-1-flash-open-weights",
+   "importance": "major",
+   "path": "Articles/Hy41Flash.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S1",
+    "S17",
+    "S18"
+   ],
+   "tableRefs": [
+    "hy4-1-base-scores"
+   ],
+   "tags": [
+    "tencent",
+    "hy",
+    "moe",
+    "open-weights"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "モデルカードに公開日時の記載がなく、2026年12月24日公開は二次報道に基づく。"
+   },
+   "titleJa": "Tencent Hy4.1 flash、総220B・活性約12Bの画像入力モデルを重み公開。コンピュータ操作は伸びたが素の知識評価は旗艦に劣る"
+  },
+  {
+   "announcedAt": "2026-12-24",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [
+    "rust-optimize-granularity"
+   ],
+   "eventAt": "2026-12-24",
+   "id": "rust-1-101-0-per-function-optimize",
+   "importance": "major",
+   "path": "Articles/Rust1101.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S2"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "rust",
+    "cargo",
+    "compiler"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式ブログは2026年12月24日付で時刻の記載がない。"
+   },
+   "titleJa": "Rust 1.101.0、最適化を関数ごとに指定できるようになった。Cargoは成果物から絶対パスを消せる"
+  },
+  {
+   "announcedAt": "2026-12-24T15:00:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-24T15:00:00+09:00",
+   "id": "movable-type-cve-2026-139968-exploited",
+   "importance": "major",
+   "path": "Articles/MovableType.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S3",
+    "S4"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "movable-type",
+    "cve",
+    "rce",
+    "cms"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "開発元告知の2026年12月24日15時追記で攻撃観測が公表された。"
+   },
+   "titleJa": "Movable Typeの認証なしコード実行CVE-2026-139968にも攻撃を観測。5.1以降すべてが対象で即時更新を"
+  },
+  {
+   "announcedAt": "2026-12-24",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [
+    "japan-growth-investment"
+   ],
+   "eventAt": "2026-12-24",
+   "id": "japan-growth-strategy-semiconductor-39-4t",
+   "importance": "notable",
+   "path": "Articles/GrowthStrategy.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S5",
+    "S6",
+    "S19"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "japan",
+    "semiconductor",
+    "policy",
+    "investment"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "合同会議と取りまとめは2026年12月24日の報道による。政府公式資料は特定できていない。"
+   },
+   "titleJa": "日本成長戦略実行計画、半導体に5年で官民39.4兆円を見込む。ただし政府が確約した額ではない"
+  },
+  {
+   "announcedAt": "2026-12-24T06:22:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-24T06:22:00+09:00",
+   "id": "forgejo-cve-2026-159194-actions-secrets",
+   "importance": "notable",
+   "path": "Articles/Forgejo.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S7",
+    "S20"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "forgejo",
+    "ci",
+    "cve",
+    "supply-chain"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "修正版17.0.5の公開時刻2026年12月23日21時22分UTCを伝える二次報道を日本時間に換算。"
+   },
+   "titleJa": "Forgejo、pull_request_targetを攻撃者の内容で実行させシークレットを奪える欠陥。実際に悪用され修正版が公開"
+  },
+  {
+   "announcedAt": "2026-12-24T01:00:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-24T01:00:00+09:00",
+   "id": "windows-smb-aes-gmac-nonce-reuse",
+   "importance": "notable",
+   "path": "Articles/SmbSigning.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S8"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "windows",
+    "smb",
+    "cve",
+    "networking"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "MSRCアドバイザリの公表時刻2026-12-23T08:00:00-08:00を日本時間に換算。"
+   },
+   "titleJa": "Windows SMB署名のnonce再利用で署名を偽造できる欠陥、修正版はまだない。緩和策は3択でRDMA環境は要注意"
+  },
+  {
+   "announcedAt": "2026-12-24",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-24",
+   "id": "futhark-1-0-gpu-compilation",
+   "importance": "notable",
+   "path": "Articles/Futhark10.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S9"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "futhark",
+    "programming-language",
+    "gpu",
+    "compiler"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式ブログは2026年12月24日付で時刻の記載がない。"
+   },
+   "titleJa": "Futhark 1.0、約10年を経て「型検査を通る全プログラムを原理上GPUへコンパイルできる」到達条件を満たした"
+  },
+  {
+   "announcedAt": "2026-12-24",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-24",
+   "id": "renesas-atom-humanoid-semiconductor-mou",
+   "importance": "notable",
+   "path": "Articles/RenesasAtom.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S10",
+    "S11"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "renesas",
+    "humanoid",
+    "semiconductor",
+    "robotics"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "プレスリリースは2026年12月24日付で時刻の記載がない。"
+   },
+   "titleJa": "ルネサスとアトム、ヒューマノイド向け半導体開発と半導体工場での活用で基本合意。ただし型番も数量も未公表"
+  },
+  {
+   "announcedAt": "2026-12-24",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-24",
+   "id": "pangram-4-2-ai-text-detection",
+   "importance": "brief",
+   "path": "Articles/Pangram42.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S12"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "pangram",
+    "ai-detection",
+    "evaluation"
+   ],
+   "titleJa": "Pangram 4.2、AI生成文の見逃し率が下がったと主張。ただし法律意見書では23%を見逃す"
+  },
+  {
+   "announcedAt": "2026-12-24T02:56:44+09:00",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-24T02:56:44+09:00",
+   "id": "dusa-cxl-ssd-file-system",
+   "importance": "brief",
+   "originalTitle": "Dusa: A Residency-Driven File System for CXL-SSDs",
+   "path": "Articles/Dusa.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S13"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "cxl",
+    "file-system",
+    "os",
+    "paper"
+   ],
+   "timeBasis": {
+    "kind": "page-metadata",
+    "note": "arXiv投稿時刻2026-12-23T17:56:44Zを日本時間に換算。"
+   },
+   "titleJa": "Dusa、CXL-SSD向けに「逐次性ではなく常駐性」で書き込み配置を決めるファイルシステムを提案"
+  },
+  {
+   "announcedAt": "2026-12-24",
+   "category": "networking",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-24",
+   "id": "draft-hong-ipsecme-aria-esp",
+   "importance": "brief",
+   "originalTitle": "The Use of the ARIA Cipher Algorithm in IPsec ESP",
+   "path": "Articles/AriaEsp.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S14"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "ipsec",
+    "aria",
+    "ietf",
+    "cryptography"
+   ],
+   "titleJa": "IPsec ESPでブロック暗号ARIAを使う個人提出ドラフトが公開。変換IDは未割当で相互運用はまだ成立しない"
+  },
+  {
+   "announcedAt": "2026-12-23",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-24",
+   "id": "us-china-trade-truce-extension-2027",
+   "importance": "brief",
+   "path": "Articles/UsChinaTruce.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S15",
+    "S16"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "us-china",
+    "trade",
+    "export-controls",
+    "rare-earth"
+   ],
+   "titleJa": "米中、貿易休戦を2027年7月10日まで6か月延長。ただし半導体輸出規制の立法は別に進む"
+  }
+ ],
+ "edition": "daily",
+ "finalCheckedAt": "2026-12-25T00:24:00+09:00",
+ "issueId": "daily-2026-12-24",
+ "periodEndExclusive": "2026-12-25T00:00:00+09:00",
+ "periodStart": "2026-12-24T00:00:00+09:00",
+ "preparedAt": "2026-12-25T00:26:00+09:00",
+ "reviewRef": "Review.json",
+ "rulesRevision": 2,
+ "scheduledAt": "2026-12-25T07:00:00+09:00",
+ "schemaVersion": 2,
+ "summary": "Tencent Hy4.1 flash、Rust 1.101.0、Movable Type悪用観測、日本成長戦略実行計画、ForgejoとSMBの脆弱性、Futhark 1.0、ルネサスとアトムのMOU、Pangram 4.2、Dusa、ARIA ESPドラフト、米中休戦延長。",
+ "title": "TechScope 日刊 2026-12-24"
+}

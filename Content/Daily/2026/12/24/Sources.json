@@ -1,0 +1,226 @@
+{
+ "issueId": "daily-2026-12-24",
+ "schemaVersion": 2,
+ "sources": [
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": null,
+   "id": "S1",
+   "kind": "primary",
+   "locator": "仕様、ベース評価、OSWorld、ライセンス",
+   "publisher": "Tencent",
+   "retrievedAt": "2026-12-25T00:11:00+09:00",
+   "title": "tencent/Hy4.1-flash",
+   "url": "https://huggingface.co/tencent/Hy4.1-flash"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-24",
+   "id": "S2",
+   "kind": "primary",
+   "locator": "関数単位最適化、trim-paths、git CLI、SyncView",
+   "publisher": "Rust Project",
+   "retrievedAt": "2026-12-25T00:11:30+09:00",
+   "title": "Announcing Rust 1.101.0",
+   "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-24T15:00:00+09:00",
+   "id": "S3",
+   "kind": "primary",
+   "locator": "12月24日15時追記、影響範囲、緩和策",
+   "publisher": "シックス・アパート",
+   "retrievedAt": "2026-12-25T00:12:00+09:00",
+   "title": "Movable Type 9.3.3 / 9.0.13 / 8.8.9、Movable Type Premium 9.3.3 / 9.0.13 / 2.21 の提供を開始（セキュリティアップデート）",
+   "url": "https://www.sixapart.jp/movabletype/news/amp/2026/12/22-1100.html"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-24",
+   "id": "S4",
+   "kind": "secondary",
+   "locator": "CVSS、影響、悪用情報の追加",
+   "publisher": "JVN",
+   "retrievedAt": "2026-12-25T00:12:30+09:00",
+   "title": "JVN#87281170: Multiple vulnerabilities in Movable Type",
+   "url": "https://jvn.jp/en/jp/JVN87281170/"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-24",
+   "id": "S5",
+   "kind": "secondary",
+   "locator": "官民160兆円、政府38兆円、半導体39.4兆円、目標15兆円",
+   "publisher": "日本経済新聞",
+   "retrievedAt": "2026-12-25T00:13:00+09:00",
+   "title": "半導体に39.4兆円、17分野の官民投資5年計画　政府支出は2割",
+   "url": "https://www.nikkei.com/article/DGXZQOUA23C0D0T21C26A2000000/"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-24T20:38:00+09:00",
+   "id": "S6",
+   "kind": "secondary",
+   "locator": "合同会議、集中投資期間、閣議決定予定",
+   "publisher": "産経ニュース",
+   "retrievedAt": "2026-12-25T00:13:30+09:00",
+   "title": "成長戦略実行計画、政府支出は5年で38兆円",
+   "url": "https://www.sankei.com/article/20261224-K36O37X7AZJSXIVYH7WYH6ZX2E/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-24",
+   "id": "S7",
+   "kind": "primary",
+   "locator": "影響版、悪用、CVSS 9.9",
+   "publisher": "CVE Program",
+   "retrievedAt": "2026-12-25T00:14:00+09:00",
+   "title": "CVE Record: CVE-2026-159194",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-159194"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-24T01:00:00+09:00",
+   "id": "S8",
+   "kind": "primary",
+   "locator": "仕組み、影響、緩和策3択、RDMA注意",
+   "publisher": "Microsoft",
+   "retrievedAt": "2026-12-25T00:14:30+09:00",
+   "title": "SMB AES-GMAC Signing Nonce Reuse (CVE-2026-126983)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-24",
+   "id": "S9",
+   "kind": "primary",
+   "locator": "1.0到達条件、WebGPU制限、FutharkScript削除",
+   "publisher": "Futhark",
+   "retrievedAt": "2026-12-25T00:15:00+09:00",
+   "title": "Futhark 1.0 released",
+   "url": "https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-24",
+   "id": "S10",
+   "kind": "primary",
+   "locator": "MOU締結、協業3点",
+   "publisher": "アトム／ルネサス エレクトロニクス",
+   "retrievedAt": "2026-12-25T00:15:30+09:00",
+   "title": "アトムとルネサス、ヒューマノイドロボット向け半導体の開発および製造現場での活用に向けた協業に関する基本合意書を締結",
+   "url": "https://www.nikkei.com/article/DGXZRSP717133_U6A221C2000000/"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-24T17:30:00+09:00",
+   "id": "S11",
+   "kind": "secondary",
+   "locator": "工場活用、RZ/V2H評価、非排他",
+   "publisher": "MONOist",
+   "retrievedAt": "2026-12-25T00:16:00+09:00",
+   "title": "ルネサスがアトムとヒューマノイド向け半導体を開発へ、半導体工場での活用も",
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2612/24/news082.html"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S12",
+   "kind": "primary",
+   "locator": "見逃し率、誤検出率、件数、法律意見書の弱点",
+   "publisher": "Pangram Labs",
+   "retrievedAt": "2026-12-25T00:16:30+09:00",
+   "title": "Pangram 4.2 model card",
+   "url": "https://www.pangram.com/research/model-card/pangram-4-2"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-24T02:56:44+09:00",
+   "id": "S13",
+   "kind": "primary",
+   "locator": "要旨、評価値、投稿時刻",
+   "publisher": "arXiv",
+   "retrievedAt": "2026-12-25T00:17:00+09:00",
+   "title": "Dusa: A Residency-Driven File System for CXL-SSDs",
+   "url": "https://arxiv.org/abs/2612.39618v1"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S14",
+   "kind": "primary",
+   "locator": "3モード、完全性要件、IANA要請",
+   "publisher": "IETF",
+   "retrievedAt": "2026-12-25T00:17:30+09:00",
+   "title": "The Use of the ARIA Cipher Algorithm in IPsec ESP",
+   "url": "https://www.ietf.org/archive/id/draft-hong-ipsecme-aria-esp-00.html"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-23",
+   "id": "S15",
+   "kind": "secondary",
+   "locator": "延長合意、新期限、共同声明",
+   "publisher": "Reuters",
+   "retrievedAt": "2026-12-25T00:18:00+09:00",
+   "title": "US and China agree on 6-month extension of Busan trade pact",
+   "url": "https://www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-24",
+   "id": "S16",
+   "kind": "secondary",
+   "locator": "中国側確認、対抗措置検討",
+   "publisher": "The Straits Times",
+   "retrievedAt": "2026-12-25T00:18:30+09:00",
+   "title": "US and China agree on 6-month extension of Busan trade pact",
+   "url": "https://www.straitstimes.com/world/united-states/us-and-china-agree-on-6-month-extension-of-busan-trade-pact"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": null,
+   "id": "S17",
+   "kind": "primary",
+   "locator": "第10条の商用条件、内部利用の例外",
+   "publisher": "Tencent",
+   "retrievedAt": "2026-12-25T00:24:30+09:00",
+   "title": "Tencent Hy License, Version 1.0",
+   "url": "https://huggingface.co/tencent/Hy4-flash/blob/main/LICENSE"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-24",
+   "id": "S18",
+   "kind": "secondary",
+   "locator": "2026年12月24日公開",
+   "publisher": "Tested Intelligence",
+   "retrievedAt": "2026-12-25T00:24:40+09:00",
+   "title": "Tencent Open-Sources Hy4.1 Flash: 25% Faster, Same Price, and It Can Run Your Computer",
+   "url": "https://testedintelligence.com/tencent-hy41-flash-open-weights/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-24T18:14:12+09:00",
+   "id": "S19",
+   "kind": "secondary",
+   "locator": "政府支出27.2兆円の範囲",
+   "publisher": "時事通信（nippon.com転載）",
+   "retrievedAt": "2026-12-25T00:24:50+09:00",
+   "title": "官民投資、5年で160兆円＝17分野、政府支出27.2兆円―成長戦略実行計画",
+   "url": "https://www.nippon.com/ja/articles/print/59505"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-24",
+   "id": "S20",
+   "kind": "secondary",
+   "locator": "修正版公開時刻、Codeberg声明、緩和策",
+   "publisher": "Ostorlab",
+   "retrievedAt": "2026-12-25T00:25:00+09:00",
+   "title": "Forgejo Actions Flaw Exposes Secrets, Exploited (CVE-2026-159194)",
+   "url": "https://blog.ostorlab.co/forgejo-actions-flaw-secrets-cve-2026-159194.html"
+  }
+ ]
+}

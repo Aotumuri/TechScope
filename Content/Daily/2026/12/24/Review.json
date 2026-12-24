@@ -1,0 +1,105 @@
+{
+ "checks": [
+  {
+   "name": "fact-source",
+   "nameJa": "事実・出典",
+   "result": "pass"
+  },
+  {
+   "name": "technical-figures-licenses",
+   "nameJa": "技術・図表・ライセンス",
+   "result": "pass"
+  },
+  {
+   "name": "reader",
+   "nameJa": "読者",
+   "result": "pass"
+  }
+ ],
+ "decision": "pass",
+ "draftDigest": "sha256:3aaebdf607e290e5c17373237de8e3624d2c19b24cd0d36f9312c72cb1cdd65c",
+ "issueId": "daily-2026-12-24",
+ "privateRecordNote": "分野別候補と採否理由、審査の全経緯と省略した指摘の詳細は、公開されない作業記録に残されている。",
+ "reviewMethod": "Three independent AI review runs (fact-source, technical-figures-licenses, reader), separate from the editor. All three initially failed with majors; majors were fixed and all three tracks re-reviewed until all passed with zero unresolved majors. AI review is not human verification.",
+ "reviewRoles": [
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "ライセンス出典が前世代リポジトリの同一ライセンス本文を指している。",
+     "reasonNotAddressed": "minor指摘であり公開を妨げないため、次号以降の改善として記録する。",
+     "severity": "minor",
+     "suggestion": "対象モデルのリポジトリのLICENSEへ差し替える。",
+     "target": "tencent-hy4-1-flash-open-weights"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 8,
+   "minorOmittedCount": 7,
+   "role": "fact-source",
+   "summaryJa": "初回major3件（成長戦略の数値範囲、Forgejo公式資料未読、Hy4.1の日付根拠とライセンス未読）を修正し、再審査でpass。残るminorは公開を妨げない。"
+  },
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "成長戦略図の残り内訳の差分約6.8兆円が説明されていない。",
+     "reasonNotAddressed": "minor指摘であり公開を妨げないため、次号以降の改善として記録する。",
+     "severity": "minor",
+     "suggestion": "公式資料で残余を確認して補足する。",
+     "target": "japan-growth-strategy-semiconductor-39-4t"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 4,
+   "minorOmittedCount": 3,
+   "role": "technical",
+   "summaryJa": "初回major4件（成長戦略図の別軸混同、ライセンス未確認、JVN独立検証分類、SMB緩和策の欠落）を修正し、再審査でpass。残るminorは公開を妨げない。"
+  },
+  {
+   "comprehensionChecks": [
+    {
+     "differenceFromBefore": "前世代Hy4 flash比で操作タスクは伸びたとされるが、知識評価の比較相手は前世代ではなく旗艦であり、条件も操作基盤込みと素のベースモデルで異なるため単純比較できない。",
+     "target": "tencent-hy4-1-flash-open-weights",
+     "uses": "活性パラメータの小ささを活かしたエージェント的作業（文書編集・フロントエンド生成・コンピュータ操作）の実務モデル。ただし総220B分のメモリとライセンス確認が前提。",
+     "whatIsNew": "総220B・活性約12B・文脈約100万トークンのMoEモデルを公開。WorkBuddy経由のOSWorld 2.1成功率74.9%（前世代比+6.8ポイント）と主張する一方、ベースモデル同士の知識評価では旗艦Hy4 Baseを下回る。ライセンスはApache 2.0ではなく、大規模事業者の第三者提供には別途書面ライセンスが要る。"
+    },
+    {
+     "differenceFromBefore": "従来はプロファイル／クレート単位だった最適化指定が関数単位になり、冷たい経路だけサイズ優先といった混在を属性で直接書ける。ただし最適化ビルドのみ有効なヒントで結果は保証されない。",
+     "target": "rust-1-101-0-per-function-optimize",
+     "uses": "組み込みやサイズ制約のある配布での部分最適化、配布バイナリからのパス漏えい防止と再現性向上。CI環境のgit有無の棚卸しも移行作業になる。",
+     "whatIsNew": "#[optimize(size/speed/none)]で関数単位に最適化戦略を指定可能に。Cargoのtrim-pathsで成果物中の絶対パスを除去でき、git依存取得は既定でgit CLI使用（将来git必須化を計画）。SyncViewも安定化。"
+    },
+    {
+     "differenceFromBefore": "対象はEOLを含む5.1以降すべてとPremium各系で、クラウド版は修正済み・MovableType.netは影響なし。攻撃観測は開発元発表であり、JVNの独立検証ではない点が区別されている。",
+     "target": "movable-type-cve-2026-139968-exploited",
+     "uses": "運用者は修正版（9.3.3等）へ即時更新するか、Data API無効化とmt.cgi／mt-data-api.cgiへのアクセス制限、ログ確認を先行させる必要がある。",
+     "whatIsNew": "12月22日の修正版公開時に公表されていた別CVEへの攻撃観測に加え、12月24日15時の追記で本CVEについても開発元が攻撃観測を発表した。JVNも悪用情報を追加記録した。"
+    }
+   ],
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "タイトルで攻撃観測の主体が省略されている。",
+     "reasonNotAddressed": "minor指摘であり公開を妨げないため、次号以降の改善として記録する。",
+     "severity": "minor",
+     "suggestion": "主体をタイトルにも明示する。",
+     "target": "movable-type-cve-2026-139968-exploited"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 5,
+   "minorOmittedCount": 4,
+   "role": "reader",
+   "summaryJa": "初回major2件（Hy4.1の評価対象の区別、Movable Typeの独立評価表示）を修正し、再審査でpass。残るminorは公開を妨げない。"
+  }
+ ],
+ "reviewedAt": "2026-12-25T00:27:00+09:00",
+ "reviewerCount": 3,
+ "schemaVersion": 2,
+ "summaryJa": "初回審査は3系統ともfail（事実・出典major3件、技術・図表・ライセンスmajor4件、読者major2件）。majorを修正して3系統を再審査し、最終的に全系統pass、未解決major 0となった。AI審査は人手検証ではない。",
+ "unresolvedMajorCount": 0
+}
