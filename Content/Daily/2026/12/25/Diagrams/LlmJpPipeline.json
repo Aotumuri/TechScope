@@ -1,0 +1,27 @@
+{
+ "after": {
+  "items": [
+   "SFT・DPOの後に3分野で強化学習しExpertを作成",
+   "マージと多教師蒸留で1モデルに統合",
+   "同じターンの推論を履歴に残すinterleaved方式"
+  ],
+  "label": "LLM-jp-4.2"
+ },
+ "altText": "従来はSFTとDPOまでだった事後学習に、数学・競技プログラミング・ソフトウェア修正の強化学習Expertと、その統合工程が加わった。",
+ "before": {
+  "items": [
+   "事前学習済みモデルにSFTとDPO",
+   "ツール呼び出し前の推論は履歴から削除"
+  ],
+  "label": "LLM-jp-4.1"
+ },
+ "description": "事前学習は前世代と同一で、事後学習に分野別強化学習とマージ・蒸留が加わった。",
+ "id": "llm-jp-4-2-pipeline",
+ "nature": "conceptual",
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S1"
+ ],
+ "title": "LLM-jp-4.2の事後学習の変化（概念図）",
+ "type": "beforeAfter"
+}

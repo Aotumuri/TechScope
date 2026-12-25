@@ -1,0 +1,226 @@
+{
+ "issueId": "daily-2026-12-25",
+ "schemaVersion": 2,
+ "sources": [
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-25",
+   "id": "S1",
+   "kind": "primary",
+   "locator": "事後学習、評価結果、限界",
+   "publisher": "国立情報学研究所 大規模言語モデル研究開発センター",
+   "retrievedAt": "2026-12-26T00:14:00+09:00",
+   "title": "LLM-jp-4.2 モデルの公開",
+   "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S2",
+   "kind": "primary",
+   "locator": "仕様、スコア、ライセンス、研究開発用注記",
+   "publisher": "llm-jp",
+   "retrievedAt": "2026-12-26T00:16:00+09:00",
+   "title": "llm-jp/llm-jp-4.2-8b-thinking",
+   "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-25",
+   "id": "S3",
+   "kind": "primary",
+   "locator": "ZJIT、Ractor GC、PQC、互換性",
+   "publisher": "Ruby Project",
+   "retrievedAt": "2026-12-26T00:15:30+09:00",
+   "title": "Ruby 4.1.0 Released",
+   "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-25T19:20:40+09:00",
+   "id": "S4",
+   "kind": "secondary",
+   "locator": "公式通知の内容、影響、対応要請",
+   "publisher": "CyberInsider",
+   "retrievedAt": "2026-12-26T00:16:30+09:00",
+   "title": "ZeroTier confirms data breach, urges users to recreate their networks",
+   "url": "https://cyberinsider.com/zerotier-data-breach-network-security/"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-24",
+   "id": "S5",
+   "kind": "secondary",
+   "locator": "署名意向、休戦との関係、中国の反応",
+   "publisher": "Reuters",
+   "retrievedAt": "2026-12-26T00:14:30+09:00",
+   "title": "Trump to sign chip export controls into law 'soon,' NBC News reports",
+   "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": null,
+   "id": "S6",
+   "kind": "primary",
+   "locator": "ライセンス要件、定義、数値基準",
+   "publisher": "GovInfo",
+   "retrievedAt": "2026-12-26T00:16:10+09:00",
+   "title": "S. 6088 (ENR) - Export Controls Modernization Act of 2026",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S7",
+   "kind": "primary",
+   "locator": "仕様、スコア、評価改変の開示",
+   "publisher": "inclusionAI",
+   "retrievedAt": "2026-12-26T00:13:30+09:00",
+   "title": "inclusionAI/Ling-3.3-flash",
+   "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-25",
+   "id": "S8",
+   "kind": "primary",
+   "locator": "事業内容、Sawara連携",
+   "publisher": "Sakana AI",
+   "retrievedAt": "2026-12-26T00:14:10+09:00",
+   "title": "Sakana AI、経済産業省・NEDOの研究開発事業に採択",
+   "url": "https://sakana.ai/nedo-sawara/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-25",
+   "id": "S9",
+   "kind": "primary",
+   "locator": "協定内容、2027年試験提供",
+   "publisher": "国立情報学研究所",
+   "retrievedAt": "2026-12-26T00:14:20+09:00",
+   "title": "国立情報学研究所とSakana AIがAI開発に向けた協定書を締結",
+   "url": "https://www.nii.ac.jp/news/release/2026/1225-1.html"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-25",
+   "id": "S10",
+   "kind": "secondary",
+   "locator": "最大220億円、Noetraへの提供",
+   "publisher": "Reuters",
+   "retrievedAt": "2026-12-26T00:16:40+09:00",
+   "title": "サカナAI、政府がAI研究の事業者に選定　最大220億円支援",
+   "url": "https://www.reuters.com/jp/business/Y4DGFVDZE5NHJNIZPO72EZVHBE-2026-12-25/"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-25T14:47:42+09:00",
+   "id": "S11",
+   "kind": "primary",
+   "locator": "3件のバイパス、影響版、未修正2件",
+   "publisher": "oss-security",
+   "retrievedAt": "2026-12-26T00:13:40+09:00",
+   "title": "wolfSSL <= 5.9.4: client certificate authentication bypasses and out-of-bounds writes fixed without CVE",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/25/3"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-25",
+   "id": "S12",
+   "kind": "primary",
+   "locator": "Go書き換え、互換性、migrate",
+   "publisher": "Distroboxプロジェクト",
+   "retrievedAt": "2026-12-26T00:14:40+09:00",
+   "title": "Distrobox 2.0 is here!",
+   "url": "https://github.com/89luca89/distrobox/releases"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": null,
+   "id": "S13",
+   "kind": "primary",
+   "locator": "Ampere、Dougie、Turin、AI貢献ルール",
+   "publisher": "corebootプロジェクト",
+   "retrievedAt": "2026-12-26T00:14:50+09:00",
+   "title": "Announcing coreboot 26.12",
+   "url": "https://blogs.coreboot.org/blog/2026/12/24/announcing-coreboot-26-12/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S14",
+   "kind": "primary",
+   "locator": "アーキテクチャ、モデル表、評価進行中の注記、ライセンス",
+   "publisher": "BAAI",
+   "retrievedAt": "2026-12-26T00:12:00+09:00",
+   "title": "BAAI-Brain-Inspired-Group/braintoken",
+   "url": "https://github.com/BAAI-Brain-Inspired-Group/braintoken"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-25",
+   "id": "S15",
+   "kind": "primary",
+   "locator": "修正版2.3-50ubuntu1.1",
+   "publisher": "Canonical",
+   "retrievedAt": "2026-12-26T00:14:45+09:00",
+   "title": "USN-9926-1: Anacron vulnerability",
+   "url": "https://ubuntu.com/security/notices/USN-9926-1"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-24T16:59:00+09:00",
+   "id": "S16",
+   "kind": "primary",
+   "locator": "影響版、仕組み、ペイロード不明",
+   "publisher": "oss-security",
+   "retrievedAt": "2026-12-26T00:16:35+09:00",
+   "title": "backdoor in upstream anacron since Dec 2025",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-25",
+   "id": "S17",
+   "kind": "primary",
+   "locator": "影響製品・版、CVE",
+   "publisher": "NEC",
+   "retrievedAt": "2026-12-26T00:15:10+09:00",
+   "title": "Vulnerability in UNIVERGE SV9100 UC Suite",
+   "url": "https://jpn.nec.com/security-info/secinfo/nv26-007_en.html"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-25",
+   "id": "S19",
+   "kind": "secondary",
+   "locator": "発表日、圧縮率、60課題中42",
+   "publisher": "網易科技",
+   "retrievedAt": "2026-12-26T00:21:00+09:00",
+   "title": "智源发布并开源跨物种多模态神经数据统一编码器 BrainToken",
+   "url": "https://www.163.com/tech/article/LF0FUOND00098IEO.html"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-25",
+   "id": "S20",
+   "kind": "secondary",
+   "locator": "公表時刻2026年12月24日20時EST",
+   "publisher": "Breachidents",
+   "retrievedAt": "2026-12-26T00:21:30+09:00",
+   "title": "ZeroTier Security Incident (Dec 2026)",
+   "url": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-25",
+   "id": "S18",
+   "kind": "primary",
+   "locator": "既定ブロック変更、測定値、勧告予告",
+   "publisher": "LZ4プロジェクト",
+   "retrievedAt": "2026-12-26T00:15:20+09:00",
+   "title": "LZ4 v1.12.0",
+   "url": "https://github.com/lz4/lz4/releases"
+  }
+ ]
+}

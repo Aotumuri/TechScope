@@ -1,0 +1,111 @@
+{
+ "checks": [
+  {
+   "name": "fact-source",
+   "nameJa": "事実・出典",
+   "result": "pass"
+  },
+  {
+   "name": "technical-figures-licenses",
+   "nameJa": "技術・図表・ライセンス",
+   "result": "pass"
+  },
+  {
+   "name": "reader",
+   "nameJa": "読者",
+   "result": "pass"
+  }
+ ],
+ "decision": "pass",
+ "draftDigest": "sha256:98fcd09aa0c28a1fe421f46a03867a81052ddbd85977776a939dde9ee31f3fb8",
+ "issueId": "daily-2026-12-25",
+ "privateRecordNote": "分野別候補と採否理由、審査の全経緯と省略した指摘の詳細は、公開されない作業記録に残されている。",
+ "reviewMethod": "Three independent AI review runs (fact-source, technical-figures-licenses, reader), separate from the editor. Fact-source and technical initially failed with majors; majors were fixed and those tracks re-reviewed in separate runs until all passed with zero unresolved majors. AI review is not human verification.",
+ "reviewRoles": [
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "一部の日付判定根拠である二次記録が出典に収録されていない。",
+     "reasonNotAddressed": "minor指摘であり公開を妨げないため、次号以降の改善として記録する。",
+     "severity": "minor",
+     "suggestion": "二次記録を出典として収録する。",
+     "target": "ling-3-3-flash-open-weights"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 7,
+   "minorOmittedCount": 6,
+   "role": "fact-source",
+   "summaryJa": "初回major2件（BrainTokenの出典不一致、ZeroTierの時刻根拠不足）を修正し、再審査でpass。残るminorは公開を妨げない。"
+  },
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "図zerotier-timelineのsourceIdsに公表時刻の根拠である二次出典が含まれていない。",
+     "reasonNotAddressed": "minor指摘であり公開を妨げないため、次号以降の改善として記録する。",
+     "severity": "minor",
+     "suggestion": "図のsourceIdsに当該出典を追加する。",
+     "target": "zerotier-controller-key-breach"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 8,
+   "minorOmittedCount": 7,
+   "role": "technical",
+   "summaryJa": "初回major5件（BrainToken数値の出典不成立、短報4件のclaimKinds不一致）を修正し、再審査でpass。残るminorは公開を妨げない。"
+  },
+  {
+   "comprehensionChecks": [
+    {
+     "differenceFromBefore": "前世代4.1 8Bと事前学習は同一で、SFT・DPOの増量と強化学習工程の追加が差分。発表元評価の総合スコアは55.45から67.14へ上がり、前世代33Bや同規模Qwen3.5-9Bと同水準とされるが、推論分野ではQwenに劣り、知識分野の伸びは限定的。",
+     "target": "llm-jp-4-2-8b-rl-experts",
+     "uses": "Apache 2.0で重みとデータが公開されるため、日本語モデルの研究・再現・改良の土台として使える。ただし研究開発用と明記されており、本番サービスへの直接投入は想定されていない。",
+     "whatIsNew": "NIIが8BモデルLLM-jp-4.2を公開した。新しいのは事前学習ではなく事後学習で、数学・競技プログラミング・ソフトウェア修正で強化学習した分野別Expertを、パラメータ統合と蒸留で1モデルにまとめた点。学習データも公開された。"
+    },
+    {
+     "differenceFromBefore": "ZJITはYJITの後継だが、実アプリ寄りの測定では平均約3%遅く、公式も両方試して速い方を残すよう勧めている。Ractorは全体を止めるGCが天井だったのが解消され、JSON解析の公式測定では16ワーカーで8.6倍、8ワーカー以上でforkを上回った。ただしRactorは依然experimental。",
+     "target": "ruby-4-1-0-zjit-ractor-gc",
+     "uses": "Rails等の既存アプリはZJITとYJITを実測比較して選ぶ段階。並列処理をRactorで試す条件が整いつつある。アップグレード時は凍結化などの互換性変更と、Bundler下でGemfile記載が必須になるgemの確認が要る。",
+     "whatIsNew": "Ruby 4.1.0で次世代JITのZJITが本番利用可能になり、RactorごとにGCが走るようになった。耐量子暗号対応の拡大とWindows公式バイナリも加わった。"
+    },
+    {
+     "differenceFromBefore": "通常の脆弱性対応と違い、パッチではなくネットワーク自体の作り直しが求められる。既存ネットワークの設定変更では旧鍵との結びつきが解けないためである。鍵が実際に取得・悪用された証拠はなく、通信自体はエンドツーエンド暗号化で読めないとされる。",
+     "target": "zerotier-controller-key-breach",
+     "uses": "ホスト型ネットワーク利用者は、新規ネットワーク作成・全デバイス移行・MFA再登録・不審なデバイスや管理者の監査を行う。通知後に作ったネットワークは新鍵で影響なしとされる。自前コントローラ運用者が対象かどうかは未確認で、続報確認が要る。",
+     "whatIsNew": "ZeroTierの社内システムに12月18〜22日に不正アクセスがあり、顧客ネットワークの認可を担うホスト型コントローラ鍵に到達できた可能性が公表された。利用者は新規ネットワークへの移行とMFA再登録を求められている。"
+    },
+    {
+     "differenceFromBefore": "前号の米中貿易休戦延長とは別枠で、休戦は輸出規制を含まない。行政裁量だけでなく議会への事前提出で縛る設計になっている。ただし現時点は署名意向の表明であり、成立・発効はまだである。",
+     "target": "us-chip-export-controls-sign-intent",
+     "uses": "半導体・製造装置の事業者は、個別製品がcovered／restrictedのどちらに入るか、施行規則と署名時期を注視する段階。日本とオランダの装置メーカーへの波及と、中国の希土類対抗措置の有無が次の焦点になる。",
+     "whatIsNew": "米大統領が対中AIチップ・製造装置規制を強める法案（S.6088）に署名する意向を表明した。対象集積回路の輸出には個別ライセンスが必須となり、最先端のrestricted区分は懸念国内向けが全却下、中国向け出荷量には米国向けの50%以下という上限も入る。"
+    }
+   ],
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "主要記事のタイトルに評価主体や測定条件の限定がなく、単体では発表元評価であることが伝わりにくい。",
+     "reasonNotAddressed": "minor指摘であり公開を妨げないため、次号以降の改善として記録する。",
+     "severity": "minor",
+     "suggestion": "タイトルかIndexに限定を入れる。",
+     "target": "llm-jp-4-2-8b-rl-experts"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 9,
+   "minorOmittedCount": 8,
+   "role": "reader",
+   "summaryJa": "初回審査でpass。majorはなく、minorは公開を妨げない。"
+  }
+ ],
+ "reviewedAt": "2026-12-26T00:22:00+09:00",
+ "reviewerCount": 3,
+ "schemaVersion": 2,
+ "summaryJa": "初回審査は事実・出典major2件、技術・図表・ライセンスmajor5件でfail、読者はpass。majorを修正して2系統を再審査し、最終的に全系統pass、未解決major 0となった。AI審査は人手検証ではない。",
+ "unresolvedMajorCount": 0
+}

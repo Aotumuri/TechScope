@@ -1,0 +1,38 @@
+{
+ "columns": [
+  {
+   "key": "model",
+   "label": "モデル",
+   "type": "string"
+  },
+  {
+   "key": "score",
+   "label": "総合スコア",
+   "type": "number",
+   "unit": "点"
+  }
+ ],
+ "description": "知識・推論・コーディング・指示追従・エージェントの5分野を等重みで平均した総合スコア（0–100）。評価は発表元によるもので、推論設定はモデルごとに異なる。統計的有意差は示されていない。",
+ "id": "llm-jp-4-2-scores",
+ "nature": "reported",
+ "rows": [
+  {
+   "model": "llm-jp-4.1-8b-thinking",
+   "score": 55.45
+  },
+  {
+   "model": "llm-jp-4.2-8b-thinking",
+   "score": 67.14
+  },
+  {
+   "model": "Qwen3.5-9B",
+   "score": 67.02
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S1",
+  "S2"
+ ],
+ "title": "LLM-jp-4.2 8Bの総合スコア比較（発表元報告）"
+}

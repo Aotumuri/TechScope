@@ -1,0 +1,394 @@
+{
+ "articles": [
+  {
+   "announcedAt": "2026-12-25",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [
+    "llm-jp-4-2-pipeline"
+   ],
+   "eventAt": "2026-12-25",
+   "id": "llm-jp-4-2-8b-rl-experts",
+   "importance": "major",
+   "path": "Articles/LlmJp42.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S1",
+    "S2"
+   ],
+   "tableRefs": [
+    "llm-jp-4-2-scores"
+   ],
+   "tags": [
+    "llm-jp",
+    "nii",
+    "rl",
+    "open-weights"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式ブログは2026年12月25日付で時刻の記載がない。"
+   },
+   "titleJa": "LLM-jp-4.2 8B、強化学習した分野別Expertの統合で総合スコアが55.45から67.14へ。前世代33Bも上回った"
+  },
+  {
+   "announcedAt": "2026-12-25",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-25",
+   "id": "ruby-4-1-0-zjit-ractor-gc",
+   "importance": "major",
+   "path": "Articles/Ruby410.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S3"
+   ],
+   "tableRefs": [
+    "ruby-4-1-ractor"
+   ],
+   "tags": [
+    "ruby",
+    "jit",
+    "ractor",
+    "pqc"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式発表は2026年12月25日付で時刻の記載がない。"
+   },
+   "titleJa": "Ruby 4.1.0、次世代JITのZJITが本番利用可能に。RactorごとのGCで並列実行は16ワーカー時8.6倍"
+  },
+  {
+   "announcedAt": "2026-12-25T10:00:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "zerotier-timeline"
+   ],
+   "eventAt": "2026-12-25T10:00:00+09:00",
+   "id": "zerotier-controller-key-breach",
+   "importance": "major",
+   "path": "Articles/ZeroTier.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S4",
+    "S20"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "zerotier",
+    "vpn",
+    "breach",
+    "controller-key"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "公式通知は2026年12月24日20時EST公表と複数二次報道が一致し、日本時間12月25日10時に換算。公式ページは取得できず二次報道で確認した。"
+   },
+   "titleJa": "ZeroTier、ホスト型コントローラ鍵の露出可能性を公表しネットワーク再作成を要請。鍵の取得・悪用は未確認"
+  },
+  {
+   "announcedAt": "2026-12-25",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-25",
+   "id": "us-chip-export-controls-sign-intent",
+   "importance": "major",
+   "path": "Articles/ChipExport.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S5",
+    "S6"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "semiconductor",
+    "export-controls",
+    "china",
+    "policy"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "Trump大統領の発言は米国時間12月24日で、Reuters報道は日本時間12月25日3時8分までに公表された。取材自体の正確な時刻は未確認。"
+   },
+   "titleJa": "米大統領、対中AIチップ輸出規制法案に署名意向。休戦延長でも半導体規制は別に進む"
+  },
+  {
+   "announcedAt": "2026-12-25",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-25",
+   "id": "ling-3-3-flash-open-weights",
+   "importance": "notable",
+   "path": "Articles/Ling33.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S7"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "ling",
+    "moe",
+    "multimodal",
+    "open-weights"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "リポジトリ作成は2026年12月24日UTCだが、公開状態の確認は日本時間12月25日21時13分と二次記録にある。"
+   },
+   "titleJa": "Ling-3.3-flash、総560B・活性25BのマルチモーダルMoEを公開。評価の一部は改変した課題で測られている"
+  },
+  {
+   "announcedAt": "2026-12-25",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-25",
+   "id": "sakana-nedo-nii-agreement",
+   "importance": "notable",
+   "path": "Articles/Sakana.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "sakana",
+    "nedo",
+    "nii",
+    "physical-ai"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "Sakana AIとNIIの公式発表はいずれも2026年12月25日付で時刻の記載がない。"
+   },
+   "titleJa": "Sakana AI、NEDO事業に採択され最大220億円支援へ。同日にNIIとLLM-jp連携の協定も締結"
+  },
+  {
+   "announcedAt": "2026-12-25T14:47:42+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-25T14:47:42+09:00",
+   "id": "wolfssl-mtls-bypass-no-cve",
+   "importance": "notable",
+   "path": "Articles/Wolfssl.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S11"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "wolfssl",
+    "mtls",
+    "tls",
+    "cve"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "oss-security投稿ヘッダ2026年12月24日21時47分-0800を日本時間に換算。"
+   },
+   "titleJa": "wolfSSL、CVEなしで修正されていたmTLS認証バイパス3件が開示。5.9.4では1件が残る"
+  },
+  {
+   "announcedAt": "2026-12-25T09:28:00+09:00",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-25T09:28:00+09:00",
+   "id": "distrobox-2-0-go-rewrite",
+   "importance": "notable",
+   "path": "Articles/Distrobox.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S12"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "distrobox",
+    "linux",
+    "container",
+    "go"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "公開時刻2026年12月25日00時28分UTCを伝える二次報道を日本時間に換算。公式リリースページに時刻表示はない。"
+   },
+   "titleJa": "Distrobox 2.0、シェルスクリプト群からGo単一バイナリへ全面書き換え。設定の読み方は要確認"
+  },
+  {
+   "announcedAt": "2026-12-25",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-25",
+   "id": "coreboot-26-12-ampere-turin",
+   "importance": "notable",
+   "path": "Articles/Coreboot.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S13"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "coreboot",
+    "firmware",
+    "ampere",
+    "amd"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "公式ブログのURLは12月24日付だが、報道は2026年12月24日20時35分UTCで日本時間12月25日早朝。公式ブログ自体の時刻は未確認。"
+   },
+   "titleJa": "coreboot 26.12、Ampere Altraと未発表Qualcomm SoCに対応しAMD Turinはマルチソケット化"
+  },
+  {
+   "announcedAt": "2026-12-25",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-25",
+   "id": "braintoken-open-source",
+   "importance": "brief",
+   "path": "Articles/BrainToken.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S14",
+    "S19"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "braintoken",
+    "neuroscience",
+    "tokenizer",
+    "open-source"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "2026年12月25日発表は中国メディア等の二次報道に基づく。GitHubリポジトリ作成は12月19日UTC。"
+   },
+   "titleJa": "BrainToken、ヒト・サル・マウスの脳信号を離散トークン化するモデルを公開。系統的評価は進行中"
+  },
+  {
+   "announcedAt": "2026-12-25",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-25",
+   "id": "anacron-backdoor-ubuntu-fix",
+   "importance": "brief",
+   "path": "Articles/Anacron.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S15",
+    "S16"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "anacron",
+    "backdoor",
+    "ubuntu",
+    "supply-chain"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "Ubuntu USN-9926-1は2026年12月25日付で時刻の記載がない。初回開示は日本時間12月24日16時59分。"
+   },
+   "titleJa": "anacronバックドア、Ubuntu 26.10向け修正版が公開。初回開示は前日で前号未掲載の続報"
+  },
+  {
+   "announcedAt": "2026-12-25",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-25",
+   "id": "nec-uc-suite-cve-2026-113346",
+   "importance": "brief",
+   "path": "Articles/NecUc.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S17"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "nec",
+    "univerge",
+    "cve",
+    "uc"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "NECアドバイザリNV26-007は2026年12月25日初版で時刻の記載がない。"
+   },
+   "titleJa": "NEC UNIVERGE SV9100 UC Suite、未認証で情報取得・任意プログラム実行の可能性"
+  },
+  {
+   "announcedAt": "2026-12-25T09:02:00+09:00",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-25T09:02:00+09:00",
+   "id": "lz4-1-12-0-security-advisories",
+   "importance": "brief",
+   "path": "Articles/Lz4.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S18"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "lz4",
+    "compression",
+    "security"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "公開時刻2026年12月25日00時02分UTCを伝える二次報道を日本時間に換算。"
+   },
+   "titleJa": "LZ4 v1.12.0、既定ブロックを256KB連結に変更し高速化。旧版向けセキュリティ勧告が予告された"
+  }
+ ],
+ "edition": "daily",
+ "finalCheckedAt": "2026-12-26T00:19:00+09:00",
+ "issueId": "daily-2026-12-25",
+ "periodEndExclusive": "2026-12-26T00:00:00+09:00",
+ "periodStart": "2026-12-25T00:00:00+09:00",
+ "preparedAt": "2026-12-26T00:20:00+09:00",
+ "reviewRef": "Review.json",
+ "rulesRevision": 2,
+ "scheduledAt": "2026-12-26T07:00:00+09:00",
+ "schemaVersion": 2,
+ "summary": "LLM-jp-4.2 8B、Ruby 4.1.0、ZeroTier侵害、米輸出規制法案への署名意向、Ling-3.3-flash、Sakana AI採択とNII協定、wolfSSL認証バイパス、Distrobox 2.0、coreboot 26.12、BrainToken、anacron修正、NEC UC Suite、LZ4 v1.12.0。",
+ "title": "TechScope 日刊 2026-12-25"
+}

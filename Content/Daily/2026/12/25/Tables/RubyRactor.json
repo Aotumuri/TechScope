@@ -1,0 +1,81 @@
+{
+ "columns": [
+  {
+   "key": "config",
+   "label": "構成",
+   "type": "string"
+  },
+  {
+   "key": "n1",
+   "label": "N=1",
+   "type": "number",
+   "unit": "s"
+  },
+  {
+   "key": "n2",
+   "label": "N=2",
+   "type": "number",
+   "unit": "s"
+  },
+  {
+   "key": "n4",
+   "label": "N=4",
+   "type": "number",
+   "unit": "s"
+  },
+  {
+   "key": "n8",
+   "label": "N=8",
+   "type": "number",
+   "unit": "s"
+  },
+  {
+   "key": "n16",
+   "label": "N=16",
+   "type": "number",
+   "unit": "s"
+  }
+ ],
+ "description": "主プロセスが20000×N件のJSON文書を生成しNワーカーが解析する。Ractorはsend(move: true)、forkはパイプ経由。x86_64 Linux、16論理CPU、json 3.3.2、5回測定の中央値。秒、小さいほど速い。",
+ "id": "ruby-4-1-ractor",
+ "nature": "reported",
+ "rows": [
+  {
+   "config": "Ruby 4.0 Ractor",
+   "n1": 0.46,
+   "n16": 8.27,
+   "n2": 0.68,
+   "n4": 1.2,
+   "n8": 2.72
+  },
+  {
+   "config": "Ruby 4.1 Ractor",
+   "n1": 0.49,
+   "n16": 0.96,
+   "n2": 0.53,
+   "n4": 0.53,
+   "n8": 0.6
+  },
+  {
+   "config": "Ruby 4.0 fork",
+   "n1": 0.45,
+   "n16": 1.35,
+   "n2": 0.46,
+   "n4": 0.52,
+   "n8": 0.85
+  },
+  {
+   "config": "Ruby 4.1 fork",
+   "n1": 0.41,
+   "n16": 1.26,
+   "n2": 0.44,
+   "n4": 0.51,
+   "n8": 0.81
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S3"
+ ],
+ "title": "RactorとforkのJSON解析ベンチマーク（公式測定）"
+}
