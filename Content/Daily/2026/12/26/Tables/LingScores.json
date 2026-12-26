@@ -1,0 +1,68 @@
+{
+ "columns": [
+  {
+   "key": "metric",
+   "label": "指標",
+   "type": "string"
+  },
+  {
+   "key": "prev",
+   "label": "Ling-3.2-flash",
+   "type": "number",
+   "unit": "points/%/単位なし（行名に明記）"
+  },
+  {
+   "key": "curr",
+   "label": "Ling-3.3-flash",
+   "type": "number",
+   "unit": "points/%/単位なし（行名に明記）"
+  }
+ ],
+ "description": "AA指数以外はモデルカードに測定主体の明記がなく、開発側の公表値として扱う。前世代値の評価版・ハーネス・effortが両世代で同一かは未確認で、並置は条件一致が確認できた比較ではない。AutomationBench-AAとHLE Diamondは原典に単位表記がなく、発表文のクロスアプリ前世代値54.5%とも一致しない。幻覚率は正解でなかった回答中の誤答割合で低いほど良く、正答率と併せて読む。SkillsBenchとToolathlonは課題を改変しており原ベンチマークと直接比較できない。",
+ "id": "ling-3-3-scores",
+ "nature": "reported",
+ "rows": [
+  {
+   "curr": 41,
+   "metric": "Artificial Analysis Intelligence Index v5.1.1 (points)",
+   "prev": 30
+  },
+  {
+   "curr": 39.0,
+   "metric": "Terminal-Bench-Science 0.1 (%)",
+   "prev": 19.1
+  },
+  {
+   "curr": 37.1,
+   "metric": "HLE Diamond（原典に単位表記なし）",
+   "prev": 18.5
+  },
+  {
+   "curr": 78.7,
+   "metric": "AutomationBench-AA（原典に単位表記なし）",
+   "prev": 64.4
+  },
+  {
+   "curr": 38.0,
+   "metric": "GDP.pdf (%)",
+   "prev": 24.8
+  },
+  {
+   "curr": 34.0,
+   "metric": "AA-Omniscience正答率 (%)",
+   "prev": 31.8
+  },
+  {
+   "curr": 20.8,
+   "metric": "AA-Omniscience幻覚率 (%、低いほど良い)",
+   "prev": 34.7
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S7",
+  "S8",
+  "S27"
+ ],
+ "title": "Ling-3.3-flashの公表スコア（発表元・モデルカード記載）"
+}

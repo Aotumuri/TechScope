@@ -1,0 +1,28 @@
+{
+ "after": {
+  "items": [
+   "ノード参加者が帯域・ストレージ・処理能力を供出する",
+   "利用者が増えるほど保持・配信するピアが増える",
+   "匿名性は提供しない"
+  ],
+  "label": "Freenet（本件）"
+ },
+ "altText": "通常のWebは所有者が管理するサーバが配信し、Freenetはノード参加者が帯域・ストレージ・処理能力を供出して共同でホストする。",
+ "before": {
+  "items": [
+   "所有者がサーバを所有・支払い・管理する",
+   "アプリ作成者が利用者に対して構造的な統制を持ちうる"
+  ],
+  "label": "通常のWeb（対照）"
+ },
+ "description": "概念図。ホスト方式の対照であり、時系列の置換や数値データではない。",
+ "id": "freenet-before-after",
+ "nature": "conceptual",
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S3",
+  "S4"
+ ],
+ "title": "通常のWebとFreenetのホスト方式",
+ "type": "beforeAfter"
+}

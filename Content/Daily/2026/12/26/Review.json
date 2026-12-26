@@ -1,0 +1,102 @@
+{
+ "checks": [
+  {
+   "name": "fact-source",
+   "nameJa": "事実・出典",
+   "result": "pass"
+  },
+  {
+   "name": "technical-figures-licenses",
+   "nameJa": "技術・図表・ライセンス",
+   "result": "pass"
+  },
+  {
+   "name": "reader",
+   "nameJa": "読者",
+   "result": "pass"
+  }
+ ],
+ "decision": "pass",
+ "draftDigest": "sha256:29de6eff7a986e1aa7c8cfc7fad5830afb1b65743a87603bfbe41355925ddad0",
+ "issueId": "daily-2026-12-26",
+ "privateRecordNote": "分野別候補と採否理由、審査の全経緯と省略した指摘の詳細は、公開されない作業記録に残されている。",
+ "reviewMethod": "Three independent AI review runs (fact-source, technical-figures-licenses, reader), separate from the editor. Fact-source and technical initially failed with majors; majors were fixed and all tracks re-reviewed in separate runs until all passed with zero unresolved majors. AI review is not human verification.",
+ "reviewRoles": [
+  {
+   "decision": "pass",
+   "improvementPoints": [],
+   "majorCount": 0,
+   "minorCount": 0,
+   "minorOmittedCount": 0,
+   "role": "fact-source",
+   "summaryJa": "初回major6件と再審査で見つかったauthentik緩和策の誤記を修正し、再審査でpass。残るminorはない。"
+  },
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "Blackboardの時系列図は本文・summaryの繰り返しに近く、図でなければ分からない情報は増えていない。",
+     "reasonNotAddressed": "minor指摘であり公開を妨げないため、続報時の図更新として記録する。",
+     "severity": "minor",
+     "suggestion": "影響範囲や未公表事項など本文と別の軸を入れるか、続報時に更新する。",
+     "target": "blackboard-lms-offline-security-incident"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 4,
+   "minorOmittedCount": 3,
+   "role": "technical",
+   "summaryJa": "初回major3件と再審査のmajor2件を修正し、再審査でpass。残るminorは公開を妨げない。"
+  },
+  {
+   "comprehensionChecks": [
+    {
+     "differenceFromBefore": "通常は教育機関がコース資料の配布、課題提出、成績管理に使う基盤だが、現在は安全に復旧できる確信が得られるまで意図的に止められている。原因、顧客データへのアクセス有無、影響範囲、復旧時刻は未公表で、侵害が起きたかどうか自体もまだ判断できない。",
+     "target": "blackboard-lms-offline-security-incident",
+     "uses": "利用機関は公式ステータスの次回更新を確認しながら、学生へコース資料の代替配布先を示す必要がある。読者にとっては、停止の事実だけでなく「何がまだ分かっていないか」を確認するための記事である。",
+     "whatIsNew": "Blackboardが、Blackboard LMSに影響するセキュリティインシデントを調査しているため、予防措置としてLMSを世界規模でオフライン化したと公表した。次回更新は12月26日正午EST、日本時間12月27日02時までと予告されている。"
+    },
+    {
+     "differenceFromBefore": "通常のWebでは所有者が管理するサーバがアプリを配信するが、Freenetでは参加ノードが帯域、ストレージ、処理能力を供出して共同でホストする。また、匿名性を前提とした旧Freenetとは別物で、互換性も匿名性もない。",
+     "target": "freenet-1-0-serverless-apps",
+     "uses": "開発者は自前のサーバを持たずに、グループチャット、フォーラム、ゲーム、暗号化ファイル転送のようなリアルタイムアプリを構築する基盤として評価できる。利用はゲートウェイ経由でブラウザから試すか、自前でノードを運用する形とされる。ただし依然experimentalでモバイルアプリもまだないため、安定した本番基盤として直ちに置き換える段階ではない。",
+     "whatIsNew": "分散型ネットワークFreenetが1.0を公開し、配置済みアプリとの後方互換性を今後も保つと開発者に約束した。コードは前日の0.2.181とほぼ同一とされ、技術的な跳躍というより互換性約束と利用者拡大への意思表明である。"
+    },
+    {
+     "differenceFromBefore": "計算チップの近くにHBMを置く方式への依存を下げ、メモリ層とロジック層自体を垂直に積むことで、メモリ容量と帯域を確保しようとする設計である。最大DRAM 6層、単芯容量最大120GBはアーキテクチャ上限であり、今回点亮した個体の容量ではない。",
+     "target": "tiansheng-one-3d-near-memory-gpgpu",
+     "uses": "将来的にはAIモデルの推論などで、メモリ移動を減らしながら大きなモデルを扱う用途が想定される。ただし実測性能、消費電力、歩留まり、価格、量産時期は未公表で、兆パラメータ級モデルの単機推論も実証されていないため、現時点では製品選定に使える段階ではない。",
+     "whatIsNew": "智遨通が、DRAM 4層とロジック2層を積層した3D近存GPGPU「天胜一号」が12月23日に天津で点亮し、テスト項目が全て合格したと12月26日に公表した。"
+    },
+    {
+     "differenceFromBefore": "重み公開の段階から、公開条件と価格が確定した段階へ進んだ。一方、表の多くの指標は測定主体の明記がない公表値であり、前世代との評価版・ハーネス・effort設定が同一かも確認できないため、単純な性能向上の確定値として読むことはできない。クロスアプリ課題の前世代値にも発表文とモデルカードの不整合がある。",
+     "target": "ling-3-3-flash-formal-announcement",
+     "uses": "利用者はAPI価格を前提に導入コストを検討したり、十分なGPU環境があれば自己ホストを評価したりできる。ただし標準サービングには8基の141GB級GPU等が前提となり、公開APIの実在と提供開始時期も未確認であるため、性能数値は独立検証を待って判断する必要がある。",
+     "whatIsNew": "前号で重みの先行公開が報じられたLing-3.3-flashについて、Ant Groupが正式発表を行い、MITライセンス、AA指数41、API価格を公表した。"
+    }
+   ],
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "Blackboardの図は停止公表と次回更新予告の2項目で、summaryと本文をほぼ繰り返している。",
+     "reasonNotAddressed": "minor指摘であり公開を妨げないため、続報時の改善として記録する。",
+     "severity": "minor",
+     "suggestion": "次回更新後に影響範囲や復旧判断が公表された時点で図を更新する。",
+     "target": "blackboard-lms-offline-security-incident"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 5,
+   "minorOmittedCount": 4,
+   "role": "reader",
+   "summaryJa": "再審査でpass。majorはなく、minorは公開を妨げない。"
+  }
+ ],
+ "reviewedAt": "2026-12-27T00:37:00+09:00",
+ "reviewerCount": 3,
+ "schemaVersion": 2,
+ "summaryJa": "初回審査は事実・出典major6件、技術・図表・ライセンスmajor3件でfail、読者はpass。majorを修正して再審査し、再審査で見つかったmajorも修正したうえで、最終的に全系統pass、未解決major 0となった。AI審査は人手検証ではない。",
+ "unresolvedMajorCount": 0
+}

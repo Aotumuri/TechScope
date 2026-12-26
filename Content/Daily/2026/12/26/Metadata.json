@@ -1,0 +1,404 @@
+{
+ "articles": [
+  {
+   "announcedAt": "2026-12-26T18:47:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "blackboard-timeline"
+   ],
+   "eventAt": "2026-12-26T18:47:00+09:00",
+   "id": "blackboard-lms-offline-security-incident",
+   "importance": "major",
+   "path": "Articles/Blackboard.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S1",
+    "S2"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "blackboard",
+    "lms",
+    "security-incident",
+    "outage"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "公式ステータスは2026年12月26日04時47分ESTで、日本時間18時47分に換算。"
+   },
+   "titleJa": "Blackboard LMS、セキュリティインシデント調査のため世界規模で停止。原因とデータ影響は未公表"
+  },
+  {
+   "announcedAt": "2026-12-26T02:43:00+09:00",
+   "category": "networking",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "freenet-before-after"
+   ],
+   "eventAt": "2026-12-26T02:43:00+09:00",
+   "id": "freenet-1-0-serverless-apps",
+   "importance": "major",
+   "path": "Articles/Freenet.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S3",
+    "S4",
+    "S23",
+    "S26"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "freenet",
+    "decentralized",
+    "serverless",
+    "oss"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "公式記事は2026年12月25日付で時刻がなく、二次集約が公開を12月25日17時43分UTC、初出確認を17時45分UTCと記録。日本時間に換算。"
+   },
+   "titleJa": "Freenet 1.0、サーバなしで動く分散アプリ基盤が後方互換性を約束。匿名性は提供しない"
+  },
+  {
+   "announcedAt": "2026-12-26T16:45:39+09:00",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "tiansheng-stack"
+   ],
+   "eventAt": "2026-12-26T16:45:39+09:00",
+   "id": "tiansheng-one-3d-near-memory-gpgpu",
+   "importance": "major",
+   "path": "Articles/Tiansheng.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S5",
+    "S6"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "gpgpu",
+    "3d-stacking",
+    "near-memory",
+    "semiconductor"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "会社発表文の転載は2026年12月26日15時45分39秒+08:00。点亮自体は12月23日と本文に明記。"
+   },
+   "titleJa": "天胜一号、DRAM 4層とロジック2層の3D近存GPGPUが12月23日に点亮したと公表。性能数値は未公表"
+  },
+  {
+   "announcedAt": "2026-12-26T16:00:00+09:00",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-26T16:00:00+09:00",
+   "id": "ling-3-3-flash-formal-announcement",
+   "importance": "major",
+   "path": "Articles/LingFormal.md",
+   "relatedArticleIds": [
+    "ling-3-3-flash-open-weights"
+   ],
+   "sourceIds": [
+    "S7",
+    "S8",
+    "S27"
+   ],
+   "tableRefs": [
+    "ling-3-3-scores"
+   ],
+   "tags": [
+    "ling",
+    "ant-group",
+    "open-weights",
+    "moe"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "Business Wire公式発表は2026年12月26日07時UTCで、日本時間16時に換算。重みは先行公開。"
+   },
+   "titleJa": "Ling-3.3-flash、正式発表でAA指数41とMIT公開を確定。クロスアプリ課題の起点値には不整合"
+  },
+  {
+   "announcedAt": "2026-12-26",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-26",
+   "id": "xingyao-silicon-photonics-fab",
+   "importance": "notable",
+   "path": "Articles/Xingyao.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S9"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "silicon-photonics",
+    "fab",
+    "suzhou",
+    "semiconductor"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "稼働式は2026年12月26日に予定と二次報道。告知は12月25日で、実施の確認と式典の時刻は未確認。"
+   },
+   "titleJa": "星鑰光子、8インチ・シリコンフォトニクス量産ラインの稼働式を12月26日に予定と報道。実生産は2027年初めの見込み"
+  },
+  {
+   "announcedAt": "2026-12-26T04:25:00+09:00",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-26T04:25:00+09:00",
+   "id": "opus-5-6-over-compliance-posts",
+   "importance": "notable",
+   "path": "Articles/OpusOvercompliance.md",
+   "relatedArticleIds": [
+    "metr-anthropic-alignment-assessment"
+   ],
+   "sourceIds": [
+    "S10"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "anthropic",
+    "claude",
+    "alignment",
+    "over-compliance"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "研究者投稿は2026年12月25日19時25分UTCと二次報道が記録し、日本時間に換算。X投稿自体は直接開けていない。"
+   },
+   "titleJa": "Opus 5.6の「規則への過剰な慎重さ」、Anthropic研究者が社内生産性の最大の妨げと投稿"
+  },
+  {
+   "announcedAt": "2026-12-26T11:04:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-26T11:04:00+09:00",
+   "id": "authentik-cve-2026-160086-160087",
+   "importance": "notable",
+   "path": "Articles/Authentik.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S11",
+    "S12",
+    "S13"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "authentik",
+    "cve",
+    "authentication-bypass",
+    "sso"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "CVEレコード公開は2026年12月26日02時04分UTCと二次報道が記録。公式アドバイザリと修正は11月25日。"
+   },
+   "titleJa": "authentik認証バイパス2件、修正から約1か月後にCVEが公開。CVEフィード依存運用の盲点"
+  },
+  {
+   "announcedAt": "2026-12-26",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-26",
+   "id": "hisilicon-hi3322v-risc-v",
+   "importance": "notable",
+   "path": "Articles/Hi3322v.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S14"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "hisilicon",
+    "risc-v",
+    "iot",
+    "openharmony"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "開発者大会での発表は2026年12月26日と二次報道。時刻の記載がない。"
+   },
+   "titleJa": "上海海思Hi3322V、2ドル未満を掲げるRISC-V双核チップ。星閃2.0とOpenHarmonyに対応"
+  },
+  {
+   "announcedAt": "2026-12-26T13:31:00+09:00",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-26T13:31:00+09:00",
+   "id": "lobehub-2-3-12-hono-mcp",
+   "importance": "notable",
+   "path": "Articles/LobeHub.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S15",
+    "S16"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "lobehub",
+    "hono",
+    "mcp",
+    "oss"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "公式リリースノートは2026年12月26日付。公開時刻04時31分UTCは二次報道に基づく。"
+   },
+   "titleJa": "LobeHub v2.3.12、Next.jsを外してHono配信へ。MCPエンドポイントはリダイレクトなしで移転"
+  },
+  {
+   "announcedAt": "2026-12-26T16:10:00+09:00",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-26T16:10:00+09:00",
+   "id": "qwen-code-0-32-0-agent-team",
+   "importance": "brief",
+   "path": "Articles/QwenCode.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S17",
+    "S18"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "qwen-code",
+    "coding-agent",
+    "oss"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "公開時刻07時10分UTCは二次報道に基づく。"
+   },
+   "titleJa": "Qwen Code v0.32.0、Agent Teamの「提出」と「検証」を分けて表示。Skills実行は破壊的変更"
+  },
+  {
+   "announcedAt": "2026-12-26T16:24:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-26T16:24:00+09:00",
+   "id": "esmt-information-system-attack",
+   "importance": "brief",
+   "path": "Articles/Esmt.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S19",
+    "S20"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "esmt",
+    "semiconductor",
+    "data-leak"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "重大訊息公告は2026年12月26日15時24分（台湾時間）で、日本時間に換算。"
+   },
+   "titleJa": "晶豪科、情報システム攻撃と一部データ漏洩を開示。漏洩内容と影響は精査中"
+  },
+  {
+   "announcedAt": "2026-12-26T08:59:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-26T08:59:00+09:00",
+   "id": "rsa-authentication-manager-cve-2026-103052",
+   "importance": "brief",
+   "path": "Articles/Rsa.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S21",
+    "S24"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "rsa",
+    "cve",
+    "rce",
+    "authentication"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "CVEレコード公開は2026年12月25日23時59分UTCと二次報道が記録。公式アドバイザリ最終更新は11月16日。"
+   },
+   "titleJa": "RSA Authentication Manager未認証RCE、CVE公開は12月26日。修正版への更新とWeb Tier全台適用を"
+  },
+  {
+   "announcedAt": "2026-12-26",
+   "category": "networking",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-26",
+   "id": "solace-event-broker-cve-2026-146900",
+   "importance": "brief",
+   "path": "Articles/Solace.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S22",
+    "S25"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "solace",
+    "cve",
+    "event-broker",
+    "websocket"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "CVEレコードは2026年12月26日に公開、最終更新は同日02時44分UTCと二次集約が記録。修正版は11月24日公開。"
+   },
+   "titleJa": "Solace Event Broker、未認証で再起動させられるヒープオーバーフローのCVEが公開"
+  }
+ ],
+ "edition": "daily",
+ "finalCheckedAt": "2026-12-27T00:29:59+09:00",
+ "issueId": "daily-2026-12-26",
+ "periodEndExclusive": "2026-12-27T00:00:00+09:00",
+ "periodStart": "2026-12-26T00:00:00+09:00",
+ "preparedAt": "2026-12-27T00:31:51+09:00",
+ "reviewRef": "Review.json",
+ "rulesRevision": 2,
+ "scheduledAt": "2026-12-27T07:00:00+09:00",
+ "schemaVersion": 2,
+ "summary": "Blackboard LMS停止、Freenet 1.0、天胜一号3D近存GPGPU、Ling-3.3-flash正式発表、星鑰光子シリコンフォトニクス稼働式予定、Opus 5.6過剰慎重さ、authentik CVE公開、Hi3322V、LobeHub v2.3.12、Qwen Code v0.32.0、晶豪科攻撃開示、RSAとSolaceのCVE公開。",
+ "title": "TechScope 日刊 2026-12-26"
+}

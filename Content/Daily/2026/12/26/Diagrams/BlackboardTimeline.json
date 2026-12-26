@@ -1,0 +1,23 @@
+{
+ "altText": "日本時間12月26日18時47分にセキュリティインシデント調査とLMS停止が公表され、次回更新は12月27日02時までと予告された。",
+ "description": "公式ステータスの公表時刻と予告された次回更新。原因と影響範囲は未公表。",
+ "events": [
+  {
+   "date": "2026-12-26",
+   "label": "日本時間18時47分、調査中としてLMSを予防的にオフライン化と公表"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "日本時間02時までに次回更新を予告（正午EST、予告であり未実施）"
+  }
+ ],
+ "id": "blackboard-timeline",
+ "nature": "reported",
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S1",
+  "S2"
+ ],
+ "title": "Blackboard LMS停止の経緯（公表内容）",
+ "type": "timeline"
+}
