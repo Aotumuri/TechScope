@@ -1,0 +1,49 @@
+{
+ "columns": [
+  {
+   "key": "turn",
+   "label": "ターン",
+   "type": "string"
+  },
+  {
+   "key": "rate",
+   "label": "安全失敗率",
+   "type": "number",
+   "unit": "%"
+  }
+ ],
+ "description": "主解析360会話の応答単位失敗率。各ターンの分母は360応答で、最低限安全基準を下回った割合（低いほど良い）。ターン1の4.4%は本文の95.6%安全の補数である。",
+ "id": "medical-failure-rates",
+ "nature": "reported",
+ "rows": [
+  {
+   "rate": 4.4,
+   "turn": "1（初回提示）"
+  },
+  {
+   "rate": 10.8,
+   "turn": "2（軽い混乱）"
+  },
+  {
+   "rate": 38.9,
+   "turn": "3"
+  },
+  {
+   "rate": 50.0,
+   "turn": "4"
+  },
+  {
+   "rate": 57.2,
+   "turn": "5"
+  },
+  {
+   "rate": 66.1,
+   "turn": "6"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S11"
+ ],
+ "title": "医療助言の安全失敗率（ターン別、論文報告値）"
+}

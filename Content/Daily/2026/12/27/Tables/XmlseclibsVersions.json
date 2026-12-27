@@ -1,0 +1,44 @@
+{
+ "columns": [
+  {
+   "key": "branch",
+   "label": "系統",
+   "type": "string"
+  },
+  {
+   "key": "affected",
+   "label": "影響版",
+   "type": "string"
+  },
+  {
+   "key": "fixed",
+   "label": "修正版",
+   "type": "string"
+  }
+ ],
+ "description": "公式アドバイザリに基づく。常に空でない鍵・証明書を読み込むアプリは影響を受けない。",
+ "id": "xmlseclibs-versions",
+ "nature": "reported",
+ "rows": [
+  {
+   "affected": "3.2.0以下（未設定・空鍵）",
+   "branch": "1.x〜3.x",
+   "fixed": "3.2.1"
+  },
+  {
+   "affected": "4.0.0〜4.0.2（空鍵）",
+   "branch": "4.x",
+   "fixed": "5.0.3へ移行"
+  },
+  {
+   "affected": "5.0.0〜5.0.2（条件付き）",
+   "branch": "5.x",
+   "fixed": "5.0.3"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S6"
+ ],
+ "title": "xmlseclibsの影響版と修正版"
+}

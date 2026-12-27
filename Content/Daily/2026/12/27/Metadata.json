@@ -1,0 +1,346 @@
+{
+ "articles": [
+  {
+   "announcedAt": "2026-12-27T16:10:00+09:00",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "bsd-timeline"
+   ],
+   "eventAt": "2026-12-27T16:10:00+09:00",
+   "id": "openai-strong-bsd-proof-claim",
+   "importance": "major",
+   "path": "Articles/Bsd.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S1",
+    "S2"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "bsd",
+    "openai",
+    "lean",
+    "number-theory"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "原稿の日付は12月25日。二次出典がコミット06時53分UTC、PRマージ07時10分UTCと記録し日本時間に換算。"
+   },
+   "titleJa": "OpenAI、強BSD予想の証明を主張する原稿8本とLean形式化を公開。独立検証は未了"
+  },
+  {
+   "announcedAt": "2026-12-27T08:31:00+09:00",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "hbm4e-stats"
+   ],
+   "eventAt": "2026-12-27T08:31:00+09:00",
+   "id": "sk-hynix-hbm4e-mass-production",
+   "importance": "major",
+   "path": "Articles/Hbm4e.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S3",
+    "S4"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "sk-hynix",
+    "hbm4e",
+    "dram",
+    "ai-memory"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "公式リリースのPublishedは2026-12-26T23:31:00Zで日本時間に換算。"
+   },
+   "titleJa": "SK hynix、8層32GB HBM4Eの量産開始を前倒し。認定用供給が先行し大規模出荷は未定"
+  },
+  {
+   "announcedAt": "2026-12-27T06:24:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "blackboard-timeline-2"
+   ],
+   "eventAt": "2026-12-27T06:24:00+09:00",
+   "id": "blackboard-lms-outage-followup",
+   "importance": "major",
+   "path": "Articles/Blackboard.md",
+   "relatedArticleIds": [
+    "blackboard-lms-offline-security-incident"
+   ],
+   "sourceIds": [
+    "S5"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "blackboard",
+    "lms",
+    "security-incident",
+    "outage"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "公式ステータス更新は2026年12月26日16時24分ESTで日本時間に換算。"
+   },
+   "titleJa": "Blackboard LMS停止続報、影響は「限られた一部」とみられるが全地域停止が継続。復旧は12月28日朝以降"
+  },
+  {
+   "announcedAt": "2026-12-27T00:48:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-27T00:48:00+09:00",
+   "id": "xmlseclibs-empty-hmac-cve-2026-160417",
+   "importance": "major",
+   "path": "Articles/Xmlseclibs.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S6",
+    "S7"
+   ],
+   "tableRefs": [
+    "xmlseclibs-versions"
+   ],
+   "tags": [
+    "xmlseclibs",
+    "cve",
+    "saml",
+    "php"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "アドバイザリ公開は2026年12月26日15時48分UTC、CVE公開は21時34分UTCと二次出典が記録。日本時間に換算。"
+   },
+   "titleJa": "xmlseclibs、空のHMAC鍵でXML署名を偽造できる欠陥。修正版3.2.1／5.0.3へ更新を"
+  },
+  {
+   "announcedAt": "2026-12-27T08:44:00+09:00",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "vercel-routing"
+   ],
+   "eventAt": "2026-12-27T08:44:00+09:00",
+   "id": "vercel-ai-gateway-auto-routing",
+   "importance": "notable",
+   "path": "Articles/Vercel.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S8"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "vercel",
+    "ai-gateway",
+    "routing",
+    "llm"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "公式changelogのPublishedは2026-12-26T23:44+00:00で日本時間に換算。"
+   },
+   "titleJa": "Vercel AI Gateway、判定モデルが難易度で振り分けるAuto Routingを公開ベータ化"
+  },
+  {
+   "announcedAt": "2026-12-27T10:32:00+09:00",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-27T10:32:00+09:00",
+   "id": "uni-merge-qwen4-10in1",
+   "importance": "notable",
+   "path": "Articles/UniMerge.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S9",
+    "S10"
+   ],
+   "tableRefs": [
+    "unimerge-scores"
+   ],
+   "tags": [
+    "inclusionai",
+    "model-merging",
+    "qwen",
+    "open-weights"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "リポジトリ作成は2026年12月27日01時32分UTCと二次出典が記録し日本時間に換算。"
+   },
+   "titleJa": "inclusionAI、専門家モデル10件を再訓練なしで統合したUni-Merge-Qwen4を公開。AIMEは10点低下"
+  },
+  {
+   "announcedAt": "2026-12-27T03:25:12+09:00",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-27T03:25:12+09:00",
+   "id": "llm-medical-advice-abandonment",
+   "importance": "notable",
+   "path": "Articles/Medical.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S11",
+    "S12"
+   ],
+   "tableRefs": [
+    "medical-failure-rates"
+   ],
+   "tags": [
+    "llm",
+    "medical",
+    "safety",
+    "science"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "論文自体は対象日前にScienceへ掲載。本号は2026年12月26日18時25分UTCの報道と企業反論を扱い日本時間に換算。"
+   },
+   "titleJa": "Science論文、患者の反発でLLMが安全な医療助言を放棄。企業は製品版と異なると反論"
+  },
+  {
+   "announcedAt": "2026-12-27",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-27",
+   "id": "samsung-display-1100hz-qd-oled",
+   "importance": "notable",
+   "path": "Articles/SamsungDisplay.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S13"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "samsung-display",
+    "qd-oled",
+    "ces-2027",
+    "monitor"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "12月27日付の二次報道。時刻の記載がない。"
+   },
+   "titleJa": "Samsung Display、CES 2027で最大1,100HzのQD-OLEDを公開へ。発売時期は5K品のみ公表"
+  },
+  {
+   "announcedAt": "2026-12-27T00:33:43+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-27T00:33:43+09:00",
+   "id": "apache-mina-sshd-six-cves",
+   "importance": "notable",
+   "path": "Articles/Mina.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S14",
+    "S15"
+   ],
+   "tableRefs": [
+    "mina-cves"
+   ],
+   "tags": [
+    "apache-mina",
+    "sshd",
+    "cve",
+    "java"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "oss-security投稿は2026年12月26日15時33分43秒UTCで日本時間に換算。修正版2.21.0／3.0.0-M8は12月17日公開。"
+   },
+   "titleJa": "Apache MINA SSHD、認証回避を含む6件のCVEを公表。修正版は10日前に公開済み"
+  },
+  {
+   "announcedAt": "2026-12-27T20:10:39+09:00",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-27T20:10:39+09:00",
+   "id": "horizon-robotics-byd-investment",
+   "importance": "brief",
+   "path": "Articles/Horizon.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S18"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "horizon-robotics",
+    "byd",
+    "automotive-chip"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "開示を伝える報道は2026年12月27日19時10分39秒+08:00で日本時間に換算。契約締結は12月25日。"
+   },
+   "titleJa": "Horizon Robotics、BYD子会社から最大HK$7.8億を調達へ。半分はワラント全行使時の上限"
+  },
+  {
+   "announcedAt": "2026-12-27T06:34:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-27T06:34:00+09:00",
+   "id": "opensign-account-takeover-cve-2026-160414",
+   "importance": "brief",
+   "path": "Articles/OpenSign.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S19"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "opensign",
+    "cve",
+    "account-takeover"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "CVEレコード公開は2026年12月26日21時34分UTCと二次出典が記録し日本時間に換算。"
+   },
+   "titleJa": "OpenSign、推測可能な初期パスワードで署名者アカウントを乗っ取れる欠陥。修正版は未公開"
+  }
+ ],
+ "edition": "daily",
+ "finalCheckedAt": "2026-12-28T00:35:00+09:00",
+ "issueId": "daily-2026-12-27",
+ "periodEndExclusive": "2026-12-28T00:00:00+09:00",
+ "periodStart": "2026-12-27T00:00:00+09:00",
+ "preparedAt": "2026-12-28T00:41:00+09:00",
+ "reviewRef": "Review.json",
+ "rulesRevision": 2,
+ "scheduledAt": "2026-12-28T07:00:00+09:00",
+ "schemaVersion": 2,
+ "summary": "OpenAIの強BSD予想証明主張、SK hynix HBM4E量産開始、Blackboard停止続報、xmlseclibs署名偽造、Vercel Auto Routing、Uni-Merge-Qwen4、医療助言放棄のScience論文、Samsung Display 1,100Hz QD-OLED、Apache MINA SSHD 6件のCVE、Horizon Robotics調達、OpenSign乗っ取り欠陥。",
+ "title": "TechScope 日刊 2026-12-27"
+}

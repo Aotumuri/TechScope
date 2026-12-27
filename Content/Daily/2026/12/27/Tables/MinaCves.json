@@ -1,0 +1,61 @@
+{
+ "columns": [
+  {
+   "key": "cve",
+   "label": "CVE",
+   "type": "string"
+  },
+  {
+   "key": "cvss",
+   "label": "CVSS 3.1",
+   "type": "number",
+   "unit": "points"
+  },
+  {
+   "key": "issue",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "CVSS 3.1は、代表件は公式投稿、残りは二次出典が転記したApacheアドバイザリの値。修正版は全件2.21.0／3.0.0-M8。",
+ "id": "mina-cves",
+ "nature": "reported",
+ "rows": [
+  {
+   "cve": "CVE-2026-113878",
+   "cvss": 8.1,
+   "issue": "gssapi-with-micのMIC確認回避"
+  },
+  {
+   "cve": "CVE-2026-145781",
+   "cvss": 8.1,
+   "issue": "サービス再要求で試行制限回避・なりすまし"
+  },
+  {
+   "cve": "CVE-2026-133125",
+   "cvss": 7.5,
+   "issue": "認証前メモリ枯渇"
+  },
+  {
+   "cve": "CVE-2026-120321",
+   "cvss": 6.5,
+   "issue": "SFTPファイルハンドル漏れ"
+  },
+  {
+   "cve": "CVE-2026-124322",
+   "cvss": 6.5,
+   "issue": "WinSCP向けシェルのメモリ枯渇"
+  },
+  {
+   "cve": "CVE-2026-147699",
+   "cvss": 5.9,
+   "issue": "クライアントの鍵交換前データ受理"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S14",
+  "S15"
+ ],
+ "title": "Apache MINA SSHDの6件のCVE"
+}

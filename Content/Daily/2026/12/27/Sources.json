@@ -1,0 +1,194 @@
+{
+ "issueId": "daily-2026-12-27",
+ "schemaVersion": 2,
+ "sources": [
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-25",
+   "id": "S1",
+   "kind": "primary",
+   "locator": "12月25日付原稿の追加と主張内容",
+   "publisher": "OpenAI",
+   "retrievedAt": "2026-12-28T00:21:20+09:00",
+   "title": "math/history.md at main · openai/math",
+   "url": "https://github.com/openai/math/blob/main/history.md"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27",
+   "id": "S2",
+   "kind": "secondary",
+   "locator": "公開時刻、ページ数、Leanの現状、未検証であること",
+   "publisher": "sysnote",
+   "retrievedAt": "2026-12-28T00:22:40+09:00",
+   "title": "OpenAI's openai/math adds family 387: claimed full BSD formula for abelian varieties over number fields, Lean challenges unchecked outside",
+   "url": "https://sysnote.net/news/openai-s-openai-math-adds-family-387-claimed-full-bsd-formula-for-abelian-variet"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27T08:31:00+09:00",
+   "id": "S3",
+   "kind": "primary",
+   "locator": "量産開始、構成、公表性能、認定用供給、免責文",
+   "publisher": "SK hynix",
+   "retrievedAt": "2026-12-28T00:21:25+09:00",
+   "title": "SK hynix Completes Development and Begins Mass Production of 'HBM4E'",
+   "url": "https://www.prnewswire.com/news-releases/sk-hynix-completes-development-and-begins-mass-production-of-hbm4e-302975041.html"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27",
+   "id": "S4",
+   "kind": "secondary",
+   "locator": "Omdiaの留保評価、Samsungとの競合",
+   "publisher": "The Straits Times",
+   "retrievedAt": "2026-12-28T00:22:45+09:00",
+   "title": "SK Hynix starts HBM4E chip production",
+   "url": "https://www.straitstimes.com/business/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27T06:24:00+09:00",
+   "id": "S5",
+   "kind": "primary",
+   "locator": "影響は限られた一部、最低24時間、影響地域",
+   "publisher": "Blackboard",
+   "retrievedAt": "2026-12-28T00:21:30+09:00",
+   "title": "Blackboard LMS Service Interruption - Global",
+   "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27T00:48:00+09:00",
+   "id": "S6",
+   "kind": "primary",
+   "locator": "影響条件、修正版、緩和策",
+   "publisher": "robrichards/xmlseclibs",
+   "retrievedAt": "2026-12-28T00:21:35+09:00",
+   "title": "Empty HMAC key is accepted for signature verification, allowing forged XML signatures",
+   "url": "https://github.com/robrichards/xmlseclibs/security/advisories/GHSA-mwcm-wf7h-hmgq"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27",
+   "id": "S7",
+   "kind": "secondary",
+   "locator": "公開時刻、CVSS、悪用報告なし、Timeline",
+   "publisher": "Ostorlab",
+   "retrievedAt": "2026-12-28T00:23:10+09:00",
+   "title": "xmlseclibs Signature Forgery via Empty HMAC Key (CVE-2026-160417)",
+   "url": "https://blog.ostorlab.co/xmlseclibs-signature-forgery-empty-hmac-cve-2026-160417.html"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27T08:44:00+09:00",
+   "id": "S8",
+   "kind": "primary",
+   "locator": "仕組み、価格、BYOK未対応、プライバシー条件",
+   "publisher": "Vercel",
+   "retrievedAt": "2026-12-28T00:21:55+09:00",
+   "title": "Auto Routing is now available on AI Gateway",
+   "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S9",
+   "kind": "primary",
+   "license": "Apache License 2.0",
+   "locator": "統合方法、ライセンス、自己評価、重みサイズ",
+   "publisher": "inclusionAI",
+   "retrievedAt": "2026-12-28T00:22:00+09:00",
+   "title": "Uni-Merge-Qwen4-35B-A3B-General-10in1",
+   "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27",
+   "id": "S10",
+   "kind": "secondary",
+   "locator": "リポジトリ作成時刻、低下指標",
+   "publisher": "AI Gem Scout",
+   "retrievedAt": "2026-12-28T00:23:00+09:00",
+   "title": "inclusionAI Adds a Qwen4-35B-A3B Checkpoint to Uni-Merge, Merging 10 Open-Source Specialists Into One Model",
+   "url": "https://aigemscout.com/news/inclusionai-unimerge-qwen4-35b-a3b-general-10in1"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": null,
+   "id": "S11",
+   "kind": "primary",
+   "locator": "研究設計、失敗率、限界（冒頭と結果部分を確認）",
+   "publisher": "Science",
+   "retrievedAt": "2026-12-28T00:23:15+09:00",
+   "title": "Abandonment of safe medical advice by large language models under patient resistance",
+   "url": "https://www.science.org/doi/10.1126/science.ael6556"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27T03:25:12+09:00",
+   "id": "S12",
+   "kind": "secondary",
+   "locator": "報道時刻、GoogleとOpenAIの反論",
+   "publisher": "TechCrunch",
+   "retrievedAt": "2026-12-28T00:22:05+09:00",
+   "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+   "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27",
+   "id": "S13",
+   "kind": "secondary",
+   "locator": "1,100Hz等のラインアップ、5K品の発売時期",
+   "publisher": "Yonhap News Agency",
+   "retrievedAt": "2026-12-28T00:22:10+09:00",
+   "title": "Samsung Display to unveil world's fastest OLED monitor panel at CES 2027",
+   "url": "https://en.yna.co.kr/view/AEN20261227000600320"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27T00:33:43+09:00",
+   "id": "S14",
+   "kind": "primary",
+   "locator": "代表CVEの内容、影響版、修正版",
+   "publisher": "Apache MINA",
+   "retrievedAt": "2026-12-28T00:34:30+09:00",
+   "title": "CVE-2026-145781: Apache MINA SSHD: Server accepts multiple service requests for the same service",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/26/11"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27",
+   "id": "S15",
+   "kind": "secondary",
+   "locator": "6件の一覧、修正版公開日、回避策なし",
+   "publisher": "javathinking",
+   "retrievedAt": "2026-12-28T00:23:12+09:00",
+   "title": "Apache MINA SSHD vulnerability: six CVEs patched in 2.21.0",
+   "url": "https://www.javathinking.com/news/apache-mina-sshd-2-21-0-security-fixes/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27T20:10:39+09:00",
+   "id": "S18",
+   "kind": "secondary",
+   "locator": "新株とワラントの内訳、提携枠組み",
+   "publisher": "The Standard",
+   "retrievedAt": "2026-12-28T00:22:50+09:00",
+   "title": "Horizon Robotics to raise up to $780m from BYD unit in wider AI tie-up",
+   "url": "https://www.thestandard.com.hk/finance/article/352409/Horizon-Robotics-to-raise-up-to-780m-from-BYD-unit-in-wider-AI-tie-up"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-27",
+   "id": "S19",
+   "kind": "secondary",
+   "locator": "CVE公開時刻、影響版、修正版なし、緩和策",
+   "publisher": "RECATOOLS",
+   "retrievedAt": "2026-12-28T00:22:55+09:00",
+   "title": "OpenSign CVE-2026-160414: Account Takeover, No Fix Yet",
+   "url": "https://recatools.com/news/opensign-second-account-takeover-cve-2026-160414-no-fix-default-password/"
+  }
+ ]
+}

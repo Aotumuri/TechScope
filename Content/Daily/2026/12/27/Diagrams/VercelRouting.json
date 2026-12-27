@@ -1,0 +1,28 @@
+{
+ "after": {
+  "items": [
+   "判定モデルが難易度を4段階で評価する",
+   "能力と推定コストで振り分ける",
+   "キャッシュが温かい間は原則同一モデルに固定（例外あり）"
+  ],
+  "label": "vercel/auto"
+ },
+ "altText": "従来はアプリが個別モデルを指定し、Auto Routingでは判定モデルが難易度で振り分ける。",
+ "before": {
+  "items": [
+   "アプリがモデル名を固定する",
+   "難易度によらず同じモデルが答える",
+   "キャッシュは同一モデル内で保たれる"
+  ],
+  "label": "単一モデルを固定指定した場合"
+ },
+ "description": "概念図。振り分け先はキュレーションで将来変わり得る。",
+ "id": "vercel-routing",
+ "nature": "conceptual",
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S8"
+ ],
+ "title": "モデル指定とAuto Routingの違い",
+ "type": "beforeAfter"
+}

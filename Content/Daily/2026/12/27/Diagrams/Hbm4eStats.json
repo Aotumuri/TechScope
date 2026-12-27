@@ -1,0 +1,41 @@
+{
+ "altText": "容量32GB、ピン当たり16Gbps超、電力効率20%超改善の3枚のカード。いずれも同社公表値。",
+ "cards": [
+  {
+   "label": "容量（8層）",
+   "note": "32Gbダイ×8層",
+   "sourceIds": [
+    "S3"
+   ],
+   "unit": "GB",
+   "value": "32"
+  },
+  {
+   "label": "ピン当たり速度",
+   "note": "同社公表値",
+   "sourceIds": [
+    "S3"
+   ],
+   "unit": "Gbps",
+   "value": "16超"
+  },
+  {
+   "label": "電力効率改善",
+   "note": "HBM4比、同社公表値",
+   "sourceIds": [
+    "S3"
+   ],
+   "unit": "%",
+   "value": "20超"
+  }
+ ],
+ "description": "同社公表値であり独立検証値ではない。32Gbダイ8層で32GB。",
+ "id": "hbm4e-stats",
+ "nature": "reported",
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S3"
+ ],
+ "title": "HBM4E 8層品の公表値（SK hynix主張）",
+ "type": "statCards"
+}

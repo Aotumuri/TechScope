@@ -1,0 +1,62 @@
+{
+ "columns": [
+  {
+   "key": "metric",
+   "label": "指標",
+   "type": "string"
+  },
+  {
+   "key": "base",
+   "label": "基盤モデル",
+   "type": "number",
+   "unit": "スコア"
+  },
+  {
+   "key": "merged",
+   "label": "Uni-Merge",
+   "type": "number",
+   "unit": "スコア"
+  }
+ ],
+ "description": "発表元の自己評価であり独立再現ではない。%表記の行と原典に単位表記がない行が混在するため、列unitは中立的に「スコア」とした。19ベンチマーク平均と個別指標は包含関係にあり得るため、独立した改善として二重に数えない。低下指標は二次出典がモデルカード全表から指摘した値。",
+ "id": "unimerge-scores",
+ "nature": "reported",
+ "rows": [
+  {
+   "base": 75.13,
+   "merged": 77.64,
+   "metric": "19ベンチマーク平均 (%)"
+  },
+  {
+   "base": 60.6,
+   "merged": 78.0,
+   "metric": "SecEval (%)"
+  },
+  {
+   "base": 59.81,
+   "merged": 76.08,
+   "metric": "C-Eval (%)"
+  },
+  {
+   "base": 77.5,
+   "merged": 67.5,
+   "metric": "AIME-2025（原典単位表記なし）"
+  },
+  {
+   "base": 76.26,
+   "merged": 74.75,
+   "metric": "GPQA-Diamond（同上）"
+  },
+  {
+   "base": 51.81,
+   "merged": 49.67,
+   "metric": "OR-Bench（原典単位表記なし）"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S9",
+  "S10"
+ ],
+ "title": "Uni-Merge-Qwen4の自己評価（基盤モデルとの比較）"
+}

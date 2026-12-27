@@ -1,0 +1,111 @@
+{
+ "checks": [
+  {
+   "name": "fact-source",
+   "nameJa": "事実・出典",
+   "result": "pass"
+  },
+  {
+   "name": "technical-figures-licenses",
+   "nameJa": "技術・図表・ライセンス",
+   "result": "pass"
+  },
+  {
+   "name": "reader",
+   "nameJa": "読者",
+   "result": "pass"
+  }
+ ],
+ "decision": "pass",
+ "draftDigest": "sha256:df759cf00c14ed49eeafb29d01ae1ee9a047e86853ec69a47cbebbe82064044f",
+ "issueId": "daily-2026-12-27",
+ "privateRecordNote": "分野別候補と採否理由、審査の全経緯と省略した指摘の詳細は、公開されない作業記録に残されている。",
+ "reviewMethod": "Three independent AI review runs (fact-source, technical-figures-licenses, reader), separate from the editor. All tracks initially failed with majors; majors were fixed (including withdrawing two articles whose date attribution could not be proven) and re-reviewed in separate runs until all passed with zero unresolved majors. AI review is not human verification.",
+ "reviewRoles": [
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "summaryの「第7世代HBM」という世代数えは引用出典に記載がない。",
+     "reasonNotAddressed": "minor指摘であり結論を変えないため、次号以降の表記改善として記録する。",
+     "severity": "minor",
+     "suggestion": "出典で裏付けられる表現に改めるか、世代数えの根拠を追加する。",
+     "target": "sk-hynix-hbm4e-mass-production"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 10,
+   "minorOmittedCount": 9,
+   "role": "fact-source",
+   "summaryJa": "初回major6件を修正し再審査でpass。残るminorは結論を変えない。"
+  },
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "Sources.jsonの出典番号がS15の次にS18・S19へ飛び、S16・S17が欠番である。",
+     "reasonNotAddressed": "参照切れはなく形式エラーではないため、番号付けの改善として記録する。",
+     "severity": "minor",
+     "suggestion": "取り下げた記事の出典番号を詰めて連続させる。",
+     "target": "daily-2026-12-27"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 1,
+   "minorOmittedCount": 0,
+   "role": "technical",
+   "summaryJa": "初回major7件と再審査のmajor1件を修正し、再審査2回目でpass。"
+  },
+  {
+   "comprehensionChecks": [
+    {
+     "differenceFromBefore": "12月19日の主張は楕円曲線の階数一致という弱い形で先の係数は未決定だった。今回は対象がアーベル多様体一般に広がり、係数の正確な値まで主張する点がはるかに強い。",
+     "target": "openai-strong-bsd-proof-claim",
+     "uses": "現時点で実務に使える成果ではなく、数学者とLean検証者が正しさを確かめる対象である。成立すれば有理点の構造を解析側の量から精密に読み取れる理論が完成する。",
+     "whatIsNew": "OpenAIがBSD予想の強い形を証明したと主張する原稿8本とLean形式化を公開した。外部査読もLeanの独立再ビルドも確認できておらず、証明されたとはまだ言えない。"
+    },
+    {
+     "differenceFromBefore": "先にサンプル出荷していた12層48GB品ではなく、需要が移った8層32GB品を先に量産へ回した。性能値は同社公表値で独立検証はない。",
+     "target": "sk-hynix-hbm4e-mass-production",
+     "uses": "AIアクセラレータ向け高速メモリとして顧客が採用可否を評価する段階に入った。「量産開始」を大量出荷開始と読むのは誤りである。",
+     "whatIsNew": "SK hynixがHBM4Eの8層32GB品の開発完了と量産開始を前倒しで発表した。供給先は顧客認定用で、顧客名・数量・価格・大規模出荷時期は未公表である。"
+    },
+    {
+     "differenceFromBefore": "前号の世界規模停止から影響範囲の見立ては一部顧客へ絞られたが、予防的停止の範囲は全地域のままで、両者は矛盾しない。",
+     "target": "blackboard-lms-outage-followup",
+     "uses": "利用機関は対象日中の復旧を前提にせず代替手段を維持すべきであり、原因やデータ影響の続報確認も必要である。",
+     "whatIsNew": "Blackboardは影響顧客が「限られた一部」とみて特定中だと更新した。LMSは全地域で停止が続き、復旧は早くても日本時間12月28日06時24分以降である。"
+    },
+    {
+     "differenceFromBefore": "常に空でない鍵・証明書を読み込むアプリは影響を受けず、入っているだけでは即突破ではない。修正版は3.2.1と5.0.3で4.x用修正版はない。",
+     "target": "xmlseclibs-empty-hmac-cve-2026-160417",
+     "uses": "運用者は依存関係を棚卸しし、修正版への更新と検証経路で鍵が読み込まれているかの確認をセットで行う必要がある。",
+     "whatIsNew": "xmlseclibsに空のHMAC鍵を受け入れて署名検証を通す欠陥が公表された。誰でも計算できる空鍵の署名で認証情報を含むXMLを受理させ得る。"
+    }
+   ],
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "BF16、Sparse-MoE、GGUF等の用語と各ベンチマークが何を測るかが未説明である。",
+     "reasonNotAddressed": "minor指摘であり核心の理解を妨げないため、改善候補として記録する。",
+     "severity": "minor",
+     "suggestion": "指標の分野と用語を本文で補足する。",
+     "target": "uni-merge-qwen4-10in1"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 9,
+   "minorOmittedCount": 8,
+   "role": "reader",
+   "summaryJa": "初回major3件を修正し再審査でpass。残るminorは用語補足等である。"
+  }
+ ],
+ "reviewedAt": "2026-12-28T00:41:36+09:00",
+ "reviewerCount": 3,
+ "schemaVersion": 2,
+ "summaryJa": "初回審査は事実・出典major6件、技術・図表・ライセンスmajor7件、読者major3件でfail。majorを修正し、対象日への帰属を証明できない2記事を取り下げて再審査し、再審査で見つかったmajorも修正したうえで、最終的に全系統pass、未解決major 0となった。AI審査は人手検証ではない。",
+ "unresolvedMajorCount": 0
+}
