@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "export-controls-clocks",
+  "title": "S.6088の主な期限（15日は事前提出）",
+  "description": "15日を除き成立日が起点。未署名の間は期限は始まっていない。15日だけは許可承認の15日以上前に議会へ提出する事前提出であり、他と性質が逆である。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "item",
+      "label": "項目",
+      "type": "string"
+    },
+    {
+      "key": "days",
+      "label": "期限",
+      "type": "number",
+      "unit": "日"
+    },
+    {
+      "key": "note",
+      "label": "内容",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "item": "議会への事前提出",
+      "days": 15,
+      "note": "covered品目の許可承認の15日以上前"
+    },
+    {
+      "item": "遠隔アクセス規則",
+      "days": 60,
+      "note": "成立後60日以内に最終規則を公表"
+    },
+    {
+      "item": "製造装置レビュー",
+      "days": 90,
+      "note": "成立後90日以内の製造装置関連レビュー"
+    },
+    {
+      "item": "同盟国調整",
+      "days": 150,
+      "note": "成立後150日以内の同盟国との調整期限"
+    },
+    {
+      "item": "AI戦略提出",
+      "days": 180,
+      "note": "成立後180日以内に戦略を議会へ提出"
+    }
+  ],
+  "sourceIds": [
+    "S6"
+  ]
+}

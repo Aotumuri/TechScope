@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "id": "gated-access-compare",
+  "type": "beforeAfter",
+  "title": "統制の置き場所の分岐",
+  "description": "一般提供して依頼を分類する方式と、利用者を審査して限定開放する方式の比較。",
+  "altText": "時系列ではなく2方式の比較。Anthropicは一般提供し危険領域の依頼を旧モデルへ振り替える。OpenAIは審査済み相手にだけ最先端モデルを開く。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S1",
+    "S3",
+    "S4"
+  ],
+  "before": {
+    "label": "比較軸1 Anthropic型: 依頼を分類",
+    "items": [
+      "一般提供・価格据え置き",
+      "生物・暗号・事前学習は旧モデルへ",
+      "誤判定が利用体験を左右"
+    ]
+  },
+  "after": {
+    "label": "比較軸2 OpenAI型: 利用者を審査",
+    "items": [
+      "招待・選定顧客のみ",
+      "価格・一般提供時期は未公表",
+      "外部検証が難しい"
+    ]
+  }
+}

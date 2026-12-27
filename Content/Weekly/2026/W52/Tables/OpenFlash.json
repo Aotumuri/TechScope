@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "id": "open-flash-loop-compare",
+  "title": "オープン側4件の提供形態と規模",
+  "description": "規模と条件は各社発表。ベンチマーク条件が異なるため順位付けしない。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデル",
+      "type": "string"
+    },
+    {
+      "key": "scale",
+      "label": "規模",
+      "type": "string"
+    },
+    {
+      "key": "context",
+      "label": "文脈",
+      "type": "string"
+    },
+    {
+      "key": "license",
+      "label": "ライセンス・提供",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "model": "Ling-3.3-flash",
+      "scale": "総560B・活性25B",
+      "context": "1Mトークン",
+      "license": "MIT公開"
+    },
+    {
+      "model": "Kimi K3.2 Flash",
+      "scale": "未公表",
+      "context": "1Mトークン",
+      "license": "ライセンス未提示。製品提供開始、API・重み未提供"
+    },
+    {
+      "model": "Dory2.0 4B",
+      "scale": "4B、Loop 1〜4回、BF16等",
+      "context": "256Kトークン",
+      "license": "OpenMDW-1.1"
+    },
+    {
+      "model": "LLM-jp-4.2-8b",
+      "scale": "約86億",
+      "context": "65,536トークン",
+      "license": "Apache-2.0"
+    }
+  ],
+  "sourceIds": [
+    "S12",
+    "S13",
+    "S14",
+    "S15"
+  ]
+}

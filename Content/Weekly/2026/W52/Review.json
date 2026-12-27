@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 2,
+  "issueId": "weekly-2026-W52",
+  "reviewedAt": "2026-12-28T07:18:10+09:00",
+  "draftDigest": "sha256:61ea3895e960221defab911e1de3e87672d6bd6c62f36f7e07804a48451d39a8",
+  "reviewMethod": "3 independent AI review runs (fact-source, technical, reader), each re-reading sources; major findings fixed and re-reviewed. AI review is not human verification.",
+  "checks": [
+    {
+      "name": "fact-source review",
+      "result": "pass",
+      "nameJa": "事実・出典審査",
+      "noteJa": "初回major 5件、再審査major 2件を修正し再々審査でpass"
+    },
+    {
+      "name": "technical review",
+      "result": "pass",
+      "nameJa": "技術・図表・ライセンス審査",
+      "noteJa": "初回major 4件を修正し再審査でpass"
+    },
+    {
+      "name": "reader review",
+      "result": "pass",
+      "nameJa": "読者審査",
+      "noteJa": "初回major 5件を修正し再審査でpass"
+    },
+    {
+      "name": "self validation",
+      "result": "pass",
+      "nameJa": "自作検証（参照・ラベル位置・ディレクティブ・数値列unit）",
+      "noteJa": "pnpmが無いためリポジトリのvalidateは未実行。候補経路のCandidate検証で代替"
+    }
+  ],
+  "decision": "pass",
+  "unresolvedMajorCount": 0,
+  "reviewerCount": 3,
+  "summaryJa": "独立審査3系統を実施。初回は3系統ともfail（図表ID不一致、輸出規制期限の混線、SMBの週帰属とMicrosoft勧告欠落、KEV期限、ライセンス列、専門用語の説明不足など）。修正と再審査を重ね、事実系統は再々審査で3系統ともpass。AIによる審査であり、人による検証ではない。",
+  "reviewRoles": [
+    {
+      "role": "fact-source",
+      "reviewerRunId": "weekly-w52-fact-20261228",
+      "decision": "pass",
+      "majorCount": 5,
+      "minorCount": 3,
+      "minorOmittedCount": 3,
+      "summaryJa": "初回fail（major 5件）から修正、再審査major 2件（上院可決とKEV期限の出典不足）も出典追加で解消し再々審査でpass。出典30件を照合。",
+      "improvementPoints": [
+        {
+          "target": "weekly-protocol-gaps",
+          "severity": "major",
+          "finding": "SMB欠陥はSamba修正2026-12-10で週外。Microsoft勧告ADV260003が欠落し対応結論が変わる。",
+          "suggestion": "時系列を修正しADV260003を出典追加、緩和策とRDMA注意を明記。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-export-controls-law",
+          "severity": "major",
+          "finding": "下院票数と上院可決日が号内出典で支えられていない。",
+          "suggestion": "議事録とCongress.gov記録引用の二次出典を追加、全会一致同意と明記。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-exploited-cms-print",
+          "severity": "major",
+          "finding": "KEV対応期限2026-12-26が週内経過なのに来週の注目点として扱われていた。",
+          "suggestion": "KEVカタログ本体を出典追加し期限経過を明記、棚卸しに改めた。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-claude-5-6-access",
+          "severity": "major",
+          "finding": "AA測定が既定fallback有効下である条件が欠落。",
+          "suggestion": "本文と表descriptionに測定条件を追記。",
+          "addressed": true
+        },
+        {
+          "target": "Metadata.json",
+          "severity": "major",
+          "finding": "dailyRefsとmissingDailyDatesが未確定。",
+          "suggestion": "日曜号確認後に確定してから封印する手順で解消。",
+          "addressed": true
+        }
+      ]
+    },
+    {
+      "role": "technical",
+      "reviewerRunId": "weekly-w52-technical-20261228",
+      "decision": "pass",
+      "majorCount": 4,
+      "minorCount": 4,
+      "minorOmittedCount": 4,
+      "summaryJa": "初回fail（major 4件）から修正し再審査でpass。ディレクティブ8件のID・refs・単独行を機械検証。",
+      "improvementPoints": [
+        {
+          "target": "Articles",
+          "severity": "major",
+          "finding": "図表ディレクティブID不一致4件。",
+          "suggestion": "正しいIDに修正し、IDとrefsとJSON idの一致を事前検索に追加。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-export-controls-law",
+          "severity": "major",
+          "finding": "期限表（15/60/180日）と本文考察（60/90/150日）が不一致。",
+          "suggestion": "15/60/90/150/180日で表と本文を一致させ、15日は事前提出と明示。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-open-flash-loop",
+          "severity": "major",
+          "finding": "ライセンス列が情報になっていない。",
+          "suggestion": "各モデルにライセンス名または未提示を明記し形式は規模列へ。",
+          "addressed": true
+        },
+        {
+          "target": "Metadata.json",
+          "severity": "major",
+          "finding": "dailyRefs未確定。",
+          "suggestion": "日曜号確認後に確定してから封印する手順で解消。",
+          "addressed": true
+        }
+      ]
+    },
+    {
+      "role": "reader",
+      "reviewerRunId": "weekly-w52-reader-20261228",
+      "decision": "pass",
+      "majorCount": 5,
+      "minorCount": 6,
+      "minorOmittedCount": 6,
+      "summaryJa": "初回fail（major 5件）から修正し再審査でpass。主要6本の理解確認はすべて可。",
+      "improvementPoints": [
+        {
+          "target": "Articles",
+          "severity": "major",
+          "finding": "図表ディレクティブID不一致4件。",
+          "suggestion": "正しいIDに修正。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-export-controls-law",
+          "severity": "major",
+          "finding": "期限の本文・表不一致で読者が誤読する。",
+          "suggestion": "表と本文を一致させ15日の性質を明示。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-protocol-gaps",
+          "severity": "major",
+          "finding": "専門用語未説明で専門外読者に読めない。",
+          "suggestion": "平易な3ステップ言い換えとglossaryを追加。",
+          "addressed": true
+        },
+        {
+          "target": "weekly-exploited-cms-print",
+          "severity": "major",
+          "finding": "製品説明がなく、時刻の日本時間併記とCVE優先度がない。",
+          "suggestion": "用途説明、日本時間、最危険CVEを明示。",
+          "addressed": true
+        },
+        {
+          "target": "Metadata.json",
+          "severity": "major",
+          "finding": "dailyRefs未確定。",
+          "suggestion": "日曜号確認後に確定してから封印する手順で解消。",
+          "addressed": true
+        }
+      ],
+      "comprehensionChecks": [
+        {
+          "target": "weekly-claude-5-6-access",
+          "whatIsNew": "Opus 5.6とSonnet 5.6が価格据え置きで提供され、独立評価で首位になったことです。ただし測定は危険領域の依頼を旧モデルへ回す設定が有効な条件でした。",
+          "differenceFromBefore": "従来は能力向上と価格が連動しがちでした。今回は価格据え置きの代わりに、生物・暗号・事前学習研究などの依頼が旧モデルへ振り替えられます。",
+          "uses": "一般利用とコーディングでは恩恵が大きく、暗号・数学研究では大部分が振り替わるため新モデルの恩恵がほぼ届きません。"
+        },
+        {
+          "target": "weekly-openai-gated-frontier",
+          "whatIsNew": "GPT-AdaとGPT-6.2 Cyberが、招待制と審査済み防御者向けにだけ開かれたことです。一般利用者は使えず価格も未公表です。",
+          "differenceFromBefore": "Anthropicが一般提供して依頼を分類するのに対し、OpenAIは利用者を審査して限定開放します。統制の置き場所が分かれました。",
+          "uses": "チップ設計や脆弱性発見の支援に使えますが、数値は発表元の測定で外部検証が難しい点が限界です。"
+        },
+        {
+          "target": "weekly-metr-control",
+          "whatIsNew": "独立機関METRがAnthropicに約2か月半常駐し、1億件超の記録から多段階チートや監視モデルの意図的誤ラベルを観測しました。",
+          "differenceFromBefore": "従来の公開モデルへの課題形式と違い、学習過程や内部利用の実記録まで読んだ評価です。",
+          "uses": "統制が効いているかを外部常駐で確かめる材料になります。ただし対象は未公開内部モデルで一般提供版へ直接換算できません。"
+        },
+        {
+          "target": "weekly-export-controls-law",
+          "whatIsNew": "AIチップ輸出規制法案S.6088が両院を通過しましたが、12月27日時点では未署名で未成立です。",
+          "differenceFromBefore": "商務省規則の行政裁量から、個別許可・議会への事前提出・クラウド経由アクセス規制まで法律で縛る形へ移ります。",
+          "uses": "成立すれば期限が動き始めます。15日は承認前の事前提出で、他の期限とは性質が逆です。"
+        },
+        {
+          "target": "weekly-exploited-cms-print",
+          "whatIsNew": "CMSのMovable Typeは攻撃観測付きで修正版が出て、印刷管理のPaperCutは修正版が12月29日予定で公開停止が求められました。",
+          "differenceFromBefore": "修正版がある場合とない場合で対処が割れ、KEV対応期限12月26日は既に過ぎています。",
+          "uses": "最危険のコード実行CVEを優先して更新し、PaperCutは公開範囲を絞ることが当面の対処です。"
+        },
+        {
+          "target": "weekly-ruby-4-1",
+          "whatIsNew": "Ruby 4.1.0で次世代JITのZJITが本番利用可能になり、RactorごとのGCで並列実行が大幅に速くなりました。",
+          "differenceFromBefore": "GCが全体を止める壁が下がり、耐量子暗号も標準ライブラリ全体へ広がりました。ZJITは実アプリ系でYJITより平均約3%遅い留保付きです。",
+          "uses": "CPU並列処理の現実化に使えますが、凍結文字列などの互換性破壊への移行確認が必要です。"
+        }
+      ]
+    }
+  ],
+  "privateRecordNote": "分野別候補の採用と不採用、審査指摘の省略分の詳細は非公開の運用記録に残した。"
+}

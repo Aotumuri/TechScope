@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "compute-supply-stage",
+  "title": "量産開始と出荷開始の段階差",
+  "description": "量産入りと顧客向け本格出荷は別段階。時期は各社発表。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "item",
+      "label": "製品",
+      "type": "string"
+    },
+    {
+      "key": "stage",
+      "label": "到達段階",
+      "type": "string"
+    },
+    {
+      "key": "next",
+      "label": "次の段階",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "item": "SK hynix HBM4E 8-High 32GB",
+      "stage": "量産開始（12月27日発表）",
+      "next": "顧客評価と本格出荷（時期未公表）"
+    },
+    {
+      "item": "SK hynix HBM4E 12-High 48GB",
+      "stage": "サンプル出荷中（6月から）",
+      "next": "量産時期は未公表"
+    },
+    {
+      "item": "AMD EPYC 9006 SP8",
+      "stage": "量産入り（128コア先行）",
+      "next": "パートナー出荷2027年上半期見込み"
+    }
+  ],
+  "sourceIds": [
+    "S16",
+    "S17"
+  ]
+}

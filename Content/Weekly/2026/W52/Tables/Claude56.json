@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "id": "claude-5-6-compare",
+  "title": "Claude 5.6の価格と独立評価（条件付き）",
+  "description": "価格はAnthropic公式、指数と費用はArtificial Analysisの測定（既定fallback有効下）。effort設定で値が変わる。指数はOpus 5.6 xhighとFable 5.2 maxが同点62で、effort設定は異なる。空欄は未公表。",
+  "nature": "reported",
+  "columns": [
+    {
+      "key": "model",
+      "label": "モデルと設定",
+      "type": "string"
+    },
+    {
+      "key": "input",
+      "label": "入力価格",
+      "type": "number",
+      "unit": "ドル/100万トークン"
+    },
+    {
+      "key": "output",
+      "label": "出力価格",
+      "type": "number",
+      "unit": "ドル/100万トークン"
+    },
+    {
+      "key": "index",
+      "label": "AA指数v5.1",
+      "type": "number",
+      "unit": "点"
+    },
+    {
+      "key": "cost",
+      "label": "タスク当たり費用",
+      "type": "number",
+      "unit": "ドル"
+    }
+  ],
+  "rows": [
+    {
+      "model": "Opus 5.6 (max)",
+      "input": 4,
+      "output": 20,
+      "index": 65,
+      "cost": null
+    },
+    {
+      "model": "Opus 5.6 (xhigh)",
+      "input": 4,
+      "output": 20,
+      "index": 62,
+      "cost": 3.35
+    },
+    {
+      "model": "Sonnet 5.6 (max)",
+      "input": 2,
+      "output": 10,
+      "index": 59,
+      "cost": null
+    },
+    {
+      "model": "Fable 5.2 (max、比較)",
+      "input": null,
+      "output": null,
+      "index": 62,
+      "cost": 32.63
+    }
+  ],
+  "sourceIds": [
+    "S1",
+    "S2"
+  ]
+}

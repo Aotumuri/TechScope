@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "dory-loop-average",
+  "type": "bar",
+  "title": "Dory2.0のLoop回数と13ベンチマーク平均（NVIDIA測定）",
+  "description": "同一ハーネスでNVIDIAが測定。独立再現ではない。",
+  "altText": "1ループ43.3、2ループ55.0、3ループ57.8、4ループ58.6。",
+  "x": {
+    "key": "loops",
+    "label": "Loop回数",
+    "kind": "category"
+  },
+  "y": {
+    "key": "score",
+    "label": "平均スコア",
+    "unit": "点",
+    "min": 0
+  },
+  "valueOrigin": "reported",
+  "nature": "reported",
+  "conditions": "NVIDIAがNeMo Gym / NeMo Evaluator SDKで測定した13ベンチマークの単純平均。Loop回数が増えるほど推論計算量も増える。",
+  "rows": [
+    {
+      "loops": "1回",
+      "score": 43.3
+    },
+    {
+      "loops": "2回",
+      "score": 55.0
+    },
+    {
+      "loops": "3回",
+      "score": 57.8
+    },
+    {
+      "loops": "4回",
+      "score": 58.6
+    }
+  ],
+  "sourceIds": [
+    "S14"
+  ]
+}

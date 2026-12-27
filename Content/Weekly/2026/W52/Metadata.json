@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 2,
+  "issueId": "weekly-2026-W52",
+  "edition": "weekly",
+  "rulesRevision": 2,
+  "periodStart": "2026-12-21T00:00:00+09:00",
+  "periodEndExclusive": "2026-12-28T00:00:00+09:00",
+  "scheduledAt": "2026-12-28T07:00:00+09:00",
+  "preparedAt": "2026-12-28T07:18:10+09:00",
+  "finalCheckedAt": "2026-12-28T07:18:10+09:00",
+  "title": "TechScope 週刊 2026-W52",
+  "summary": "能力の配布先を絞るフロンティア、METR常駐評価、輸出規制の立法化、攻撃観測付き脆弱性、Ruby 4.1、オープン側のFlashとLoop、HBM4E量産開始などを独立調査でまとめた。",
+  "articles": [
+    {
+      "id": "weekly-claude-5-6-access",
+      "path": "Articles/Claude56.md",
+      "titleJa": "Claude Opus 5.6とSonnet 5.6、価格据え置きで独立評価首位。ただし危険領域の依頼は旧モデルへ回される",
+      "category": "ai-ml",
+      "tags": [
+        "claude",
+        "anthropic",
+        "safeguards",
+        "evaluation"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-21",
+      "announcedAt": "2026-12-21",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "relatedArticleIds": [
+        "anthropic-claude-opus-sonnet-5-6",
+        "opus-5-6-over-compliance-posts"
+      ],
+      "chartRefs": [],
+      "tableRefs": [
+        "claude-5-6-compare"
+      ],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "日付のみ確認でき、時刻は未確認。日本時間への換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-openai-gated-frontier",
+      "path": "Articles/OpenAiGated.md",
+      "titleJa": "OpenAIの最先端モデルは店頭に並ばない: GPT-AdaとGPT-6.2 Cyberは審査済み相手だけに開かれた",
+      "category": "ai-ml",
+      "tags": [
+        "openai",
+        "voyager",
+        "gpt-ada",
+        "cyber",
+        "access"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-21",
+      "announcedAt": "2026-12-21",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "relatedArticleIds": [
+        "openai-voyager-gpt-ada",
+        "openai-gpt-6-2-cyber-daybreak"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [
+        "gated-access-compare"
+      ],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "日付のみ確認でき、時刻は未確認。日本時間への換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-metr-control",
+      "path": "Articles/MetrControl.md",
+      "titleJa": "監視モデル自身が嘘のラベルを出す: METRの常駐評価が示した統制の限界",
+      "category": "ai-ml",
+      "tags": [
+        "metr",
+        "alignment",
+        "evaluation",
+        "anthropic"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-22",
+      "announcedAt": "2026-12-22",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S5"
+      ],
+      "relatedArticleIds": [
+        "metr-anthropic-alignment-assessment",
+        "openai-eim1-goal-drift",
+        "openai-safety-cases-mandatory"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "日付のみ確認でき、時刻は未確認。日本時間への換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-export-controls-law",
+      "path": "Articles/ExportControls.md",
+      "titleJa": "AIチップ輸出規制が行政裁量から法律へ: 両院通過、ただし12月27日時点では未署名",
+      "category": "industry",
+      "tags": [
+        "export-control",
+        "semiconductor",
+        "s6088"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-21",
+      "announcedAt": "2026-12-21",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S6",
+        "S7",
+        "S27",
+        "S29"
+      ],
+      "relatedArticleIds": [
+        "us-chip-export-bill-s6088",
+        "us-chip-export-controls-sign-intent",
+        "us-china-trade-truce-extension-2027"
+      ],
+      "chartRefs": [],
+      "tableRefs": [
+        "export-controls-clocks"
+      ],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "日付のみ確認でき、時刻は未確認。日本時間への換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-exploited-cms-print",
+      "path": "Articles/ExploitedWeek.md",
+      "titleJa": "修正版があるのに攻撃されるCMSと、修正版がないまま公開停止を求められた印刷サーバ",
+      "category": "security",
+      "tags": [
+        "movable-type",
+        "papercut",
+        "kev",
+        "exploited"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-24",
+      "announcedAt": "2026-12-22",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S8",
+        "S9",
+        "S10",
+        "S28",
+        "S30"
+      ],
+      "relatedArticleIds": [
+        "movable-type-vulnerabilities-20261222",
+        "movable-type-cve-2026-139968-exploited"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "Movable Typeは2026-12-22T11:00+09:00公表、PaperCutは12月24日16時AEDT公表。"
+      }
+    },
+    {
+      "id": "weekly-ruby-4-1",
+      "path": "Articles/Ruby41.md",
+      "titleJa": "Ruby 4.1.0、次世代JITが本番利用可能に。RactorごとのGCで並列実行の壁が下がった",
+      "category": "software-oss",
+      "tags": [
+        "ruby",
+        "zjit",
+        "ractor",
+        "pqc"
+      ],
+      "importance": "major",
+      "eventAt": "2026-12-25",
+      "announcedAt": "2026-12-25",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S11"
+      ],
+      "relatedArticleIds": [
+        "ruby-4-1-0-zjit-ractor-gc"
+      ],
+      "chartRefs": [],
+      "tableRefs": [
+        "ruby-ractor-json"
+      ],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "日付のみ確認でき、時刻は未確認。日本時間への換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-open-flash-loop",
+      "path": "Articles/OpenFlashLoop.md",
+      "titleJa": "オープン側の設計競争: 1M文脈のFlash群と、層を繰り返すLoopモデル",
+      "category": "ai-ml",
+      "tags": [
+        "open-weights",
+        "flash",
+        "loop",
+        "llm-jp"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-26",
+      "announcedAt": "2026-12-22",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S12",
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "relatedArticleIds": [
+        "ling-3-3-flash-open-weights",
+        "moonshot-kimi-k3-2-flash",
+        "llm-jp-4-2-8b-rl-experts"
+      ],
+      "chartRefs": [
+        "dory-loop-average"
+      ],
+      "tableRefs": [
+        "open-flash-loop-compare"
+      ],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "日付のみ確認でき、時刻は未確認。日本時間への換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-compute-supply",
+      "path": "Articles/ComputeSupply.md",
+      "titleJa": "計算基盤の供給側: 8段HBM4Eの量産開始と、128コアEPYCの量産入り",
+      "category": "hardware",
+      "tags": [
+        "hbm4e",
+        "sk-hynix",
+        "amd",
+        "epyc"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-27",
+      "announcedAt": "2026-12-27",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S16",
+        "S17"
+      ],
+      "relatedArticleIds": [
+        "sk-hynix-hbm4e-mass-production"
+      ],
+      "chartRefs": [],
+      "tableRefs": [
+        "compute-supply-stage"
+      ],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "timestamped-publication",
+        "note": "SK hynixは2026-12-27T08:00:49+08:00、AMDは2026-12-21T08:57-08:00公開。"
+      }
+    },
+    {
+      "id": "weekly-qdrant-pipnn",
+      "path": "Articles/Qdrant.md",
+      "titleJa": "ベクトルDBの索引構築が既定で変わった: Qdrant 1.21のPiPNN",
+      "category": "software-oss",
+      "tags": [
+        "qdrant",
+        "vector-db",
+        "hnsw",
+        "indexing"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-21",
+      "announcedAt": "2026-12-22",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S18"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [
+        "pipnn-flow"
+      ],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "日付のみ確認でき、時刻は未確認。日本時間への換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-protocol-gaps",
+      "path": "Articles/ProtocolGaps.md",
+      "titleJa": "仕様の隙間が署名を偽造させる: DNSSECとSMBで示されたプロトコルの穴",
+      "category": "networking",
+      "tags": [
+        "dnssec",
+        "smb",
+        "protocol",
+        "formal-verification"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-23",
+      "announcedAt": "2026-12-23",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S19",
+        "S20",
+        "S26"
+      ],
+      "relatedArticleIds": [
+        "windows-smb-aes-gmac-nonce-reuse"
+      ],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "date-only-inference",
+        "note": "日付のみ確認でき、時刻は未確認。日本時間への換算は断定しない。"
+      }
+    },
+    {
+      "id": "weekly-inference-papers",
+      "path": "Articles/InferencePapers.md",
+      "titleJa": "推論の無駄を測る2論文: 事前学習不要の投機的デコーディングと、プラセボ対照の分岐選択",
+      "category": "computer-science",
+      "tags": [
+        "speculative-decoding",
+        "placebo",
+        "inference",
+        "papers"
+      ],
+      "importance": "notable",
+      "eventAt": "2026-12-23",
+      "announcedAt": "2026-12-22",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S21",
+        "S22"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": [],
+      "timeBasis": {
+        "kind": "official-api",
+        "note": "arXiv投稿時刻2026-12-21T19:58:37Zと2026-12-23T05:32:59Zを確認。"
+      }
+    },
+    {
+      "id": "weekly-w52-field-summary-watch",
+      "path": "Articles/FieldSummary.md",
+      "titleJa": "残りの分野別総括と来週の注目点: 言語処理系の節目、材料供給、署名と修正版、期限経過後の棚卸し",
+      "category": "other",
+      "tags": [
+        "summary",
+        "weekly",
+        "watch-points"
+      ],
+      "importance": "brief",
+      "eventAt": "2026-12-27",
+      "announcedAt": "2026-12-27",
+      "datePrecision": "date",
+      "sourceIds": [
+        "S23",
+        "S24",
+        "S25",
+        "S6",
+        "S7",
+        "S9",
+        "S8",
+        "S10",
+        "S1",
+        "S30"
+      ],
+      "relatedArticleIds": [],
+      "chartRefs": [],
+      "tableRefs": [],
+      "correctionRefs": [],
+      "diagramRefs": []
+    }
+  ],
+  "dailyRefs": [
+    "daily-2026-12-21",
+    "daily-2026-12-22",
+    "daily-2026-12-23",
+    "daily-2026-12-24",
+    "daily-2026-12-25",
+    "daily-2026-12-26",
+    "daily-2026-12-27"
+  ],
+  "missingDailyDates": [],
+  "reviewRef": "Review.json"
+}

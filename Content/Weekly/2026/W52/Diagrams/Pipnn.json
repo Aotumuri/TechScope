@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "id": "pipnn-flow",
+  "type": "flowchart",
+  "direction": "LR",
+  "title": "PiPNNの構築手順",
+  "description": "点を重なる小グループに分け、グループ内全対比較で良いリンクを残してHNSWグラフを構築する。",
+  "altText": "点群を重なる小グループに分割し、各グループで全対比較を行い、良いリンクだけを残してグラフを合成する。",
+  "nature": "conceptual",
+  "sourceIds": [
+    "S18"
+  ],
+  "nodes": [
+    {
+      "id": "points",
+      "label": "ベクトル点群",
+      "kind": "start"
+    },
+    {
+      "id": "split",
+      "label": "重なる小グループへ分割",
+      "kind": "process"
+    },
+    {
+      "id": "compare",
+      "label": "グループ内全対比較",
+      "kind": "process"
+    },
+    {
+      "id": "graph",
+      "label": "良いリンクでHNSWグラフ",
+      "kind": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "points",
+      "to": "split"
+    },
+    {
+      "from": "split",
+      "to": "compare"
+    },
+    {
+      "from": "compare",
+      "to": "graph"
+    }
+  ]
+}
