@@ -1,0 +1,78 @@
+{
+ "columns": [
+  {
+   "key": "benchmark",
+   "label": "ベンチマーク",
+   "type": "string"
+  },
+  {
+   "key": "sci",
+   "label": "sci-llm-jp-4-8b",
+   "type": "number",
+   "unit": "points"
+  },
+  {
+   "key": "llmjp41",
+   "label": "llm-jp-4.1-8b",
+   "type": "number",
+   "unit": "points"
+  },
+  {
+   "key": "qwen3",
+   "label": "Qwen3-8B",
+   "type": "number",
+   "unit": "points"
+  },
+  {
+   "key": "qwen35",
+   "label": "Qwen3.5-9B",
+   "type": "number",
+   "unit": "points"
+  }
+ ],
+ "description": "11タスク中4件と平均の抜粋。全タスクゼロショット、reasoning_effort=high等の条件（比較モデルへの同一条件適用は出典に明記なし）。モデルカードの12タスク平均とは集計範囲が異なる。",
+ "id": "sci-llm-scores",
+ "nature": "reported",
+ "rows": [
+  {
+   "benchmark": "GPQA Diamond EN",
+   "llmjp41": 53.9,
+   "qwen3": 59.6,
+   "qwen35": 79.7,
+   "sci": 68.5
+  },
+  {
+   "benchmark": "GPQA Diamond JA",
+   "llmjp41": 51.3,
+   "qwen3": 54.9,
+   "qwen35": 78.4,
+   "sci": 68.6
+  },
+  {
+   "benchmark": "SciCode-Verified",
+   "llmjp41": 36.6,
+   "qwen3": 38.3,
+   "qwen35": 39.4,
+   "sci": 46.7
+  },
+  {
+   "benchmark": "AIME 2026",
+   "llmjp41": 54.6,
+   "qwen3": 63.8,
+   "qwen35": 89.2,
+   "sci": 75.4
+  },
+  {
+   "benchmark": "平均（11タスク）",
+   "llmjp41": 53.2,
+   "qwen3": 59.9,
+   "qwen35": 73.6,
+   "sci": 64.9
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S8"
+ ],
+ "title": "SciBench v1.1（11タスク、開発者測定）"
+}

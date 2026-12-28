@@ -1,0 +1,27 @@
+{
+ "altText": "12月26日停止、28日09時復旧開始、22時35分に影響機関を除き復旧。",
+ "description": "全地域停止から影響機関を除く復旧まで。",
+ "events": [
+  {
+   "date": "2026-12-26",
+   "label": "セキュリティ事案でLMSを全地域停止"
+  },
+  {
+   "date": "2026-12-28",
+   "label": "09時00分（日本時間）大半の顧客向け復旧開始"
+  },
+  {
+   "date": "2026-12-28",
+   "label": "22時35分（日本時間）影響機関を除き全インスタンス復旧"
+  }
+ ],
+ "id": "blackboard-timeline-3",
+ "nature": "reported",
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S3",
+  "S4"
+ ],
+ "title": "Blackboard LMS停止と復旧",
+ "type": "timeline"
+}

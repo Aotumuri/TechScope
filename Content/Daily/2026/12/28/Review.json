@@ -1,0 +1,102 @@
+{
+ "checks": [
+  {
+   "name": "fact-source",
+   "nameJa": "事実・出典",
+   "result": "pass"
+  },
+  {
+   "name": "technical-figures-licenses",
+   "nameJa": "技術・図表・ライセンス",
+   "result": "pass"
+  },
+  {
+   "name": "reader",
+   "nameJa": "読者",
+   "result": "pass"
+  }
+ ],
+ "decision": "pass",
+ "draftDigest": "sha256:0641186bf44c6471b8725d2acb488f2cd9117644cce51396c65687b905f97498",
+ "issueId": "daily-2026-12-28",
+ "privateRecordNote": "分野別候補と採否理由、審査の全経緯と省略した指摘の詳細は、公開されない作業記録に残されている。",
+ "reviewMethod": "Three independent AI review runs (fact-source, technical-figures-licenses, reader), separate from the editor. Fact-source and technical tracks initially failed with two majors each; majors were fixed and re-reviewed in separate runs until all passed with zero unresolved majors. AI review is not human verification.",
+ "reviewRoles": [
+  {
+   "decision": "pass",
+   "improvementPoints": [],
+   "majorCount": 0,
+   "minorCount": 0,
+   "minorOmittedCount": 0,
+   "role": "fact-source",
+   "summaryJa": "初回major2件（二次出典未収録、図の裏付けない時刻）を修正し再審査でpass、残存minorも修正して再々審査でpass。"
+  },
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "輸出規制図の日付の時間帯基準が図内で不統一で、独立検証の有無が限界節に明記されていない。",
+     "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+     "severity": "minor",
+     "suggestion": "時間帯基準を統一し、独立検証の有無を限界節に明記する。",
+     "target": "export-controls-unsigned-law-jan1"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 6,
+   "minorOmittedCount": 5,
+   "role": "technical",
+   "summaryJa": "初回major2件（独立評価の帰属混在、全面却下の範囲限定欠落）を修正し再審査でpass。残るminorは結論を変えない。"
+  },
+  {
+   "comprehensionChecks": [
+    {
+     "differenceFromBefore": "署名意向からの方針転換であり、高性能チップは個別審査でなく一律に止められ、その他も議会提出と対中出荷50%上限が課される。",
+     "target": "export-controls-unsigned-law-jan1",
+     "uses": "チップメーカーやクラウド事業者が販売先、遠隔アクセス、位置検証、許可要否を判断する材料になる。",
+     "whatIsNew": "大統領が署名も拒否権行使もせず、AIチップ輸出規制法案が2027年1月1日に成立する見通しとなった。制限対象チップは懸念国所在事業者への許可が全面却下される。"
+    },
+    {
+     "differenceFromBefore": "「限られた一部」という見立てに原因が付き裏付けられたが、影響機関数とデータ内容は依然未公表である。",
+     "target": "blackboard-lms-restoration-followup",
+     "uses": "利用機関はIdPのSAML署名と多要素認証を確認し、通知有無に応じて復旧・調査の判断ができる。",
+     "whatIsNew": "原因がSSO設定問題による一部顧客環境への不正アクセスと判明し、影響機関を除く全インスタンスが復旧した。"
+    },
+    {
+     "differenceFromBefore": "動作する攻撃コードが公開されたため、セルフホスト運用者も即時の更新と侵害点検が必要になった。",
+     "target": "halo2shell-halopsa-exploit",
+     "uses": "MSPやセルフホスト運用者が更新、不審なAPIキーや管理者変更の点検、匿名機能の無効化を判断できる。",
+     "whatIsNew": "ログイン不要でサーバ最高権限を奪える公開エクスプロイトが現れ、ホスト型HaloPSAは全停止のうえ同日パッチ済みで復旧した。"
+    },
+    {
+     "differenceFromBefore": "自作学術評価の平均は従来モデルを上回るがQwen3.5-9Bには届かず、本番ではなく研究用と位置付けられている。",
+     "target": "sci-llm-jp-4-8b-thinking",
+     "uses": "研究機関が学習レシピや日英性能の設計を再現・改変して検証できる。",
+     "whatIsNew": "国立情報学研究所が学術特化の約8.6B推論モデルをApache-2.0で公開し、GPQA Diamondの日英スコアがほぼ同点だった。"
+    }
+   ],
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "主要記事の用語（SYSTEM、PoC、SFT、RL等）の説明が一部不足している。",
+     "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+     "severity": "minor",
+     "suggestion": "専門用語を初出時に平易に補足する。",
+     "target": "daily-2026-12-28"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 12,
+   "minorOmittedCount": 11,
+   "role": "reader",
+   "summaryJa": "初回審査でpass。主要4記事の理解確認を実施し、残るminorは用語補足等である。"
+  }
+ ],
+ "reviewedAt": "2026-12-29T00:36:00+09:00",
+ "reviewerCount": 3,
+ "schemaVersion": 2,
+ "summaryJa": "初回審査は事実・出典major2件、技術・図表・ライセンスmajor2件でfail、読者はpass。majorを修正して再審査し、最終的に全系統pass、未解決major 0件。",
+ "unresolvedMajorCount": 0
+}

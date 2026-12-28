@@ -1,0 +1,409 @@
+{
+ "articles": [
+  {
+   "announcedAt": "2026-12-28T08:02:12+09:00",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "export-timeline"
+   ],
+   "eventAt": "2026-12-28T08:02:12+09:00",
+   "id": "export-controls-unsigned-law-jan1",
+   "importance": "major",
+   "path": "Articles/ExportControls.md",
+   "relatedArticleIds": [
+    "weekly-export-controls-law"
+   ],
+   "sourceIds": [
+    "S1",
+    "S2",
+    "S20"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "export-controls",
+    "ai-chip",
+    "semiconductor",
+    "congress"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "AP配信記事のPublishedは2026-12-27T23:02:12Zで日本時間に換算。大統領の投稿自体は米国時間12月27日（日曜）と報じられている。"
+   },
+   "titleJa": "米AIチップ輸出規制法、大統領が署名せず1月1日に成立へ。制限対象チップは懸念国所在事業者への許可を全面却下"
+  },
+  {
+   "announcedAt": "2026-12-28T22:35:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "blackboard-timeline-3"
+   ],
+   "eventAt": "2026-12-28T22:35:00+09:00",
+   "id": "blackboard-lms-restoration-followup",
+   "importance": "major",
+   "path": "Articles/Blackboard.md",
+   "relatedArticleIds": [
+    "blackboard-lms-offline-security-incident",
+    "blackboard-lms-outage-followup"
+   ],
+   "sourceIds": [
+    "S3",
+    "S4"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "blackboard",
+    "lms",
+    "security-incident",
+    "sso"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "公式ステータスの最新更新は2026年12月28日08時35分ESTで日本時間に換算。復旧開始告知は12月27日19時00分EST（日本時間12月28日09時00分）。"
+   },
+   "titleJa": "Blackboard LMS、SSO設定問題による不正アクセスと判明し大半が復旧。影響機関は未復旧"
+  },
+  {
+   "announcedAt": "2026-12-28T07:37:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "halo-timeline"
+   ],
+   "eventAt": "2026-12-28T07:37:00+09:00",
+   "id": "halo2shell-halopsa-exploit",
+   "importance": "major",
+   "path": "Articles/Halo.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S5",
+    "S6"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "halopsa",
+    "msp",
+    "rce",
+    "exploit"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "公式ステータスの全インスタンス停止は2026年12月27日22時37分UTCで日本時間に換算。復旧は12月28日06時25分UTC（日本時間15時25分）。"
+   },
+   "titleJa": "HaloPSA、ログイン不要でSYSTEM権限を奪える公開エクスプロイト。ホスト型を全停止し同日復旧"
+  },
+  {
+   "announcedAt": "2026-12-28",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-28",
+   "id": "sci-llm-jp-4-8b-thinking",
+   "importance": "major",
+   "path": "Articles/SciLlm.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "tableRefs": [
+    "sci-llm-scores"
+   ],
+   "tags": [
+    "llm-jp",
+    "nii",
+    "academic",
+    "open-weights"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式発表ページの日付は2026年12月28日で時刻の記載がないため、日付のみとする。"
+   },
+   "titleJa": "国立情報学研究所、学術特化の8Bモデルを公開。日英GPQAはほぼ同点、研究用で本番利用は想定外"
+  },
+  {
+   "announcedAt": "2026-12-28",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-28",
+   "id": "dm1-flash-robot-model",
+   "importance": "notable",
+   "path": "Articles/Dm1.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S10"
+   ],
+   "tableRefs": [
+    "dm1-robochallenge"
+   ],
+   "tags": [
+    "dexmal",
+    "robotics",
+    "vla",
+    "open-weights"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式リポジトリのニュース欄は2026年12月28日付で時刻の記載がないため、日付のみとする。"
+   },
+   "titleJa": "Dexmal、5Bロボット基盤モデルDM1-Flashを公開。成功率は中位だが試行時間は最速"
+  },
+  {
+   "announcedAt": "2026-12-28T15:00:00+09:00",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [
+    "taiwan-photonics-stats"
+   ],
+   "eventAt": "2026-12-28T15:00:00+09:00",
+   "id": "taiwan-silicon-photonics-lab",
+   "importance": "notable",
+   "path": "Articles/TaiwanPhotonics.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S11"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "silicon-photonics",
+    "taiwan",
+    "cpo",
+    "optical"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "台湾経済部公式ページの記載は2026年12月28日14時00分（台湾時間）で日本時間に換算。"
+   },
+   "titleJa": "台湾、3.2Tbpsシリコンフォトニクスと国内初の検証ラボを発表。検証は3週間から1週間へ"
+  },
+  {
+   "announcedAt": "2026-12-28",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-28",
+   "id": "eth-rattle-verified-client",
+   "importance": "notable",
+   "path": "Articles/EthRattle.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S12",
+    "S13"
+   ],
+   "tableRefs": [
+    "eth-rattle-claims"
+   ],
+   "tags": [
+    "ethereum",
+    "formal-verification",
+    "rattle",
+    "client"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "12月28日の発表は二次報道が伝え、一次発表（X投稿）は開けていない。リポジトリ自体は12月19日作成。時刻は未確定のため日付のみとする。"
+   },
+   "titleJa": "AltLayer、未定義動作なしを証明したEthereum実行クライアントを発表。正しさ自体は証明対象外"
+  },
+  {
+   "announcedAt": "2026-12-28T17:00:00+09:00",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-28T17:00:00+09:00",
+   "id": "ibisoffice-0-8-13",
+   "importance": "notable",
+   "path": "Articles/IbisOffice.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S14"
+   ],
+   "tableRefs": [
+    "ibisoffice-tools"
+   ],
+   "tags": [
+    "ibisoffice",
+    "oss",
+    "office",
+    "mcp"
+   ],
+   "timeBasis": {
+    "kind": "page-metadata",
+    "note": "公式ページのPublishedメタデータは2026-12-28T17:00:00+09:00。"
+   },
+   "titleJa": "ibisOffice 0.8.13、AIアシスタントに全222ツールを解放。アクセシビリティ検査とPDF墨消しも追加"
+  },
+  {
+   "announcedAt": "2026-12-28T06:40:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-28T06:40:00+09:00",
+   "id": "cacti-nginx-admin-creation",
+   "importance": "notable",
+   "path": "Articles/Cacti.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S15",
+    "S22"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "cacti",
+    "nginx",
+    "php-fpm",
+    "authentication"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "アドバイザリ公開は二次報道が2026年12月27日21時40分UTCと記録し日本時間に換算。本文自体は開いて確認した。"
+   },
+   "titleJa": "Cacti、nginx構成条件でログインなしに管理者アカウントを作成可能。修正版は未公開"
+  },
+  {
+   "announcedAt": "2026-12-28T05:00:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-28T05:00:00+09:00",
+   "id": "vim-modeline-command-execution",
+   "importance": "brief",
+   "path": "Articles/Vim.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S16",
+    "S21"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "vim",
+    "modeline",
+    "rce"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "アドバイザリの日付は2026年12月27日。二次報道がアドバイザリ公開を12月27日20時00分UTCと記録し、日本時間12月28日05時00分の出来事として扱う。"
+   },
+   "titleJa": "Vim、細工ファイルを開くだけでコマンド実行。9.2.1608で修正"
+  },
+  {
+   "announcedAt": "2026-12-28",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-28",
+   "id": "growi-invited-user-authorization",
+   "importance": "brief",
+   "path": "Articles/Growi.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S17"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "growi",
+    "wiki",
+    "authorization",
+    "jvn"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "JVN公表日は2026年12月28日で時刻の記載がないため、日付のみとする。"
+   },
+   "titleJa": "GROWI、制限付き利用者が自分で制限を解除できる欠陥。悪用が疑われる事例も"
+  },
+  {
+   "announcedAt": "2026-12-28T14:48:00+09:00",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-28T14:48:00+09:00",
+   "id": "zerolang-v0-20-0",
+   "importance": "brief",
+   "path": "Articles/Zerolang.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S18",
+    "S23"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "zerolang",
+    "verification",
+    "abi",
+    "agent"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "公開時刻は二次報道が2026年12月28日05時48分UTCと記録し日本時間に換算。リリース内容自体は公式ページで確認した。"
+   },
+   "titleJa": "zerolang v0.20.0、エージェント生成バイナリの検証基盤でhost-abi-v1を確定"
+  },
+  {
+   "announcedAt": "2026-12-28T06:22:00+09:00",
+   "category": "networking",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-28T06:22:00+09:00",
+   "id": "cloudflare-dashboard-outage",
+   "importance": "brief",
+   "path": "Articles/Cloudflare.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S19"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "cloudflare",
+    "dashboard",
+    "outage"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "公式ステータスの開始は2026年12月27日21時22分UTC、解決は22時35分UTCで日本時間に換算。"
+   },
+   "titleJa": "Cloudflare Dashboard、一部ユーザーで73分間読み込めず。データプレーンは無影響"
+  }
+ ],
+ "edition": "daily",
+ "finalCheckedAt": "2026-12-29T00:35:00+09:00",
+ "issueId": "daily-2026-12-28",
+ "periodEndExclusive": "2026-12-29T00:00:00+09:00",
+ "periodStart": "2026-12-28T00:00:00+09:00",
+ "preparedAt": "2026-12-29T00:36:00+09:00",
+ "reviewRef": "Review.json",
+ "rulesRevision": 2,
+ "scheduledAt": "2026-12-29T07:00:00+09:00",
+ "schemaVersion": 2,
+ "summary": "米AIチップ輸出規制法の署名なし成立、Blackboard復旧、Halo2Shell、学術特化モデルsci-llm-jp、DM1-Flash、台湾シリコンフォトニクス、eth-rattle、ibisOffice 0.8.13、Cacti・Vim・GROWIの脆弱性、zerolang v0.20.0、Cloudflare Dashboard障害。",
+ "title": "TechScope 日刊 2026-12-28"
+}

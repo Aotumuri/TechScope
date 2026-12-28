@@ -1,0 +1,41 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "before",
+   "label": "0.8.12",
+   "type": "number",
+   "unit": "種"
+  },
+  {
+   "key": "after",
+   "label": "0.8.13",
+   "type": "number",
+   "unit": "種"
+  }
+ ],
+ "description": "0.8.12から0.8.13への変化。AIアシスタント対応は従来約20種（概数）から全222種。",
+ "id": "ibisoffice-tools",
+ "nature": "reported",
+ "rows": [
+  {
+   "after": 222,
+   "before": 203,
+   "item": "MCPツール数"
+  },
+  {
+   "after": 222,
+   "before": 20,
+   "item": "AIアシスタント対応ツール（従来は概数）"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S14"
+ ],
+ "title": "ibisOfficeのAIツール対応（発表元公表）"
+}

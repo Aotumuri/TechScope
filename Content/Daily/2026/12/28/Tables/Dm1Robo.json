@@ -1,0 +1,56 @@
+{
+ "columns": [
+  {
+   "key": "model",
+   "label": "モデル",
+   "type": "string"
+  },
+  {
+   "key": "sr",
+   "label": "成功率",
+   "type": "number",
+   "unit": "%"
+  },
+  {
+   "key": "time",
+   "label": "平均試行時間",
+   "type": "number",
+   "unit": "秒"
+  }
+ ],
+ "description": "比較12モデル中5モデルの抜粋（成功率上位3・DM1-Flash・Qwen4-Max）。ゼロショット比較で、試行回数と実機条件は出典に明記がなく、順位付けは条件付きで読む。",
+ "id": "dm1-robochallenge",
+ "nature": "reported",
+ "rows": [
+  {
+   "model": "GPT-6.3 Astra",
+   "sr": 70.0,
+   "time": 754.35
+  },
+  {
+   "model": "Gemini 4 Neon",
+   "sr": 62.5,
+   "time": 1373.66
+  },
+  {
+   "model": "Claude Opus 5.6",
+   "sr": 55.0,
+   "time": 1085.68
+  },
+  {
+   "model": "DM1-Flash (5B)",
+   "sr": 35.0,
+   "time": 166.13
+  },
+  {
+   "model": "Qwen4-Max",
+   "sr": 22.5,
+   "time": 2088.2
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S10"
+ ],
+ "title": "RoboChallenge Zero（実機8タスク、ベンダー自測）"
+}

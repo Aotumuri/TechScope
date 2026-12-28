@@ -1,0 +1,36 @@
+{
+ "columns": [
+  {
+   "key": "claim",
+   "label": "主張",
+   "type": "string"
+  },
+  {
+   "key": "basis",
+   "label": "根拠",
+   "type": "string"
+  }
+ ],
+ "description": "証明対象は4つの実行ファイルで、証明チェッカ・CPUモデル・パニック・資源枯渇は前提・対象外。規則適合と無停止はテスト依存。",
+ "id": "eth-rattle-claims",
+ "nature": "reported",
+ "rows": [
+  {
+   "basis": "Rattleで証明（全プログラム）",
+   "claim": "任意入力で未定義動作なし"
+  },
+  {
+   "basis": "公式テスト等で検証。証明ではない",
+   "claim": "Ethereum規則に従う"
+  },
+  {
+   "basis": "ファジングで検証。証明ではない",
+   "claim": "不正ブロックで落ちない"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S12"
+ ],
+ "title": "eth-rattleの主張と根拠の区別"
+}

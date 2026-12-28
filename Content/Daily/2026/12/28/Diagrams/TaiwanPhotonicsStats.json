@@ -1,0 +1,50 @@
+{
+ "altText": "3.2Tbpsモジュール、検証ラボ投資2億台湾ドル、検証項目90%以上、検証期間1週間。いずれも台湾経済部の公表値。",
+ "cards": [
+  {
+   "label": "光電モジュール速度",
+   "note": "昨年の1.6Tbpsから倍増",
+   "sourceIds": [
+    "S11"
+   ],
+   "unit": "Tbps",
+   "value": "3.2"
+  },
+  {
+   "label": "検証ラボ投資",
+   "note": "工研院に国内初設置",
+   "sourceIds": [
+    "S11"
+   ],
+   "unit": "億台湾ドル",
+   "value": "2"
+  },
+  {
+   "label": "検証項目カバー率",
+   "note": "単一チャネル200G検証",
+   "sourceIds": [
+    "S11"
+   ],
+   "unit": "%超",
+   "value": "90"
+  },
+  {
+   "label": "検証期間",
+   "note": "平均3週間から短縮",
+   "sourceIds": [
+    "S11"
+   ],
+   "unit": "週間",
+   "value": "1"
+  }
+ ],
+ "description": "台湾経済部の公表値であり独立検証値ではない。",
+ "id": "taiwan-photonics-stats",
+ "nature": "reported",
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S11"
+ ],
+ "title": "台湾シリコンフォトニクスの公表値",
+ "type": "statCards"
+}
