@@ -1,0 +1,65 @@
+{
+ "columns": [
+  {
+   "key": "cve",
+   "label": "CVE",
+   "type": "string"
+  },
+  {
+   "key": "issue",
+   "label": "内容",
+   "type": "string"
+  },
+  {
+   "key": "cvss",
+   "label": "CVSS 4.0",
+   "type": "number",
+   "unit": "points"
+  }
+ ],
+ "description": "CVSSはPaperCut自身のCVSS 4.0評価。攻撃は最大4件を連鎖。",
+ "id": "papercut-cves",
+ "nature": "reported",
+ "rows": [
+  {
+   "cve": "CVE-2026-160619",
+   "cvss": 9.2,
+   "issue": "JavaデシリアライゼーションRCE"
+  },
+  {
+   "cve": "CVE-2026-160620",
+   "cvss": 9.2,
+   "issue": "Unicode正規化による権限昇格"
+  },
+  {
+   "cve": "CVE-2026-160621",
+   "cvss": 7.5,
+   "issue": "旧カード番号変換スクリプト"
+  },
+  {
+   "cve": "CVE-2026-160616",
+   "cvss": 7.1,
+   "issue": "低権限ユーザーの設定変更"
+  },
+  {
+   "cve": "CVE-2026-160617",
+   "cvss": 7.1,
+   "issue": "機微な設定値の読み取り"
+  },
+  {
+   "cve": "CVE-2026-150054",
+   "cvss": 6.3,
+   "issue": "Release Station予測可能トークン"
+  },
+  {
+   "cve": "CVE-2026-160618",
+   "cvss": 5.9,
+   "issue": "scan-to-folder任意書き込み"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S2"
+ ],
+ "title": "PaperCut NG/MF 修正7件"
+}

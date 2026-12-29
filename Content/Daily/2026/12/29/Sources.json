@@ -1,0 +1,171 @@
+{
+ "issueId": "daily-2026-12-29",
+ "schemaVersion": 2,
+ "sources": [
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29",
+   "id": "S1",
+   "kind": "primary",
+   "locator": "482B・27Bアクティブ、965GB、240GB GPU×8、ライセンス",
+   "publisher": "Sand.ai (Hugging Face)",
+   "retrievedAt": "2026-12-30T00:16:00+09:00",
+   "title": "sand-ai/MAGI-2",
+   "url": "https://huggingface.co/sand-ai/MAGI-2"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29T08:00:00+09:00",
+   "id": "S2",
+   "kind": "primary",
+   "locator": "7 CVE、連鎖攻撃、修正版、IoC",
+   "publisher": "PaperCut",
+   "retrievedAt": "2026-12-30T00:16:17+09:00",
+   "title": "PaperCut NG/MF Security Bulletin (29 Dec 2026)",
+   "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29",
+   "id": "S3",
+   "kind": "primary",
+   "locator": "KEV追加3件、悪用証拠",
+   "publisher": "CISA",
+   "retrievedAt": "2026-12-30T00:16:34+09:00",
+   "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-22T11:00:00+09:00",
+   "id": "S4",
+   "kind": "primary",
+   "locator": "修正版、影響範囲、攻撃観測追記、緩和策",
+   "publisher": "シックス・アパート",
+   "retrievedAt": "2026-12-30T00:17:51+09:00",
+   "title": "Movable Type 9.3.3 / 9.0.13 / 8.8.9等の提供を開始",
+   "url": "https://www.sixapart.jp/movabletype/news/amp/2026/12/22-1100.html"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29T13:43:00+09:00",
+   "id": "S5",
+   "kind": "secondary",
+   "locator": "S6000倍率、C256、公告2026-048の収入未形成",
+   "publisher": "CNMD NEWS",
+   "retrievedAt": "2026-12-30T00:17:08+09:00",
+   "title": "Moore Threads unveils flagship MTT S6000 GPU",
+   "url": "https://www.cnmdnews.com/index.php/2026/12/29/cnmd-20261229-51/?lang=en"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29T11:51:00+09:00",
+   "id": "S6",
+   "kind": "secondary",
+   "locator": "1260H除外、Hesai判決、シェア10%",
+   "publisher": "Engadget",
+   "retrievedAt": "2026-12-30T00:17:25+09:00",
+   "title": "Pentagon removes Chinese RAM manufacturer CXMT from its blacklist",
+   "url": "https://www.engadget.com/2358525/pentagon-removes-cxmt-blacklist/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29",
+   "id": "S7",
+   "kind": "secondary",
+   "locator": "Hearts CBT、Kanana-O、事前確認",
+   "publisher": "Nocut News",
+   "retrievedAt": "2026-12-30T00:18:42+09:00",
+   "title": "Kakao Starts Closed Test of AI Assistant 'Hearts'",
+   "url": "https://en.nocutnews.co.kr/news/6628722"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29",
+   "id": "S8",
+   "kind": "primary",
+   "locator": "Codexハーネス管理実行、実行環境3択、IAM",
+   "publisher": "AWS",
+   "retrievedAt": "2026-12-30T00:18:59+09:00",
+   "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29T00:11:00+09:00",
+   "id": "S9",
+   "kind": "primary",
+   "locator": "2026-12b、SOGo未認証読み取り、悪用報告",
+   "publisher": "mailcow",
+   "retrievedAt": "2026-12-30T00:18:16+09:00",
+   "title": "Moocember 2026 | Feature & Security Update",
+   "url": "https://mailcow.email/posts/2026/release-2026-12/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29T21:01:48+09:00",
+   "id": "S10",
+   "kind": "secondary",
+   "locator": "先端ノード5-10%、サーチャージ、TSMC無コメント",
+   "publisher": "TrendForce",
+   "retrievedAt": "2026-12-30T00:19:33+09:00",
+   "title": "TSMC Reportedly Eyes 5-10% Advanced-Node Price Hikes in 1Q27",
+   "url": "https://www.trendforce.com/news/2026/12/29/news-tsmc-reportedly-eyes-5-10-advanced-node-price-hikes-in-1q27-what-to-watch-at-january-earnings-call/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29T11:06:56+09:00",
+   "id": "S11",
+   "kind": "secondary",
+   "locator": "成熟プロセス最大20%、8インチ稼働率",
+   "publisher": "Longbridge",
+   "retrievedAt": "2026-12-30T00:19:50+09:00",
+   "title": "Wave of Semiconductor Price Hikes Reaches Mature Processes",
+   "url": "https://longbridge.com/en/news/309926040"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29",
+   "id": "S12",
+   "kind": "primary",
+   "locator": "serve、量子化、並列併用、非推奨化",
+   "publisher": "Hugging Face",
+   "retrievedAt": "2026-12-30T00:19:07+09:00",
+   "title": "Diffusers 0.44.0",
+   "url": "https://github.com/huggingface/diffusers/releases/tag/v0.44.0"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29",
+   "id": "S13",
+   "kind": "secondary",
+   "locator": "公式開示、153照会・136項目、削除版",
+   "publisher": "FreshSynapse",
+   "retrievedAt": "2026-12-30T00:20:24+09:00",
+   "title": "Anthropic Removes Claude Desktop 'Umber Finch' Device Check",
+   "url": "https://freshsynapse.com/articles/anthropic-claude-desktop-umber-finch-removal-2026-12-29/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29T01:20:00+09:00",
+   "id": "S14",
+   "kind": "secondary",
+   "locator": "実悪用観測、223リクエスト、修正版",
+   "publisher": "Huntress",
+   "retrievedAt": "2026-12-30T00:20:41+09:00",
+   "title": "Public Halo2Shell Exploit Gives Unauthenticated Attackers SYSTEM Access",
+   "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29T02:36:06+09:00",
+   "id": "S15",
+   "kind": "primary",
+   "locator": "設計、60/128/1920エピソード評価",
+   "publisher": "arXiv",
+   "retrievedAt": "2026-12-30T00:20:58+09:00",
+   "title": "Separating Deterministic and Probabilistic Tool Calls",
+   "url": "https://arxiv.org/abs/2612.45209"
+  }
+ ]
+}

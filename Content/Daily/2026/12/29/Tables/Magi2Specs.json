@@ -1,0 +1,44 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "値",
+   "type": "string"
+  }
+ ],
+ "description": "モデルカード記載値。商用利用は別途書面ライセンスが必要。",
+ "id": "magi2-specs",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "総パラメータ",
+   "value": "482B（約27Bアクティブ）"
+  },
+  {
+   "item": "重み容量",
+   "value": "約965GB（bf16、41 shards）"
+  },
+  {
+   "item": "出力",
+   "value": "540p/720p、25/12.5fps、44.1kHzステレオ"
+  },
+  {
+   "item": "推論GPU",
+   "value": "約240GBメモリ×8基（ピーク約195GB/基）"
+  },
+  {
+   "item": "ライセンス",
+   "value": "非商用無償、商用は別契約"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S1"
+ ],
+ "title": "MAGI-2の仕様と利用条件"
+}

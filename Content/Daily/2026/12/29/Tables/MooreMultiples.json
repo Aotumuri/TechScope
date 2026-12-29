@@ -1,0 +1,45 @@
+{
+ "columns": [
+  {
+   "key": "metric",
+   "label": "指標",
+   "type": "string"
+  },
+  {
+   "key": "multiple",
+   "label": "前代比",
+   "type": "number",
+   "unit": "x"
+  }
+ ],
+ "description": "会社発表値で独立ベンチマークなし。販売収入は未形成と開示。",
+ "id": "moore-multiples",
+ "nature": "reported",
+ "rows": [
+  {
+   "metric": "AI演算",
+   "multiple": 3
+  },
+  {
+   "metric": "メモリ帯域",
+   "multiple": 2.7
+  },
+  {
+   "metric": "メモリ容量",
+   "multiple": 1.8
+  },
+  {
+   "metric": "相互接続帯域",
+   "multiple": 1.7
+  },
+  {
+   "metric": "電力効率",
+   "multiple": 1.5
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S5"
+ ],
+ "title": "MTT S6000の会社発表倍率（S5000比）"
+}

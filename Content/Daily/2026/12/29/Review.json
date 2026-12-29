@@ -1,0 +1,110 @@
+{
+ "checks": [
+  {
+   "name": "fact-source",
+   "nameJa": "事実・出典",
+   "result": "pass"
+  },
+  {
+   "name": "technical-figures-licenses",
+   "nameJa": "技術・図表・ライセンス",
+   "result": "pass"
+  },
+  {
+   "name": "reader",
+   "nameJa": "読者",
+   "result": "pass"
+  }
+ ],
+ "decision": "pass",
+ "draftDigest": "sha256:c81d92e9d420f78fef5284f7a0b4d2982f32bbe9db36c9ce0b337afe18ac7c19",
+ "issueId": "daily-2026-12-29",
+ "privateRecordNote": "分野別候補と採否理由、審査の全経緯と省略した指摘の詳細は、公開されない作業記録に残されている。",
+ "reviewMethod": "Three independent AI review runs (fact-source, technical-figures-licenses, reader), separate from the editor. Fact-source initially failed with one major (an out-of-period article); it was removed, sources renumbered, and re-reviewed in a separate run until all passed with zero unresolved majors. AI review is not human verification.",
+ "reviewRoles": [
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": true,
+     "finding": "料金主張に出典マーカーがなかった。",
+     "severity": "minor",
+     "suggestion": "文末に出典マーカーを付ける。",
+     "target": "aws-bedrock-managed-agents-openai"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 2,
+   "minorOmittedCount": 1,
+   "role": "fact-source",
+   "summaryJa": "初回major1件（期間外記事の混入）を除外し再審査でpass。残存minorは修正済み。"
+  },
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "ファウンドリ値上げ表の行ごとの出典対応が分かりにくい。",
+     "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+     "severity": "minor",
+     "suggestion": "行名またはdescriptionで出典の対応を示す。",
+     "target": "foundry-price-hikes-2027q1"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 6,
+   "minorOmittedCount": 5,
+   "role": "technical",
+   "summaryJa": "初回審査でpass。図表・ライセンス・形式に問題なし、残るminorは結論を変えない。"
+  },
+  {
+   "comprehensionChecks": [
+    {
+     "differenceFromBefore": "非商用限定のライセンスと大きな計算資源要件により、一般に想像されるオープンな公開とは利用範囲が大きく異なる。",
+     "target": "magi-2-weights-noncommercial",
+     "uses": "大規模GPU環境を持つ研究機関や商用契約を結んだ組織での評価・生成実験が中心になる。",
+     "whatIsNew": "総482B・約27Bアクティブの音声・映像モデルの重みが公開されたが、商用利用は別途書面契約、推論は約240GB GPU×8が前提である。"
+    },
+    {
+     "differenceFromBefore": "個別脆弱性の公表ではなく、組み合わせて遠隔コード実行できることが実際に確認された。",
+     "target": "papercut-ng-mf-chain-rce",
+     "uses": "公開アクセスを遮断したまま更新し、侵害痕跡を確認する実務情報として使える。",
+     "whatIsNew": "最大4件を連鎖させる標的型攻撃が報告され、7件を修正する26.0.8と25.0.15が公開された。"
+    },
+    {
+     "differenceFromBefore": "修正版の初公開ではなく、悪用確認により対応優先度が期限付き対応へ上がった。",
+     "target": "cisa-kev-movabletype-sonicwall-rocket",
+     "uses": "対象製品の有無を確認し、Movable Typeでは修正版適用やアクセス制限を検討できる。",
+     "whatIsNew": "3件の脆弱性が悪用の証拠に基づきCISAのKEVカタログへ追加された。"
+    },
+    {
+     "differenceFromBefore": "前代比倍率は示されたが価格・出荷日は未公表で、販売収入はまだ形成されていない。",
+     "target": "moore-threads-mtt-s6000",
+     "uses": "顧客検証、独立ベンチマーク、売上計上を追う観測材料になる。",
+     "whatIsNew": "S6000と256基のC256超節点、10万カード級クラスタ構想が発表され、AI演算は前代比3倍と主張された。"
+    }
+   ],
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "専門用語の説明が一部不足している。",
+     "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+     "severity": "minor",
+     "suggestion": "専門用語を初出時に平易に補足する。",
+     "target": "daily-2026-12-29"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 8,
+   "minorOmittedCount": 7,
+   "role": "reader",
+   "summaryJa": "初回審査でpass。主要4記事の理解確認を実施し、残るminorは用語補足等である。"
+  }
+ ],
+ "reviewedAt": "2026-12-30T00:32:00+09:00",
+ "reviewerCount": 3,
+ "schemaVersion": 2,
+ "summaryJa": "初回審査は事実・出典major1件でfail、技術と読者はpass。majorを修正して再審査し、最終的に全系統pass、未解決major 0件。",
+ "unresolvedMajorCount": 0
+}

@@ -1,0 +1,41 @@
+{
+ "columns": [
+  {
+   "key": "segment",
+   "label": "区分",
+   "type": "string"
+  },
+  {
+   "key": "hike",
+   "label": "値上げ幅",
+   "type": "string"
+  }
+ ],
+ "description": "供給網関係者談と推計。公式価格表ではない。",
+ "id": "foundry-prices",
+ "nature": "reported",
+ "rows": [
+  {
+   "hike": "5〜10%（報道）",
+   "segment": "TSMC先端ノード"
+  },
+  {
+   "hike": "サーチャージの可能性",
+   "segment": "HPC追加注文"
+  },
+  {
+   "hike": "最大20%（報道）",
+   "segment": "成熟プロセス一部"
+  },
+  {
+   "hike": "5〜20%（TrendForce推計）",
+   "segment": "ファウンドリ全体見通し"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S10",
+  "S11"
+ ],
+ "title": "2027Q1ファウンドリ値上げ報道"
+}

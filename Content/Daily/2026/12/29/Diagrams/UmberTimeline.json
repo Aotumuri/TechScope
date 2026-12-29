@@ -1,0 +1,30 @@
+{
+ "altText": "12月15〜27日に端末点検テスト、26日に独立解析公表、27日に停止説明、29日に公式開示拡充。",
+ "description": "Umber Finchの経緯。",
+ "events": [
+  {
+   "date": "2026-12-15",
+   "label": "端末点検テスト開始（Anthropic説明）"
+  },
+  {
+   "date": "2026-12-26",
+   "label": "外部開発者が独立解析を公表"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "テスト停止が説明される"
+  },
+  {
+   "date": "2026-12-29",
+   "label": "公式開示が拡充される"
+  }
+ ],
+ "id": "umber-timeline",
+ "nature": "reported",
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S13"
+ ],
+ "title": "Umber Finchの経緯",
+ "type": "timeline"
+}

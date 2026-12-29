@@ -1,0 +1,396 @@
+{
+ "articles": [
+  {
+   "announcedAt": "2026-12-29",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29",
+   "id": "magi-2-weights-noncommercial",
+   "importance": "major",
+   "path": "Articles/Magi2.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S1"
+   ],
+   "tableRefs": [
+    "magi2-specs"
+   ],
+   "tags": [
+    "sand-ai",
+    "video-generation",
+    "open-weights",
+    "license"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "重み公開は2026年12月29日と報じられ、モデルカードに時刻の記載がないため日付のみとする。"
+   },
+   "titleJa": "Sand.ai、482B音声・映像モデルMAGI-2の重みを公開。商用利用は別契約、推論は240GB GPU×8が前提"
+  },
+  {
+   "announcedAt": "2026-12-29T08:00:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29T08:00:00+09:00",
+   "id": "papercut-ng-mf-chain-rce",
+   "importance": "major",
+   "path": "Articles/PaperCut.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S2"
+   ],
+   "tableRefs": [
+    "papercut-cves"
+   ],
+   "tags": [
+    "papercut",
+    "rce",
+    "print",
+    "exploitation"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "公式bulletinの公開は2026年12月29日10時00分AEDTで、日本時間に換算した。"
+   },
+   "titleJa": "PaperCut NG/MF、最大4件を連鎖させる標的型攻撃を受け7件を修正。公開サーバーは遮断したまま更新を"
+  },
+  {
+   "announcedAt": "2026-12-29",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29",
+   "id": "cisa-kev-movabletype-sonicwall-rocket",
+   "importance": "major",
+   "path": "Articles/CisaKev.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S3",
+    "S4"
+   ],
+   "tableRefs": [
+    "kev-three"
+   ],
+   "tags": [
+    "cisa",
+    "kev",
+    "movable-type",
+    "sonicwall"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "CISAアラートは米国時間2026年12月28日付で、日本時間12月29日の出来事として扱う。時刻は確定できないため日付のみとする。"
+   },
+   "titleJa": "CISA、Movable Type・SonicWall・Rocketの悪用確認済み3件をKEVに追加。悪用確認で対応優先度が上がる"
+  },
+  {
+   "announcedAt": "2026-12-29T13:43:00+09:00",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29T13:43:00+09:00",
+   "id": "moore-threads-mtt-s6000",
+   "importance": "major",
+   "path": "Articles/MooreThreads.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S5"
+   ],
+   "tableRefs": [
+    "moore-multiples"
+   ],
+   "tags": [
+    "moore-threads",
+    "gpu",
+    "semiconductor",
+    "china"
+   ],
+   "timeBasis": {
+    "kind": "page-metadata",
+    "note": "報道ページのPublishedは2026-12-29T12:43:00+08:00で、日本時間に換算した。"
+   },
+   "titleJa": "Moore Threads、旗艦GPU MTT S6000と10万カード級クラスタ構想を発表。ただし売上はまだゼロと開示"
+  },
+  {
+   "announcedAt": "2026-12-29T11:51:00+09:00",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29T11:51:00+09:00",
+   "id": "cxmt-1260h-removal",
+   "importance": "notable",
+   "path": "Articles/Cxmt.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S6"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "cxmt",
+    "dram",
+    "export-controls",
+    "pentagon"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "二次報道の公開は2026年12月29日02時51分UTCとされ、日本時間に換算した。"
+   },
+   "titleJa": "米国防総省、中国DRAM大手CXMTを1260Hリストから除外。手続判決への対応と報じられる"
+  },
+  {
+   "announcedAt": "2026-12-29",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29",
+   "id": "kakao-hearts-closed-beta",
+   "importance": "notable",
+   "path": "Articles/KakaoHearts.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S7"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "kakao",
+    "agent",
+    "kakaotalk",
+    "kanana"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "韓国報道は2026年12月29日付で、開始時刻の確定情報がないため日付のみとする。"
+   },
+   "titleJa": "Kakao、KakaoTalk内AIエージェントHeartsのクローズドベータ開始。送信・送金は事前確認を必須に"
+  },
+  {
+   "announcedAt": "2026-12-29",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29",
+   "id": "aws-bedrock-managed-agents-openai",
+   "importance": "notable",
+   "path": "Articles/AwsBedrock.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S8"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "aws",
+    "bedrock",
+    "codex",
+    "agent"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "AWSブログは2026年12月28日米国時間の公開とされ、日本時間12月29日の出来事として扱う。時刻は日付のみとする。"
+   },
+   "titleJa": "AWS、OpenAI CodexハーネスをBedrockで管理実行するプレビューを解説。推論はAWS、ツール実行は顧客環境"
+  },
+  {
+   "announcedAt": "2026-12-29T00:11:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29T00:11:00+09:00",
+   "id": "mailcow-2026-12b-sogo",
+   "importance": "notable",
+   "path": "Articles/Mailcow.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S9"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "mailcow",
+    "sogo",
+    "webmail",
+    "exploitation"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "リリース時刻は2026年12月28日15時11分UTCと報じられ、日本時間に換算した。公式ページの日付表記は12月28日である。"
+   },
+   "titleJa": "mailcow 2026-12b、SOGo未認証ファイル読み取りを修正。悪用報告あり、全メールボックスへ到達可能だった"
+  },
+  {
+   "announcedAt": "2026-12-29T21:01:48+09:00",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29T21:01:48+09:00",
+   "id": "foundry-price-hikes-2027q1",
+   "importance": "notable",
+   "path": "Articles/FoundryPrices.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S10",
+    "S11"
+   ],
+   "tableRefs": [
+    "foundry-prices"
+   ],
+   "tags": [
+    "tsmc",
+    "foundry",
+    "semiconductor",
+    "pricing"
+   ],
+   "timeBasis": {
+    "kind": "page-metadata",
+    "note": "TrendForce記事のPublishedは2026-12-29T12:01:48Zで、日本時間に換算した。"
+   },
+   "titleJa": "ファウンドリ値上げ報道、先端ノード5〜10%・成熟プロセス最大20%。TSMCは価格にコメントせず"
+  },
+  {
+   "announcedAt": "2026-12-29",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29",
+   "id": "diffusers-0-44-0",
+   "importance": "brief",
+   "path": "Articles/Diffusers.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S12"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "diffusers",
+    "oss",
+    "quantization",
+    "hugging-face"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "リリースは2026年12月29日とされ、公式ページ本文に時刻表示がないため日付のみとする。"
+   },
+   "titleJa": "Diffusers 0.44.0、パイプラインをHTTP公開するserveと量子化2方式を追加。認証なしのため信頼できる網内限定"
+  },
+  {
+   "announcedAt": "2026-12-29",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [
+    "umber-timeline"
+   ],
+   "eventAt": "2026-12-29",
+   "id": "anthropic-umber-finch-disclosure",
+   "importance": "brief",
+   "path": "Articles/UmberFinch.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S13"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "anthropic",
+    "claude",
+    "privacy",
+    "teardown"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式開示の更新は2026年12月29日と報じられ、時刻は確定できないため日付のみとする。"
+   },
+   "titleJa": "Anthropic、Claude Desktop端末点検の公式開示を拡充。対象は個人アカウントの10%未満、コードは必要以上に広かったと認める"
+  },
+  {
+   "announcedAt": "2026-12-29T01:20:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29T01:20:00+09:00",
+   "id": "halo2shell-exploitation-followup",
+   "importance": "brief",
+   "path": "Articles/HaloFollowup.md",
+   "relatedArticleIds": [
+    "halo2shell-halopsa-exploit"
+   ],
+   "sourceIds": [
+    "S14"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "halopsa",
+    "halo2shell",
+    "msp",
+    "exploitation"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "Huntress更新は2026年12月28日11時20分ETで、日本時間に換算した。"
+   },
+   "titleJa": "Halo2Shell続報、実悪用を観測。未更新の自己ホスト型は更新と侵害点検が必須"
+  },
+  {
+   "announcedAt": "2026-12-29T02:36:06+09:00",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-29T02:36:06+09:00",
+   "id": "deterministic-tool-call-separation",
+   "importance": "brief",
+   "path": "Articles/ToolCalls.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S15"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "agent",
+    "formal-controls",
+    "software-engineering",
+    "arxiv"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "arXiv投稿は2026年12月28日17時36分06秒UTCで、日本時間に換算した。"
+   },
+   "titleJa": "決定的処理をLLMに触らせない設計を提案する論文。強制統制は禁止変更223回を全て遮断、正確性では劣る場面も"
+  }
+ ],
+ "edition": "daily",
+ "finalCheckedAt": "2026-12-30T00:30:00+09:00",
+ "issueId": "daily-2026-12-29",
+ "periodEndExclusive": "2026-12-30T00:00:00+09:00",
+ "periodStart": "2026-12-29T00:00:00+09:00",
+ "preparedAt": "2026-12-30T00:31:00+09:00",
+ "reviewRef": "Review.json",
+ "rulesRevision": 2,
+ "scheduledAt": "2026-12-30T07:00:00+09:00",
+ "schemaVersion": 2,
+ "summary": "MAGI-2重み公開、PaperCut連鎖攻撃修正、CISA KEV 3件、Moore Threads S6000、CXMT除外、Kakao Hearts、AWS Bedrock Managed Agents、mailcow、ファウンドリ値上げ報道、Diffusers 0.44.0、Umber Finch開示、Halo2Shell悪用続報、決定的ツール呼び出し分離論文。",
+ "title": "TechScope 日刊 2026-12-29"
+}

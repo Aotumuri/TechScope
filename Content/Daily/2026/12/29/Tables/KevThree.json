@@ -1,0 +1,45 @@
+{
+ "columns": [
+  {
+   "key": "product",
+   "label": "製品",
+   "type": "string"
+  },
+  {
+   "key": "cve",
+   "label": "CVE",
+   "type": "string"
+  },
+  {
+   "key": "issue",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "修正版は既出。今回の新規性は悪用確認に基づくKEV追加。",
+ "id": "kev-three",
+ "nature": "reported",
+ "rows": [
+  {
+   "cve": "CVE-2026-139968",
+   "issue": "コードインジェクション（修正9.3.3等）",
+   "product": "Movable Type"
+  },
+  {
+   "cve": "CVE-2026-152654",
+   "issue": "認証バイパス",
+   "product": "SonicWall SMA1000"
+  },
+  {
+   "cve": "CVE-2026-155261",
+   "issue": "認証欠如",
+   "product": "Rocket Terminal Emulator"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S3",
+  "S4"
+ ],
+ "title": "CISA KEV追加3件"
+}
