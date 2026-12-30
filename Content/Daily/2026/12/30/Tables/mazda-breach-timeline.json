@@ -1,0 +1,44 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "値",
+   "type": "string"
+  }
+ ],
+ "description": "公式発表の報道に基づく。",
+ "id": "mazda-breach-timeline",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "12月24〜25日",
+   "value": "脆弱性を悪用し認証サーバーへ侵入"
+  },
+  {
+   "item": "12月25日",
+   "value": "把握し外部接続を遮断"
+  },
+  {
+   "item": "12月27日",
+   "value": "新たな不審通信を検知し遮断"
+  },
+  {
+   "item": "12月29日",
+   "value": "個人情報保護委員会へ報告"
+  },
+  {
+   "item": "12月30日",
+   "value": "公表、最大10,831件に漏えい可能性"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S6"
+ ],
+ "title": "マツダ不正アクセスの経緯"
+}

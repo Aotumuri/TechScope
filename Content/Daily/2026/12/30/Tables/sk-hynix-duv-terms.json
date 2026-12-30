@@ -1,0 +1,41 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "値",
+   "type": "string"
+  }
+ ],
+ "description": "開示と報道に基づく。台数・機種は非開示。",
+ "id": "sk-hynix-duv-terms",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "契約額",
+   "value": "65.3億ユーロ（約9.31兆ウォン）"
+  },
+  {
+   "item": "総資産比",
+   "value": "2025年末連結総資産の5.3%"
+  },
+  {
+   "item": "納入",
+   "value": "2年間で段階納入、最終2028年末予定"
+  },
+  {
+   "item": "支払い",
+   "value": "個別納入ごとに支払い"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S4",
+  "S5"
+ ],
+ "title": "SK hynix DUV発注の開示条件"
+}

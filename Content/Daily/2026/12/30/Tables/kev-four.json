@@ -1,0 +1,41 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "値",
+   "type": "string"
+  }
+ ],
+ "description": "CISAアラートと二次整理に基づく。修正版は各ベンダーで確認。",
+ "id": "kev-four",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "CVE-2020-15175",
+   "value": "Teclib GLPI、ファイル・セッション露出。修正版9.5.2"
+  },
+  {
+   "item": "CVE-2026-52728",
+   "value": "pluginsGLPI GenericObject、コード生成制御の欠陥。修正版2.14.15"
+  },
+  {
+   "item": "CVE-2026-149358",
+   "value": "CAREL boss、弱い認証情報。修正版Service Pack 1.15.0"
+  },
+  {
+   "item": "CVE-2026-161211",
+   "value": "Nu.Validator、コード生成制御の欠陥。修正版26.12.22"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S7",
+  "S8"
+ ],
+ "title": "KEV追加4件と修正版"
+}

@@ -1,0 +1,44 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "値",
+   "type": "string"
+  }
+ ],
+ "description": "二次報道に基づく国際範囲の価格。地域により異なる。",
+ "id": "qwen-image-prices",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "入力画像",
+   "value": "0.008ドル/枚"
+  },
+  {
+   "item": "1K出力",
+   "value": "0.012ドル/枚"
+  },
+  {
+   "item": "2K出力",
+   "value": "0.024ドル/枚"
+  },
+  {
+   "item": "参照画像",
+   "value": "最大10枚"
+  },
+  {
+   "item": "透明出力",
+   "value": "RGBA直接出力"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S9"
+ ],
+ "title": "Qwen-Image-3.5の価格と機能"
+}

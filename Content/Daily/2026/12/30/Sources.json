@@ -1,0 +1,237 @@
+{
+ "issueId": "daily-2026-12-30",
+ "schemaVersion": 2,
+ "sources": [
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S1",
+   "kind": "primary",
+   "locator": "200件超、2倍超、20時間、25分超",
+   "publisher": "Xiaomi",
+   "retrievedAt": "2026-12-31T00:16:00+09:00",
+   "title": "Xiaomi-Robotics-2",
+   "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S2",
+   "kind": "secondary",
+   "locator": "重み・論文未公開の確認",
+   "publisher": "AI Core Updates",
+   "retrievedAt": "2026-12-31T00:17:00+09:00",
+   "title": "Xiaomi-Robotics-2 review",
+   "url": "https://aicoreupdates.com/article/xiaomi-robotics-2-review-20-hour-factory-robot-download-catch"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-29",
+   "id": "S3",
+   "kind": "primary",
+   "locator": "35B-A3B、評価値、Apache-2.0",
+   "publisher": "OpenBMB (GitHub)",
+   "retrievedAt": "2026-12-31T00:18:00+09:00",
+   "title": "OpenBMB/MiniCPM-o",
+   "url": "https://github.com/OpenBMB/MiniCPM-o"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S4",
+   "kind": "primary",
+   "locator": "65.3億ユーロ、換算レート、2年間納入",
+   "publisher": "SK hynix (SEC)",
+   "retrievedAt": "2026-12-31T00:19:00+09:00",
+   "title": "Form 6-K (SK hynix DUV acquisition)",
+   "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526513909/d525747d6k.htm"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-30T17:11:23+09:00",
+   "id": "S5",
+   "kind": "secondary",
+   "locator": "9.31兆ウォン、総資産5.3%、竜仁工場",
+   "publisher": "Reuters",
+   "retrievedAt": "2026-12-31T00:20:00+09:00",
+   "title": "South Korea's SK Hynix to acquire DUV scanners from ASML for $6.9 billion",
+   "url": "https://www.reuters.com/world/asia-pacific/south-koreas-sk-hynix-acquire-duv-scanners-asml-69-billion-2026-12-30/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30T22:43:47+09:00",
+   "id": "S6",
+   "kind": "secondary",
+   "locator": "最大10,831件、経緯、顧客情報含まず",
+   "publisher": "MediaDogs",
+   "retrievedAt": "2026-12-31T00:21:00+09:00",
+   "title": "マツダに不正アクセス、従業員らのアカウント情報 最大1万831件に漏えいの可能性",
+   "url": "https://mediadogs.jp/2026/12/30/mazda-auth-system-breach/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S7",
+   "kind": "primary",
+   "locator": "KEV追加4件、悪用証拠",
+   "publisher": "CISA",
+   "retrievedAt": "2026-12-31T00:22:00+09:00",
+   "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S8",
+   "kind": "secondary",
+   "locator": "修正版・悪用状況の整理",
+   "publisher": "Toller",
+   "retrievedAt": "2026-12-31T00:23:00+09:00",
+   "title": "Toller briefings 2026-12-30",
+   "url": "https://www.toller.io/briefings/2026-12-30"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S9",
+   "kind": "secondary",
+   "locator": "100回超、参照10枚、RGBA、価格",
+   "publisher": "LLMs Blog",
+   "retrievedAt": "2026-12-31T00:24:00+09:00",
+   "title": "Alibaba Ships Qwen-Image-3.5 With A Bet On Edit Stability",
+   "url": "https://www.llms.blog/posts/alibaba-ships-qwen-image-3-5-with-a-bet-on-edit-stability"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30T17:20:59+09:00",
+   "id": "S10",
+   "kind": "secondary",
+   "locator": "9兆ウォン超、2027年7月設立、2〜4兆パラメータ",
+   "publisher": "SBS News",
+   "retrievedAt": "2026-12-31T00:25:00+09:00",
+   "title": "Minister Bae Kyung-hoon: Independent AI Model Project Alone Has Limits",
+   "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008916951"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S11",
+   "kind": "secondary",
+   "locator": "10件、Critical 3件、修正版",
+   "publisher": "ForeThreat",
+   "retrievedAt": "2026-12-31T00:26:00+09:00",
+   "title": "Ubiquiti fixes ten UniFi OS flaws in Security Advisory Bulletin 075",
+   "url": "https://forethreat.com/news/ubiquiti-unifi-os-security-advisory-bulletin-075-dec-2026/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S12",
+   "kind": "primary",
+   "locator": "Treeland正式提供、カーネル、既知の問題",
+   "publisher": "deepin",
+   "retrievedAt": "2026-12-31T00:27:00+09:00",
+   "title": "deepin 27 ISO Officially Released",
+   "url": "https://bbs.deepin.org.cn/en/post/304486"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S13",
+   "kind": "secondary",
+   "locator": "6.12.124等、未修正CVE数百件の警告",
+   "publisher": "LWN.net",
+   "retrievedAt": "2026-12-31T00:28:00+09:00",
+   "title": "Three stable kernels for Wednesday",
+   "url": "https://lwn.net/Articles/1117028/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30T14:02:00+09:00",
+   "id": "S14",
+   "kind": "primary",
+   "locator": "Swarm実験機能、Send now、破壊的変更なし",
+   "publisher": "QwenLM (GitHub)",
+   "retrievedAt": "2026-12-31T00:29:00+09:00",
+   "title": "QwenLM/qwen-code releases",
+   "url": "https://github.com/QwenLM/qwen-code/releases/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30T03:05:46+09:00",
+   "id": "S15",
+   "kind": "primary",
+   "locator": "(2-1/115000)B、手法",
+   "publisher": "arXiv",
+   "retrievedAt": "2026-12-31T00:30:00+09:00",
+   "title": "Rounding the Bidirected Cut Relaxation for Steiner Forest Below Two",
+   "url": "https://arxiv.org/abs/2612.47077v1"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30T05:52:00+09:00",
+   "id": "S16",
+   "kind": "secondary",
+   "locator": "未認証root、修正版5.1.2",
+   "publisher": "Valitron",
+   "retrievedAt": "2026-12-31T00:31:00+09:00",
+   "title": "DrayTek VigorAP CVE-2026-89014",
+   "url": "https://www.valitron.se/lang/en/news/2026-12-30-draytek-vigorap-cve-2026-89014/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S17",
+   "kind": "primary",
+   "locator": "M88P5200、M88P5120量産",
+   "publisher": "Montage Technology",
+   "retrievedAt": "2026-12-31T00:32:00+09:00",
+   "title": "Montage Technology Enters Mass Production of Two Client PMICs",
+   "url": "https://www.montage-tech.com/Press_Releases/20261230"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30T00:14:00+09:00",
+   "id": "S19",
+   "kind": "secondary",
+   "locator": "公開用PRマージ時刻の二次記録",
+   "publisher": "GPU Journal",
+   "retrievedAt": "2026-12-31T00:33:00+09:00",
+   "title": "OpenBMB MiniCPM-o 5.5 open weights",
+   "url": "https://gpujournal.ai/story/openbmb-minicpm-o-5-5-open-weights-dec-29"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S20",
+   "kind": "secondary",
+   "locator": "政府拠出4.64兆ウォン、持分比率",
+   "publisher": "Tested Intelligence",
+   "retrievedAt": "2026-12-31T00:34:00+09:00",
+   "title": "South Korea Approves a 9-Trillion-Won Frontier AI Venture",
+   "url": "https://testedintelligence.com/south-korea-frontier-ai-venture-9-trillion-won/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30T14:15:00+09:00",
+   "id": "S21",
+   "kind": "secondary",
+   "locator": "npm公開時刻の二次記録",
+   "publisher": "Darbit",
+   "retrievedAt": "2026-12-31T00:35:00+09:00",
+   "title": "Qwen Code 0.35.0 Swarm",
+   "url": "https://darbit.llc/en/blog/qwen-code-0-35-0-swarm/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30T15:10:00+09:00",
+   "id": "S18",
+   "kind": "secondary",
+   "locator": "未認識デバイスIoC追加",
+   "publisher": "ZeroDayTimes",
+   "retrievedAt": "2026-12-31T00:36:00+09:00",
+   "title": "PaperCut NG/MF CVE-2026-160619 exploited",
+   "url": "https://zerodaytimes.com/news/papercut-ng-mf-cve-2026-160619-exploited/"
+  }
+ ]
+}

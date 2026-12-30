@@ -1,0 +1,40 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "値",
+   "type": "string"
+  }
+ ],
+ "description": "公式README記載値。評価は発表元報告。",
+ "id": "minicpm-o-specs",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "構成",
+   "value": "35B総・約3BアクティブMoE"
+  },
+  {
+   "item": "評価",
+   "value": "Omni-StreamingEval 76.6、FDB v1.5 86.4、FDB v3 60.0"
+  },
+  {
+   "item": "端末推論",
+   "value": "M4 iPad、メモリ7.58GiB、P95 0.88秒と主張"
+  },
+  {
+   "item": "ライセンス",
+   "value": "Apache-2.0（コードと重み）"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S3"
+ ],
+ "title": "MiniCPM-o 5.5の仕様と報告値"
+}

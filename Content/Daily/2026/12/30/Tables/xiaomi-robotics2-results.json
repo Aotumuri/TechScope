@@ -1,0 +1,49 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "値",
+   "type": "string"
+  }
+ ],
+ "description": "公式ページ記載値。独立検証は未実施。",
+ "id": "xiaomi-robotics2-results",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "追加学習なしの完了タスク",
+   "value": "200件超（未知環境）"
+  },
+  {
+   "item": "公式評価",
+   "value": "96試行、進捗78.1%、成功率54.2%"
+  },
+  {
+   "item": "新規タスク適応",
+   "value": "平均2時間未満/タスクで成功率2倍超と主張"
+  },
+  {
+   "item": "工場稼働",
+   "value": "20時間連続で箱折り"
+  },
+  {
+   "item": "家庭作業",
+   "value": "25分超の洗濯物投入・収納"
+  },
+  {
+   "item": "公開状態",
+   "value": "重み・API未公開"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S1",
+  "S2"
+ ],
+ "title": "Xiaomi-Robotics-2の主張値"
+}

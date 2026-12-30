@@ -1,0 +1,40 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "値",
+   "type": "string"
+  }
+ ],
+ "description": "Bulletin 075の二次整理に基づく。",
+ "id": "ubiquiti-fixes",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "大半の機器",
+   "value": "6.1.12以前→6.1.13以降"
+  },
+  {
+   "item": "Express 7",
+   "value": "5.2.17以前→5.2.18以降"
+  },
+  {
+   "item": "UniFi OS Server",
+   "value": "6.0.24以前→6.0.27以降"
+  },
+  {
+   "item": "Critical",
+   "value": "3件（9.6、9.6、9.0）"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S11"
+ ],
+ "title": "UniFi OS修正版"
+}

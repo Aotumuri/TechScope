@@ -1,0 +1,117 @@
+{
+ "checks": [
+  {
+   "name": "fact-source",
+   "nameJa": "事実・出典",
+   "result": "pass"
+  },
+  {
+   "name": "technical-figures-licenses",
+   "nameJa": "技術・図表・ライセンス",
+   "result": "pass"
+  },
+  {
+   "name": "reader",
+   "nameJa": "読者",
+   "result": "pass"
+  }
+ ],
+ "decision": "pass",
+ "draftDigest": "sha256:5e4e91e6e22ae97446768a9cb067066c71f2de6cd2e03cfd82339b630ec80bed",
+ "issueId": "daily-2026-12-30",
+ "privateRecordNote": "分野別候補と採否理由、審査の全経緯と省略した指摘の詳細は、公開されない作業記録に残されている。",
+ "reviewMethod": "Three independent AI review runs (fact-source, technical-figures-licenses, reader), separate from the editor. Fact-source and technical initially failed with majors; they were fixed and re-reviewed in separate runs until all passed with zero unresolved majors. AI review is not human verification.",
+ "reviewRoles": [
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "公式リリースとnpm公開の時刻差の説明がない。",
+     "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+     "severity": "minor",
+     "suggestion": "配布経路ごとの時刻である旨を明記する。",
+     "target": "qwen-code-0-35-swarm"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 4,
+   "minorOmittedCount": 3,
+   "role": "fact-source",
+   "summaryJa": "初回major4件、再審査major3件を修正し、再々審査でpass。残存minorは時刻根拠の補足等である。"
+  },
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "表のCritical行の数値がCVSSである旨の表記がない。",
+     "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+     "severity": "minor",
+     "suggestion": "CVSSと明記する。",
+     "target": "ubiquiti-unifi-os-bulletin-075"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 6,
+   "minorOmittedCount": 5,
+   "role": "technical",
+   "summaryJa": "初回major5件を修正し再審査でpass。図表・ライセンス・形式に問題なし。"
+  },
+  {
+   "comprehensionChecks": [
+    {
+     "differenceFromBefore": "従来は作業が変わるたびに追加学習が必要だったが、単一モデルで未知の作業に対応し、新規作業でも少ないデータで高い成功率を主張している。",
+     "target": "xiaomi-robotics-2-open-world",
+     "uses": "重みもAPIも未公開で外部利用者はまだ使えない。公開されれば工場・家庭ロボットの基盤になる可能性がある。",
+     "whatIsNew": "Xiaomiが、作業ごとに専用学習をさせなくても初めて見る環境で言葉の指示に従って200件超の作業をこなしたと主張するロボット用AIモデルRobotics-2を発表した。"
+    },
+    {
+     "differenceFromBefore": "API経由でしか使えなかった状態から、Apache-2.0でダウンロードして自前で動かせるようになった。",
+     "target": "minicpm-o-5-5-open-weights",
+     "uses": "開発者が自前サーバーや端末に組み込み、リアルタイム対話型アシスタントを構築できる。",
+     "whatIsNew": "音声・映像・テキストを扱い同時に話し考えツールも呼び出せるMiniCPM-o 5.5の重みと導入ガイドが公開された。"
+    },
+    {
+     "differenceFromBefore": "最先端EUVだけでなく生産量を支えるDUVも大規模な確保競争の対象であることを示す。",
+     "target": "sk-hynix-asml-duv-order",
+     "uses": "メモリ生産能力増強の設備投資の規模と時期を把握できる。",
+     "whatIsNew": "SK hynixがASML製DUV露光装置を65.3億ユーロで発注し、2028年末まで段階納入される計画を開示した。"
+    },
+    {
+     "differenceFromBefore": "12月24〜25日に侵入、25日に把握、30日に公表。パスワードは初期化されたが、実際に持ち出されたかは示されていない。",
+     "target": "mazda-auth-server-breach",
+     "uses": "関係者は同じパスワードの使い回し先も変更する必要がある。",
+     "whatIsNew": "マツダの社内認証サーバーへの不正アクセスで、従業員らのアカウント最大10,831件に漏えいの可能性があると公表された。"
+    },
+    {
+     "differenceFromBefore": "悪用確認により優先対応すべき脆弱性の公式一覧に入った点が新しい。",
+     "target": "cisa-kev-four-glpi-carel-validator",
+     "uses": "運用組織は資産を棚卸しし、修正版へ優先的に更新すべきである。",
+     "whatIsNew": "CISAが実際に悪用されている脆弱性4件をKEVカタログに追加した。2020年の古いGLPI欠陥も含まれる。"
+    }
+   ],
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "専門用語の説明が一部不足している。",
+     "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+     "severity": "minor",
+     "suggestion": "専門用語を初出時に平易に補足する。",
+     "target": "daily-2026-12-30"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 25,
+   "minorOmittedCount": 24,
+   "role": "reader",
+   "summaryJa": "初回審査でpass。主要5記事の理解確認を実施し、残るminorは用語補足等である。"
+  }
+ ],
+ "reviewedAt": "2026-12-31T00:31:00+09:00",
+ "reviewerCount": 3,
+ "schemaVersion": 2,
+ "summaryJa": "初回審査は事実・出典major4件、技術major5件でfail、読者はpass。majorを修正して再審査し、最終的に全系統pass、未解決major 0件。",
+ "unresolvedMajorCount": 0
+}

@@ -1,0 +1,448 @@
+{
+ "articles": [
+  {
+   "announcedAt": "2026-12-30",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30",
+   "id": "xiaomi-robotics-2-open-world",
+   "importance": "major",
+   "path": "Articles/XiaomiRobotics2.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S1",
+    "S2"
+   ],
+   "tableRefs": [
+    "xiaomi-robotics2-results"
+   ],
+   "tags": [
+    "xiaomi",
+    "robotics",
+    "foundation-model"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式プロジェクトページに時刻表示がなく、同日発表として日付のみとする。"
+   },
+   "titleJa": "Xiaomi、追加学習なしで未知環境200件超の作業をこなすと主張するロボット基盤モデルRobotics-2を発表。重みは未公開"
+  },
+  {
+   "announcedAt": "2026-12-30T00:14:00+09:00",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30T00:14:00+09:00",
+   "id": "minicpm-o-5-5-open-weights",
+   "importance": "major",
+   "path": "Articles/MiniCpmO.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S3",
+    "S19"
+   ],
+   "tableRefs": [
+    "minicpm-o-specs"
+   ],
+   "tags": [
+    "minicpm",
+    "open-weights",
+    "full-duplex",
+    "omni-modal"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "公式READMEは公開日を2026年12月29日と記載し、公開作業の時刻記録から日本時間12月30日未明とした。時刻は二次記録に基づく。"
+   },
+   "titleJa": "MiniCPM-o 5.5、35B-A3B全二重オムニモーダルモデルの重みをApache-2.0で公開。API発表は12月23日"
+  },
+  {
+   "announcedAt": "2026-12-30",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30",
+   "id": "sk-hynix-asml-duv-order",
+   "importance": "major",
+   "path": "Articles/SkHynixDuv.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S4",
+    "S5"
+   ],
+   "tableRefs": [
+    "sk-hynix-duv-terms"
+   ],
+   "tags": [
+    "sk-hynix",
+    "asml",
+    "duv",
+    "lithography"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "開示は2026年12月30日付で、時刻は開示文に明記がないため日付のみとする。"
+   },
+   "titleJa": "SK hynix、ASML製DUV露光装置を65.3億ユーロで発注。2028年末まで段階納入、台数と設置工場は非開示"
+  },
+  {
+   "announcedAt": "2026-12-30",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30",
+   "id": "mazda-auth-server-breach",
+   "importance": "major",
+   "path": "Articles/MazdaBreach.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S6"
+   ],
+   "tableRefs": [
+    "mazda-breach-timeline"
+   ],
+   "tags": [
+    "mazda",
+    "breach",
+    "authentication"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公表は2026年12月30日と報じられ、時刻は確定できないため日付のみとする。"
+   },
+   "titleJa": "マツダ、社内認証サーバーへの不正アクセスを公表。従業員らのアカウント最大10,831件に漏えい可能性、顧客情報は含まず"
+  },
+  {
+   "announcedAt": "2026-12-30",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30",
+   "id": "cisa-kev-four-glpi-carel-validator",
+   "importance": "major",
+   "path": "Articles/CisaKevFour.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S7",
+    "S8"
+   ],
+   "tableRefs": [
+    "kev-four"
+   ],
+   "tags": [
+    "cisa",
+    "kev",
+    "glpi",
+    "carel"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "CISAアラートは米国時間2026年12月29日付で時刻表示がない。二次整理の対象範囲から日本時間12月30日の出来事と判断したが、時刻は確定できないため日付のみとする。"
+   },
+   "titleJa": "CISA、GLPI・CAREL・Nu.Validatorの悪用確認済み4件をKEVに追加。古いGLPI欠陥も対象"
+  },
+  {
+   "announcedAt": "2026-12-30",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30",
+   "id": "qwen-image-3-5-api",
+   "importance": "notable",
+   "path": "Articles/QwenImage.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S9"
+   ],
+   "tableRefs": [
+    "qwen-image-prices"
+   ],
+   "tags": [
+    "qwen",
+    "image-generation",
+    "api"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "発表は2026年12月30日と報じられ、公式ブログ本文の抽出に失敗したため時刻は確定せず日付のみとする。"
+   },
+   "titleJa": "Qwen-Image-3.5、100回超の反復編集と透明RGBA出力をうたう画像モデルをAPIで提供。重みは未公開"
+  },
+  {
+   "announcedAt": "2026-12-30T17:20:59+09:00",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30T17:20:59+09:00",
+   "id": "korea-frontier-ai-venture",
+   "importance": "notable",
+   "path": "Articles/KoreaFrontierAi.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S10",
+    "S20"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "south-korea",
+    "frontier-ai",
+    "policy"
+   ],
+   "timeBasis": {
+    "kind": "page-metadata",
+    "note": "SBS英語版のPublishedは2026-12-30T17:20:59+09:00である。"
+   },
+   "titleJa": "韓国、官民9兆ウォン超で民営主導のフロンティアAI企業を2027年7月に設立する計画を承認"
+  },
+  {
+   "announcedAt": "2026-12-30",
+   "category": "networking",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30",
+   "id": "ubiquiti-unifi-os-bulletin-075",
+   "importance": "notable",
+   "path": "Articles/Ubiquiti.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S11"
+   ],
+   "tableRefs": [
+    "ubiquiti-fixes"
+   ],
+   "tags": [
+    "ubiquiti",
+    "unifi",
+    "networking"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "Bulletin 075は2026年12月30日公開と報じられ、時刻は確定できないため日付のみとする。"
+   },
+   "titleJa": "Ubiquiti UniFi OSに10件の脆弱性、Critical 3件。修正版6.1.13などへ更新を"
+  },
+  {
+   "announcedAt": "2026-12-30",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30",
+   "id": "deepin-27-treeland",
+   "importance": "notable",
+   "path": "Articles/Deepin.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S12"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "deepin",
+    "linux",
+    "wayland",
+    "os"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式発表は2026年12月30日とされ、時刻表示がないため日付のみとする。"
+   },
+   "titleJa": "deepin 27正式版、Wayland環境Treelandが正式提供に。AI Assistantはデスクトップ横断の作業実行へ"
+  },
+  {
+   "announcedAt": "2026-12-30",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30",
+   "id": "linux-stable-old-lts-warning",
+   "importance": "notable",
+   "path": "Articles/LinuxStable.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S13"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "linux",
+    "kernel",
+    "lts",
+    "cve"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "発表は2026年12月30日とされ、時刻は確定できないため日付のみとする。"
+   },
+   "titleJa": "Linux stable 6.12.124など3本を異例の事前告知なしで公開。メンテナは古いLTSに数百件の未修正CVEが残ると警告"
+  },
+  {
+   "announcedAt": "2026-12-30T14:15:00+09:00",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30T14:15:00+09:00",
+   "id": "qwen-code-0-35-swarm",
+   "importance": "brief",
+   "path": "Articles/QwenCode.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S14",
+    "S21"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "qwen-code",
+    "coding-agent",
+    "oss"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "npm公開は2026年12月30日05:15 UTCと二次記録にあり、日本時間に換算した。"
+   },
+   "titleJa": "Qwen Code 0.35.0、複数セッションを束ねるSwarmを実験機能として追加。既定は無効"
+  },
+  {
+   "announcedAt": "2026-12-30T03:05:46+09:00",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30T03:05:46+09:00",
+   "id": "steiner-forest-bcr-below-two",
+   "importance": "brief",
+   "path": "Articles/SteinerForest.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S15"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "algorithms",
+    "approximation",
+    "arxiv"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "arXiv投稿は2026年12月29日18時05分46秒UTCで、日本時間に換算した。"
+   },
+   "titleJa": "Steiner Forestの緩和の丸めが2未満に。分数解のコストBに対して(2−1/115000)Bで全ペアを接続"
+  },
+  {
+   "announcedAt": "2026-12-30T05:52:00+09:00",
+   "category": "networking",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30T05:52:00+09:00",
+   "id": "draytek-vigorap-unauth-root",
+   "importance": "brief",
+   "path": "Articles/DrayTek.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S16"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "draytek",
+    "access-point",
+    "rce"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "CVE公開は2026年12月29日20時52分UTCと報じられ、日本時間に換算した。"
+   },
+   "titleJa": "DrayTek VigorAPに未認証rootコマンド実行など3件。修正版5.1.2は既出、管理画面の公開を止めることが先決"
+  },
+  {
+   "announcedAt": "2026-12-30",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30",
+   "id": "montage-client-pmic-mass-production",
+   "importance": "brief",
+   "path": "Articles/MontagePmic.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S17"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "montage",
+    "pmic",
+    "memory-module"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式発表は2026年12月30日付で、時刻表示がないため日付のみとする。"
+   },
+   "titleJa": "Montage、クライアント向けメモリモジュール用PMIC 2製品の量産を開始"
+  },
+  {
+   "announcedAt": "2026-12-30T15:10:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-30T15:10:00+09:00",
+   "id": "papercut-ioc-followup",
+   "importance": "brief",
+   "path": "Articles/PaperCutFollowup.md",
+   "relatedArticleIds": [
+    "papercut-ng-mf-chain-rce"
+   ],
+   "sourceIds": [
+    "S18"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "papercut",
+    "ioc",
+    "followup"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "改訂時刻は2026年12月30日17時10分AEDTと報じられ、日本時間に換算した。"
+   },
+   "titleJa": "PaperCut続報、新たな侵害痕跡としてランダム名の未認識デバイスを追加。更新済みでも再点検を"
+  }
+ ],
+ "edition": "daily",
+ "finalCheckedAt": "2026-12-31T00:20:00+09:00",
+ "issueId": "daily-2026-12-30",
+ "periodEndExclusive": "2026-12-31T00:00:00+09:00",
+ "periodStart": "2026-12-30T00:00:00+09:00",
+ "preparedAt": "2026-12-31T00:22:00+09:00",
+ "reviewRef": "Review.json",
+ "rulesRevision": 2,
+ "scheduledAt": "2026-12-31T07:00:00+09:00",
+ "schemaVersion": 2,
+ "summary": "Xiaomi-Robotics-2、MiniCPM-o 5.5重み公開、SK hynixのASML DUV発注、マツダ認証サーバー侵害、CISA KEV 4件、Qwen-Image-3.5、韓国Frontier AI、Ubiquiti UniFi OS、deepin 27、Linux stable旧LTS警告、Qwen Code 0.35.0、Steiner Forest論文、DrayTek、Montage PMIC、PaperCut続報。",
+ "title": "TechScope 日刊 2026-12-30"
+}
