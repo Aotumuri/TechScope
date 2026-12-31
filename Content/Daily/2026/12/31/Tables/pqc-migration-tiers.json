@@ -1,0 +1,41 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "共同声明とNIST移行日程に基づく。",
+ "id": "pqc-migration-tiers",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "即時緩和",
+   "value": "DSA、非推奨DH群（IKE 22/23/24等）、楕円曲線ペアリング暗号"
+  },
+  {
+   "item": "迅速移行",
+   "value": "P-384/P-521以外の楕円曲線（P-256、Ed25519等）"
+  },
+  {
+   "item": "2027年末の後から",
+   "value": "384ビット未満の楕円曲線は新規署名・鍵確立で不許可"
+  },
+  {
+   "item": "2032年末の後から",
+   "value": "量子脆弱な公開鍵暗号全般の不許可を計画"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S5",
+  "S6"
+ ],
+ "title": "米5機関が名指しした移行対象と緊急度"
+}

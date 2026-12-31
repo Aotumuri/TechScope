@@ -1,0 +1,45 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "発表と報道に基づく。性能数値は未公表。",
+ "id": "grok5-known-unknown",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "利用可否",
+   "value": "選ばれたユーザーへの限定ベータ"
+  },
+  {
+   "item": "性能主張",
+   "value": "一部のTesla/SpaceX社内工学ベンチマークで公開済みフロンティアモデルを上回ると主張"
+  },
+  {
+   "item": "数値・比較対象",
+   "value": "未公表"
+  },
+  {
+   "item": "価格・API・一般公開日",
+   "value": "未公表"
+  },
+  {
+   "item": "現行公開モデル",
+   "value": "Grok 4.7"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S1",
+  "S2"
+ ],
+ "title": "Grok 5について確認できることと未公表のこと"
+}

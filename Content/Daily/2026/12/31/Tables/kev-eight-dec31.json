@@ -1,0 +1,36 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "CISAアラートに基づく。",
+ "id": "kev-eight-dec31",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "Trellix HX Console",
+   "value": "3件（SSRF、認証バイパス2件）"
+  },
+  {
+   "item": "Broadcom VMware vCenter",
+   "value": "1件（OSコマンドインジェクション）"
+  },
+  {
+   "item": "PaperCut NG/MF",
+   "value": "4件（弱い認証など）"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S7"
+ ],
+ "title": "KEVに追加された8件の内訳"
+}

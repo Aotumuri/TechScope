@@ -1,0 +1,123 @@
+{
+ "checks": [
+  {
+   "name": "fact-source",
+   "nameJa": "事実・出典",
+   "result": "pass"
+  },
+  {
+   "name": "technical-figures-licenses",
+   "nameJa": "技術・図表・ライセンス",
+   "result": "pass"
+  },
+  {
+   "name": "reader",
+   "nameJa": "読者",
+   "result": "pass"
+  }
+ ],
+ "decision": "pass",
+ "draftDigest": "sha256:87576113aa341eb079663eac01f233de9a6624285ddb50f0a0cb4a54df6c4136",
+ "issueId": "daily-2026-12-31",
+ "privateRecordNote": "分野別候補と採否理由、審査の全経緯と省略した指摘の詳細は、公開されない作業記録に残されている。",
+ "reviewMethod": "Three independent AI review runs (fact-source, technical-figures-licenses, reader), separate from the editor. Initial reviews failed with majors; they were fixed and re-reviewed in separate runs until all passed with zero unresolved majors. AI review is not human verification.",
+ "reviewRoles": [
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "要約や表への留保の反映など、結論を変えない改善点が残る。",
+     "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+     "severity": "minor",
+     "suggestion": "次号以降で要約・表にも留保を反映する。",
+     "target": "daily-2026-12-31"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 6,
+   "minorOmittedCount": 5,
+   "role": "fact-source",
+   "summaryJa": "初回major6件、再審査major1件を修正し、再々審査でpass。残存minorは要約への留保反映等である。"
+  },
+  {
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "要約や表への留保の反映など、結論を変えない改善点が残る。",
+     "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+     "severity": "minor",
+     "suggestion": "次号以降で要約・表にも留保を反映する。",
+     "target": "daily-2026-12-31"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 3,
+   "minorOmittedCount": 2,
+   "role": "technical",
+   "summaryJa": "初回major2件を修正し再審査でpass。図表・ライセンス・形式に問題なし。"
+  },
+  {
+   "comprehensionChecks": [
+    {
+     "differenceFromBefore": "一般利用者が使える最新版はGrok 4.7のままで、性能優位も社内課題に関する主張にとどまる。",
+     "target": "grok-5-beta-distillation-dispute",
+     "uses": "現時点では導入判断の材料は少なく、世代交代の可能性と学習データの権利問題を知る材料になる。",
+     "whatIsNew": "新モデルGrok 5が選ばれた利用者向けの限定ベータとして始まり、同日にSpaceXがClaude出力を学習に使ったとの報道とMusk氏の反論が出た。性能数値・価格・一般公開日は未公表。"
+    },
+    {
+     "differenceFromBefore": "対話・書き起こし・合成を同じモデル群でまとめて試せ、Liveは会話を止めずに背景で作業を進められる。",
+     "target": "qwen-audio-4-live-asr-tts",
+     "uses": "音声エージェントや多言語書き起こし、音声合成の試作に使えるが、本番採用前には自社データで遅延と精度を測る必要がある。",
+     "whatIsNew": "全二重対話Live、153言語の音声認識ASR、138言語の音声合成TTSの3種がAPIで提供され始めた。重みは未公開。"
+    },
+    {
+     "differenceFromBefore": "一般的な警告から、広く使われる方式まで対象に入り期限も前倒しされた。",
+     "target": "us-pqc-migration-algorithms-named",
+     "uses": "TLS・SSH・VPN・コード署名などの使用箇所を棚卸しし、優先順位を付けて移行計画を立てる根拠になる。",
+     "whatIsNew": "米5機関がPQC移行対象を名指しし、DSA等は即時緩和、P-256やEd25519は迅速移行、384ビット未満の楕円曲線は2027年末の後から新規利用不許可となった。"
+    },
+    {
+     "differenceFromBefore": "単なる発見ではなく悪用確認済みで、対象はいずれも管理側ソフトウェアである。",
+     "target": "cisa-kev-eight-trellix-vcenter-papercut",
+     "uses": "該当製品の管理画面の公開確認、更新、侵入痕跡の確認を優先する必要がある。",
+     "whatIsNew": "悪用確認済みの脆弱性8件がKEVに追加された。内訳はTrellix HX Console 3件、VMware vCenter 1件、PaperCut 4件。"
+    },
+    {
+     "differenceFromBefore": "供給関係自体は既知で、今回新たに報じられたのは金額、拠点配分、時期である。",
+     "target": "nvidia-samsung-electro-mechanics-substrate",
+     "uses": "AIチップ供給制約が周辺部材にも及ぶことを理解する材料だが、未確認報道のため確定材料にはできない。",
+     "whatIsNew": "NVIDIAがサムスン電機のFC-BGA基板増産に約9兆ウォンを投じ2029年生産開始を目指すと報じられた。両社は未確認。"
+    },
+    {
+     "differenceFromBefore": "短時間実行して捨てる隔離環境から、長時間エージェントの状態保持と分岐・復元ができる運用基盤へ広がる。",
+     "target": "tencent-cube-sandbox-1-0-preview",
+     "uses": "コーディングエージェント等を安全に長く動かす基盤候補だが、現時点では評価・検証用である。",
+     "whatIsNew": "Cube Sandbox 1.0の一般提供が予告され、永続ワークスペース、pause/resume、スナップショット、並列クローンなどが加わる。まだGAではない。"
+    }
+   ],
+   "decision": "pass",
+   "improvementPoints": [
+    {
+     "addressed": false,
+     "finding": "要約や表への留保の反映など、結論を変えない改善点が残る。",
+     "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+     "severity": "minor",
+     "suggestion": "次号以降で要約・表にも留保を反映する。",
+     "target": "daily-2026-12-31"
+    }
+   ],
+   "majorCount": 0,
+   "minorCount": 3,
+   "minorOmittedCount": 2,
+   "role": "reader",
+   "summaryJa": "初回major1件を修正し再審査でpass。major6件の理解確認を記録した。"
+  }
+ ],
+ "reviewedAt": "2027-01-01T00:40:00+09:00",
+ "reviewerCount": 3,
+ "schemaVersion": 2,
+ "summaryJa": "独立審査3系統が初回failのmajorを修正後に再審査し、全系統pass、未解決major 0件となった。",
+ "unresolvedMajorCount": 0
+}

@@ -1,0 +1,40 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "発表元の測定値。条件は限定的。",
+ "id": "cube-sandbox-benchmarks",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "コールドスタート",
+   "value": "ベアメタル単一microVMで平均60ms未満"
+  },
+  {
+   "item": "スナップショット作成",
+   "value": "平均180.8ms（並行度1）"
+  },
+  {
+   "item": "pause / ローカルresume",
+   "value": "246.0ms / 149.1ms（並行度1）"
+  },
+  {
+   "item": "本番実績",
+   "value": "約100億回呼び出しと主張"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S10"
+ ],
+ "title": "Cube Sandboxの公表ベンチマーク"
+}

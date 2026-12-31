@@ -1,0 +1,259 @@
+{
+ "issueId": "daily-2026-12-31",
+ "schemaVersion": 2,
+ "sources": [
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31",
+   "id": "S1",
+   "kind": "secondary",
+   "locator": "蒸留報道、11月のアクセス停止",
+   "publisher": "Reuters",
+   "retrievedAt": "2027-01-01T00:16:00+09:00",
+   "title": "SpaceX covertly used Anthropic AI to train Grok, New York Times reports",
+   "url": "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31T10:01:00+09:00",
+   "id": "S2",
+   "kind": "secondary",
+   "locator": "投稿時刻01:01 UTC、文面、未公表項目",
+   "publisher": "Informopedia",
+   "retrievedAt": "2027-01-01T00:17:00+09:00",
+   "title": "How to Get Grok 5 Beta Access: Release Date",
+   "url": "https://informopedia.com/guides/how-to-get-grok-5-beta-access/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S3",
+   "kind": "primary",
+   "locator": "全二重、前景・背景構成、64K、60 RPM",
+   "publisher": "QwenCloud",
+   "retrievedAt": "2027-01-01T00:18:00+09:00",
+   "title": "Qwen-Audio-4-Live",
+   "url": "https://www.qwencloud.com/models/qwen-audio-4-live"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31",
+   "id": "S4",
+   "kind": "secondary",
+   "locator": "3モデル、価格、独立評価",
+   "publisher": "Meerkat Updates",
+   "retrievedAt": "2027-01-01T00:19:00+09:00",
+   "title": "Alibaba released the Qwen-Audio-4 family",
+   "url": "https://meerkatupdates.com/en/posts/qwen-audio-4-live-tts-asr-family/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S5",
+   "kind": "primary",
+   "locator": "4群の対象、優先順位",
+   "publisher": "NSA",
+   "retrievedAt": "2027-01-01T00:20:00+09:00",
+   "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
+   "url": "https://www.nsa.gov/DesktopModules/ArticleCS/Print.aspx?PortalId=75&ModuleId=12594&Article=4687735"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31",
+   "id": "S6",
+   "kind": "secondary",
+   "locator": "NIST日程、2027/2028/2032年",
+   "publisher": "Cloud Security Alliance",
+   "retrievedAt": "2027-01-01T00:21:00+09:00",
+   "title": "From Accelerate to Algorithm Lists: The USG PQC Follow-Up",
+   "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-usg-pqc-follow-up-ecc-deprecation-schedule/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S7",
+   "kind": "primary",
+   "locator": "8件のCVE、BOD 26-04",
+   "publisher": "CISA",
+   "retrievedAt": "2027-01-01T00:22:00+09:00",
+   "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-31",
+   "id": "S8",
+   "kind": "secondary",
+   "locator": "9兆ウォン報道（冒頭のみ）",
+   "publisher": "KED Global",
+   "retrievedAt": "2027-01-01T00:23:00+09:00",
+   "title": "Nvidia to invest in Samsung Electro-Mechanics AI chip substrate expansion",
+   "url": "https://www.kedglobal.com/corporate-investment/newsView/ked202612310010"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31",
+   "id": "S9",
+   "kind": "secondary",
+   "locator": "内訳、2029年、未確認",
+   "publisher": "Sumtok",
+   "retrievedAt": "2027-01-01T00:24:00+09:00",
+   "title": "Nvidia reportedly to invest 9 trillion won in Samsung Electro-Mechanics FC-BGA substrates",
+   "url": "https://www.sumtok.com/en/news/nvidia-reportedly-invest-9-trillion-won-samsung-electro-mechanics-fc-bga-substrates"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31T14:00:00+09:00",
+   "id": "S10",
+   "kind": "primary",
+   "locator": "microVM、60ms、Apache 2.0",
+   "publisher": "Tencent Cloud (PR Newswire)",
+   "retrievedAt": "2027-01-01T00:25:00+09:00",
+   "title": "Tencent Cloud Previews Cube Sandbox 1.0",
+   "url": "https://www.prnewswire.com/news-releases/tencent-cloud-previews-cube-sandbox-1-0--an-open-source-sandbox-platform-for-ai-agents-at-scale-302975794.html"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S11",
+   "kind": "secondary",
+   "locator": "侵入試行、被害なし、Google窃取",
+   "publisher": "Reuters",
+   "retrievedAt": "2027-01-01T00:26:00+09:00",
+   "title": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach",
+   "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31T07:03:00+09:00",
+   "id": "S12",
+   "kind": "primary",
+   "locator": "300 TOPS/W、測定境界、3分の1注記",
+   "publisher": "EnCharge AI (Business Wire)",
+   "retrievedAt": "2027-01-01T00:27:00+09:00",
+   "title": "EnCharge AI Analog Core Exceeds 300 TOPS/W",
+   "url": "https://www.businesswire.com/news/home/20261230148191/en/EnCharge-AIs-Analog-Core-Exceeds-300-TOPSW-Over-10-Times-the-Efficiency-of-Digital-Cores"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S13",
+   "kind": "primary",
+   "locator": "従業員2名、対象と対象外",
+   "publisher": "Zoho",
+   "retrievedAt": "2027-01-01T00:28:00+09:00",
+   "title": "Security incident involving some customers' information",
+   "url": "https://blog.zoho.com/general/security-notice.html"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31T10:04:00+09:00",
+   "id": "S14",
+   "kind": "secondary",
+   "locator": "約76,000件、内部キー、ログ1か月",
+   "publisher": "9to5Mac",
+   "retrievedAt": "2027-01-01T00:29:00+09:00",
+   "title": "Basecamp and HEY maker discloses data breach affecting 76,000 accounts",
+   "url": "https://9to5mac.com/2026/12/30/basecamp-and-hey-maker-discloses-data-breach-affecting-76000-accounts/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31",
+   "id": "S15",
+   "kind": "primary",
+   "locator": "9,502言語、13.29 MiB、適格基準",
+   "publisher": "Geoffrey Huntley",
+   "retrievedAt": "2027-01-01T00:30:00+09:00",
+   "title": "9,502 programming languages in one self-reproducing loop",
+   "url": "https://ghuntley.com/quine/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S16",
+   "kind": "primary",
+   "locator": "Storm-3429、対処手順",
+   "publisher": "Microsoft",
+   "retrievedAt": "2027-01-01T00:31:00+09:00",
+   "title": "Turning threat intelligence into action",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-31",
+   "id": "S17",
+   "kind": "secondary",
+   "locator": "小規模報復、1月2日成立見込み",
+   "publisher": "The Japan Times (Bloomberg)",
+   "retrievedAt": "2027-01-01T00:32:00+09:00",
+   "title": "China set to start with measured retaliation over U.S. chip curbs",
+   "url": "https://www.japantimes.co.jp/business/2026/12/31/tech/china-retaliation-us-chip-curbs/"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-30",
+   "id": "S18",
+   "kind": "primary",
+   "locator": "1,344タスク、+5.2ポイント",
+   "publisher": "arXiv",
+   "retrievedAt": "2027-01-01T00:33:00+09:00",
+   "title": "SQLAct: SQL as the Action Space for Web Agents",
+   "url": "https://arxiv.org/abs/2612.47759v1"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-29",
+   "id": "S19",
+   "kind": "primary",
+   "locator": "正則言語、偶数長、TC0",
+   "publisher": "arXiv",
+   "retrievedAt": "2027-01-01T00:34:00+09:00",
+   "title": "Rotary Transformers Recognize No New Regular Languages",
+   "url": "https://arxiv.org/abs/2612.47198v1"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31T13:33:00+09:00",
+   "id": "S20",
+   "kind": "primary",
+   "locator": "300超コミット、勧告予定、互換性",
+   "publisher": "oss-security",
+   "retrievedAt": "2027-01-01T00:35:00+09:00",
+   "title": "lz4 1.12.0 released with security fixes",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/31/3"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2026-12-31T03:14:00+09:00",
+   "id": "S23",
+   "kind": "primary",
+   "locator": "約130兆トークン、微小、遮断主体",
+   "publisher": "Elon Musk (X)",
+   "retrievedAt": "2027-01-01T00:36:00+09:00",
+   "title": "Elon Musk post on Anthropic coding examples",
+   "url": "https://x.com/elonmusk/status/2138338069463912780"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31T12:00:00+09:00",
+   "id": "S22",
+   "kind": "secondary",
+   "locator": "価格、AA評価、発表時刻03:00 UTC",
+   "publisher": "Syncroma",
+   "retrievedAt": "2027-01-01T00:37:00+09:00",
+   "title": "Alibaba Qwen-Audio-4: features, pricing and benchmarks",
+   "url": "https://syncroma.com/en-qwen-audio-4-live-asr-tts-alibaba/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31T18:09:00+09:00",
+   "id": "S21",
+   "kind": "secondary",
+   "locator": "2万台、約3秒、2ステーション",
+   "publisher": "42号电波",
+   "retrievedAt": "2027-01-01T00:38:00+09:00",
+   "title": "AGILINK OmniHand 20,000th unit",
+   "url": "https://ai.42how.com/article/agilink-20000th-omnihand-dexterous-hand-production"
+  }
+ ]
+}

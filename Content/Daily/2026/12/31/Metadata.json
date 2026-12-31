@@ -1,0 +1,499 @@
+{
+ "articles": [
+  {
+   "announcedAt": "2026-12-31T10:01:00+09:00",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31T10:01:00+09:00",
+   "id": "grok-5-beta-distillation-dispute",
+   "importance": "major",
+   "path": "Articles/Grok5.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S1",
+    "S2",
+    "S23"
+   ],
+   "tableRefs": [
+    "grok5-known-unknown"
+   ],
+   "tags": [
+    "grok",
+    "xai",
+    "distillation"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "Musk氏のX投稿時刻（2026-12-31 01:01 UTC）を二次報道で確認した。投稿本文の直接取得はできていない。"
+   },
+   "titleJa": "Grok 5、選ばれた利用者への限定ベータが始まる。同日にClaude出力を学習に使ったとの報道も出た"
+  },
+  {
+   "announcedAt": "2026-12-31T12:00:00+09:00",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31T12:00:00+09:00",
+   "id": "qwen-audio-4-live-asr-tts",
+   "importance": "major",
+   "path": "Articles/QwenAudio4.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S3",
+    "S4",
+    "S22"
+   ],
+   "tableRefs": [
+    "qwen-audio4-models"
+   ],
+   "tags": [
+    "qwen",
+    "speech",
+    "full-duplex"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "Qwen公式Xアカウントの発表時刻（2026-12-31 03:00 UTC）を二次報道で確認した。"
+   },
+   "titleJa": "Qwen-Audio-4、聞きながら話して作業も進める全二重音声モデルなど3種をAPIで提供。重みは未公開"
+  },
+  {
+   "announcedAt": "2026-12-31",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31",
+   "id": "us-pqc-migration-algorithms-named",
+   "importance": "major",
+   "path": "Articles/Pqc.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S5",
+    "S6"
+   ],
+   "tableRefs": [
+    "pqc-migration-tiers"
+   ],
+   "tags": [
+    "pqc",
+    "nist",
+    "cryptography"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "共同声明は米国で2026年12月30日付とされ、時刻は公表されていない。日本時間12月31日の出来事として日付のみで扱う。"
+   },
+   "titleJa": "米5機関、耐量子暗号への移行を加速しP-256やEd25519まで名指し。384ビット未満の楕円曲線は2027年末の後から新規利用不許可へ"
+  },
+  {
+   "announcedAt": "2026-12-31",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31",
+   "id": "cisa-kev-eight-trellix-vcenter-papercut",
+   "importance": "major",
+   "path": "Articles/KevEight.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S7"
+   ],
+   "tableRefs": [
+    "kev-eight-dec31"
+   ],
+   "tags": [
+    "cisa",
+    "kev",
+    "trellix",
+    "vmware"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "CISAアラートは米国で2026年12月30日付とされ、時刻は公表されていない。日本時間12月31日の出来事として日付のみで扱う。"
+   },
+   "titleJa": "CISA、悪用確認済み8件をKEVに追加。Trellix HXとVMware vCenter、管理画面の更新が先決"
+  },
+  {
+   "announcedAt": "2026-12-31T15:54:00+09:00",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31T15:54:00+09:00",
+   "id": "nvidia-samsung-electro-mechanics-substrate",
+   "importance": "major",
+   "path": "Articles/NvidiaSubstrate.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S8",
+    "S9"
+   ],
+   "tableRefs": [
+    "nvidia-semco-substrate"
+   ],
+   "tags": [
+    "nvidia",
+    "samsung-electro-mechanics",
+    "fc-bga",
+    "packaging"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "KED Global記事の表示時刻2026年12月31日15時54分（韓国時間、日本と同時間帯）に基づく。"
+   },
+   "titleJa": "NVIDIA、サムスン電機のAIチップ用基板増産に約9兆ウォン投資と韓国紙が報道。両社は未確認"
+  },
+  {
+   "announcedAt": "2026-12-31T14:00:00+09:00",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31T14:00:00+09:00",
+   "id": "tencent-cube-sandbox-1-0-preview",
+   "importance": "major",
+   "path": "Articles/CubeSandbox.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S10"
+   ],
+   "tableRefs": [
+    "cube-sandbox-benchmarks"
+   ],
+   "tags": [
+    "tencent",
+    "sandbox",
+    "microvm",
+    "ai-agent"
+   ],
+   "timeBasis": {
+    "kind": "page-metadata",
+    "note": "PR Newswire掲載時刻2026年12月31日05時00分UTCを日本時間に換算した。"
+   },
+   "titleJa": "Tencent Cloud、AIエージェント向けサンドボックスCube Sandbox 1.0を予告。永続ワークスペースとスナップショットを備える"
+  },
+  {
+   "announcedAt": "2026-12-31",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31",
+   "id": "anthropic-intrusion-attempt-security-shift",
+   "importance": "notable",
+   "path": "Articles/AnthropicIntrusion.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S11"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "anthropic",
+    "intrusion"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "Reuters報道は米国で2026年12月30日付とされ、時刻は確定できないため日付のみとする。"
+   },
+   "titleJa": "Anthropic、Googleのコード窃取と同時期に侵入試行を検知し阻止と報じられる。被害は確認されず"
+  },
+  {
+   "announcedAt": "2026-12-31T07:03:00+09:00",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31T07:03:00+09:00",
+   "id": "encharge-en3t-analog-300-tops-w",
+   "importance": "notable",
+   "path": "Articles/EnCharge.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S12"
+   ],
+   "tableRefs": [
+    "encharge-en3t-efficiency"
+   ],
+   "tags": [
+    "encharge",
+    "analog-computing",
+    "in-memory"
+   ],
+   "timeBasis": {
+    "kind": "page-metadata",
+    "note": "Business Wire掲載時刻2026年12月30日22時03分UTCを日本時間に換算した。"
+   },
+   "titleJa": "EnCharge AI、3nmアナログ計算コアで300 TOPS/W超を実測。ただしチップ全体の効率は約3分の1"
+  },
+  {
+   "announcedAt": "2026-12-31",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31",
+   "id": "zoho-customer-records-breach",
+   "importance": "notable",
+   "path": "Articles/Zoho.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S13"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "zoho",
+    "social-engineering",
+    "breach"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "公式ブログに時刻表示がなく、同日公表として日付のみとする。"
+   },
+   "titleJa": "Zoho、従業員2名が騙され顧客対応記録がコピーされる。アプリ内データとログイン情報は無事と説明"
+  },
+  {
+   "announcedAt": "2026-12-31T10:04:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31T10:04:00+09:00",
+   "id": "37signals-internal-key-76000-accounts",
+   "importance": "notable",
+   "path": "Articles/Signals37.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S14"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "37signals",
+    "basecamp",
+    "hey",
+    "breach"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "9to5Mac報道の公開時刻2026年12月31日01時04分UTCを日本時間に換算した。同社の公表自体は米国12月30日とされる。"
+   },
+   "titleJa": "37signals、公開コードに誤掲載した内部キーで約76,000アカウントの詳細が閲覧される"
+  },
+  {
+   "announcedAt": "2026-12-31",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31",
+   "id": "blood-ouroboros-9502-languages",
+   "importance": "notable",
+   "path": "Articles/BloodOuroboros.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S15"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "quine-relay",
+    "programming-languages",
+    "llm"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "著者ブログに時刻表示がなく、同日公開として日付のみとする。"
+   },
+   "titleJa": "9,502言語を1つの自己再現ループにつなぐクワインリレー、従来記録128言語の約74倍"
+  },
+  {
+   "announcedAt": "2026-12-31",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31",
+   "id": "microsoft-storm-3429-ivanti-entra",
+   "importance": "notable",
+   "path": "Articles/Storm3429.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S16"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "microsoft",
+    "ivanti",
+    "entra-id",
+    "storm-3429"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "Microsoft公式ブログは米国12月30日付で時刻表示がないため、日本時間12月31日の出来事として日付のみとする。"
+   },
+   "titleJa": "Microsoft、Ivanti ITSM経由でEntra IDに侵入するStorm-3429の続報と対処を公表。元の鍵の回転だけでは不十分"
+  },
+  {
+   "announcedAt": "2026-12-31",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31",
+   "id": "china-measured-retaliation-us-chip-curbs",
+   "importance": "notable",
+   "path": "Articles/ChinaChip.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S17"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "export-controls",
+    "china",
+    "semiconductors"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "Japan Times掲載は2026年12月31日付で、時刻は確定できないため日付のみとする。"
+   },
+   "titleJa": "中国、米AIチップ規制法の成立にまず小規模な報復で応じると報じられる。大きな対抗措置は留保"
+  },
+  {
+   "announcedAt": "2026-12-31",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31",
+   "id": "sqlact-sql-action-space-web-agents",
+   "importance": "brief",
+   "path": "Articles/SqlAct.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S18"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "web-agent",
+    "sql",
+    "arxiv"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "arXiv投稿は12月30日で、発表は12月31日とされるため日付のみとする。"
+   },
+   "titleJa": "SQLAct、Webエージェントの行動をSQL文だけにする。1,344タスクで成功率が最大5.2ポイント向上"
+  },
+  {
+   "announcedAt": "2026-12-31",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31",
+   "id": "rotary-transformers-no-new-regular-languages",
+   "importance": "brief",
+   "path": "Articles/Rotary.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S19"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "transformer",
+    "rope",
+    "formal-languages"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "arXiv投稿は12月29日で、発表は12月31日とされるため日付のみとする。"
+   },
+   "titleJa": "回転位置埋め込みは認識できる正則言語を増やさない。固定精度Transformerで証明"
+  },
+  {
+   "announcedAt": "2026-12-31T13:33:00+09:00",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31T13:33:00+09:00",
+   "id": "lz4-1-12-0-security-fixes",
+   "importance": "brief",
+   "path": "Articles/Lz4.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S20"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "lz4",
+    "compression",
+    "security"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "oss-security投稿時刻2026年12月30日20時33分（米太平洋時間）を日本時間に換算した。"
+   },
+   "titleJa": "LZ4 1.12.0、6週間で300超のコミットを取り込み防御的修正を多数含む。旧版向け勧告が今後公表予定"
+  },
+  {
+   "announcedAt": "2026-12-31T18:09:00+09:00",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2026-12-31T18:09:00+09:00",
+   "id": "agilink-omnihand-20000-line",
+   "importance": "brief",
+   "path": "Articles/Agilink.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S21"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "agilink",
+    "dexterous-hand",
+    "robotics"
+   ],
+   "timeBasis": {
+    "kind": "page-metadata",
+    "note": "42号電波記事の掲載時刻2026年12月31日09時09分UTCを日本時間に換算した。"
+   },
+   "titleJa": "AGILINK、霊巧手OmniHand累計2万台。霊巧手が出荷検査を担うラインが正式稼働"
+  }
+ ],
+ "edition": "daily",
+ "finalCheckedAt": "2027-01-01T00:37:00+09:00",
+ "issueId": "daily-2026-12-31",
+ "periodEndExclusive": "2027-01-01T00:00:00+09:00",
+ "periodStart": "2026-12-31T00:00:00+09:00",
+ "preparedAt": "2027-01-01T00:38:00+09:00",
+ "reviewRef": "Review.json",
+ "rulesRevision": 2,
+ "scheduledAt": "2027-01-01T07:00:00+09:00",
+ "schemaVersion": 2,
+ "summary": "Grok 5限定ベータと蒸留報道、Qwen-Audio-4、米5機関PQC移行、CISA KEV 8件、NVIDIA基板投資報道、Cube Sandbox 1.0、Anthropic侵入試行、EnCharge EN3T、Zoho、37signals、9,502言語クワインリレー、Storm-3429、中国報復報道、SQLAct、Rotary Transformers、LZ4、AGILINK。",
+ "title": "TechScope 日刊 2026-12-31"
+}

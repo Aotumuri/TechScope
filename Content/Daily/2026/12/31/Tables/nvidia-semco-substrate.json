@@ -1,0 +1,45 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "韓国経済新聞の報道に基づく。両社は未確認。",
+ "id": "nvidia-semco-substrate",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "総額",
+   "value": "約9兆ウォンと報道"
+  },
+  {
+   "item": "拠点",
+   "value": "世宗約7兆ウォン、釜山約2兆ウォン"
+  },
+  {
+   "item": "合意",
+   "value": "2027年1月に署名見込みと報道"
+  },
+  {
+   "item": "生産開始",
+   "value": "2029年目標と報道"
+  },
+  {
+   "item": "公式確認",
+   "value": "両社とも金額を確認していない"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S8",
+  "S9"
+ ],
+ "title": "報道された投資の内訳と確認状態"
+}

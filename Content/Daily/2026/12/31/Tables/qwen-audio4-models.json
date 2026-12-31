@@ -1,0 +1,42 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "国際価格は二次報道による。重みは未公開。",
+ "id": "qwen-audio4-models",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "Live",
+   "value": "全二重対話。$0.00065/アクティブ秒、待機は半額"
+  },
+  {
+   "item": "ASR",
+   "value": "153言語の音声認識と話者分離。$0.00003/秒"
+  },
+  {
+   "item": "TTS",
+   "value": "138言語の音声合成。$0.20/1万文字"
+  },
+  {
+   "item": "公開形態",
+   "value": "API専用、重み未公開"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S3",
+  "S4",
+  "S22"
+ ],
+ "title": "Qwen-Audio-4の3モデルと価格"
+}

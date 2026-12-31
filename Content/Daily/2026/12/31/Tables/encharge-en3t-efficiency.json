@@ -1,0 +1,40 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "発表元の実測値。コア境界の値である。",
+ "id": "encharge-en3t-efficiency",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "EN3T計算コア",
+   "value": "300 TOPS/W超（8ビット、TSMC N3P）"
+  },
+  {
+   "item": "同ノードのデジタル比較",
+   "value": "約20〜30 TOPS/Wと提示"
+  },
+  {
+   "item": "フルチップ換算",
+   "value": "効率はおおむね3分の1になると注記"
+  },
+  {
+   "item": "前世代比",
+   "value": "16nm EN100のコア効率の約3倍"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S12"
+ ],
+ "title": "EN3Tの効率値と測定境界"
+}
