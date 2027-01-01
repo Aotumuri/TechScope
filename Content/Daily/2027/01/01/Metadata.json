@@ -1,0 +1,547 @@
+{
+ "articles": [
+  {
+   "announcedAt": "2027-01-01",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01",
+   "id": "ny-raise-act-frontier-registration",
+   "importance": "major",
+   "path": "Articles/RaiseAct.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S1",
+    "S2"
+   ],
+   "tableRefs": [
+    "raise-act-obligations"
+   ],
+   "tags": [
+    "raise-act",
+    "regulation",
+    "frontier-model"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "施行日は米国2027年1月1日と報じられ、時刻は公表されていない。日本時間1月1日の出来事として日付のみで扱う。"
+   },
+   "titleJa": "NY州RAISE Actが施行され、重大AI事故は72時間以内に報告へ。フロンティア開発者6社が登録済み"
+  },
+  {
+   "announcedAt": "2027-01-01T03:10:00+09:00",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01T03:10:00+09:00",
+   "id": "river-1-base-open-weights",
+   "importance": "major",
+   "path": "Articles/River1.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S3",
+    "S22"
+   ],
+   "tableRefs": [
+    "river-1-base-specs"
+   ],
+   "tags": [
+    "river",
+    "moe",
+    "open-weights"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "Xでの発表時刻2026年12月31日18時10分UTCを二次報道で確認し、日本時間に換算した。公式ページの日付表記は2026年12月31日である。"
+   },
+   "titleJa": "River-1-Base、4人・約60日で訓練した2.66兆パラメーターの基盤モデルの重みを公開。数値はすべて自社測定"
+  },
+  {
+   "announcedAt": "2027-01-01T13:44:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01T13:44:00+09:00",
+   "id": "projectdiscovery-nuclei-supply-chain",
+   "importance": "major",
+   "path": "Articles/Nuclei.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S4"
+   ],
+   "tableRefs": [
+    "nuclei-incident-windows"
+   ],
+   "tags": [
+    "nuclei",
+    "supply-chain",
+    "github-actions"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "SafeDep報告の時刻（2027年1月1日04:44 UTCにv10.5.6出荷）を日本時間に換算した。"
+   },
+   "titleJa": "脆弱性スキャナNucleiの配布基盤が侵害され、署名済み窃取テンプレートと秘密をログに出すGitHub Actionsが配布された"
+  },
+  {
+   "announcedAt": "2027-01-01T07:15:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01T07:15:00+09:00",
+   "id": "zapier-analytics-tool-breach",
+   "importance": "major",
+   "path": "Articles/Zapier.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S5"
+   ],
+   "tableRefs": [
+    "zapier-exposure"
+   ],
+   "tags": [
+    "zapier",
+    "breach",
+    "credentials"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "公式速報の公表時刻2026年12月31日14時15分PTを日本時間に換算した。"
+   },
+   "titleJa": "Zapier、従業員アカウント経由の内部分析ツール侵害を公表。ワークフロー直書きのAPIキー等の全交換を求める"
+  },
+  {
+   "announcedAt": "2027-01-01",
+   "category": "industry",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01",
+   "id": "us-export-controls-modernization-act",
+   "importance": "major",
+   "path": "Articles/ExportAct.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S6",
+    "S7"
+   ],
+   "tableRefs": [
+    "export-controls-act"
+   ],
+   "tags": [
+    "export-controls",
+    "semiconductor",
+    "ai-chip"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "成立日は米国2027年1月1日と複数の二次報道が伝え、時刻は公表されていない。日本時間1月1日の出来事として日付のみで扱う。"
+   },
+   "titleJa": "米輸出管理現代化法が大統領署名なしで成立したと報じられ、最先端AIチップの懸念国向け制限が法制化。民事罰上限は120万ドルに"
+  },
+  {
+   "announcedAt": "2027-01-01",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01",
+   "id": "felix86-27-01-shared-code-cache",
+   "importance": "major",
+   "path": "Articles/Felix86.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S14",
+    "S23"
+   ],
+   "tableRefs": [
+    "felix86-shared-cache"
+   ],
+   "tags": [
+    "felix86",
+    "risc-v",
+    "jit"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "リリースは2027年1月1日とPhoronixが報じ、公式ページに時刻の記載はない。日付のみで扱う。"
+   },
+   "titleJa": "felix86 27.01、RISC-V上でx86ゲームを動かすJITに共有コードキャッシュ。最長フレームは366msから130msへ"
+  },
+  {
+   "announcedAt": "2027-01-01T17:01:00+09:00",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01T17:01:00+09:00",
+   "id": "apodex-flash-1-0-science-model",
+   "importance": "notable",
+   "path": "Articles/Apodex.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S8"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "apodex",
+    "science",
+    "api"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "PR Newswireの掲載時刻2027年1月1日08時01分UTCを日本時間に換算した。"
+   },
+   "titleJa": "Apodex Flash 1.0、科学研究特化の基盤モデルをAPIで提供。公表スコアは強化学習前の旧版のもの"
+  },
+  {
+   "announcedAt": "2027-01-01",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01",
+   "id": "anthropic-sift-chat-titles",
+   "importance": "notable",
+   "path": "Articles/AnthropicSift.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S9"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "anthropic",
+    "claude",
+    "privacy"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "開示は2027年1月1日と二次報道が伝え、一次告知の正確な時刻は確認できていない。日付のみで扱う。"
+   },
+   "titleJa": "Claudeのチャット題名が不正検知業者Siftへ約2年半送信されていた。Anthropicが開示し謝罪"
+  },
+  {
+   "announcedAt": "2027-01-01T15:10:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01T15:10:00+09:00",
+   "id": "openai-codex-local-code-diff",
+   "importance": "notable",
+   "path": "Articles/CodexDiff.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S10"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "openai",
+    "codex",
+    "privacy"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "削除見込み修正の投稿時刻2027年1月1日06時10分GMTを二次報道で確認し、日本時間に換算した。不具合確認自体は2026年12月31日。"
+   },
+   "titleJa": "Codexデスクトップ版、解析と訓練をオフにしてもローカルコード差分を送信。削除見込みは約5日に修正"
+  },
+  {
+   "announcedAt": "2027-01-01",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01",
+   "id": "tesla-optimus-gen3-video",
+   "importance": "notable",
+   "path": "Articles/Optimus.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S11"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "tesla",
+    "optimus",
+    "humanoid"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "投稿は米国2026年12月31日と報じられ、正確な時刻は引用出典で確認できていない。日本時間1月1日の出来事として日付のみで扱う。"
+   },
+   "titleJa": "Tesla、Optimus Gen 3が遠隔操作なしでサッカーをする動画を公開。仕様・価格・正確な発売日は非公表"
+  },
+  {
+   "announcedAt": "2027-01-01T22:18:00+09:00",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01T22:18:00+09:00",
+   "id": "india-tata-atmp-plant",
+   "importance": "notable",
+   "path": "Articles/IndiaAtmp.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S12"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "india",
+    "atmp",
+    "packaging"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "PTI配信記事の公開時刻2027年1月1日13時18分UTCを日本時間に換算した。"
+   },
+   "titleJa": "インドIT相、TataのATMP工場を2027年上半期に開所へ。国産スマホブランドも2027年内と表明"
+  },
+  {
+   "announcedAt": "2027-01-01",
+   "category": "computer-science",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01",
+   "id": "unkernel-linux-wasm",
+   "importance": "notable",
+   "path": "Articles/Unkernel.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S13",
+    "S24"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "linux",
+    "wasm",
+    "kernel"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "プロジェクト自体は2026年11月開始で、期間内の出来事は紹介記事による注目である。日付のみで扱い、新規リリースではない。"
+   },
+   "titleJa": "実LinuxカーネルをWebAssembly化するunkernelが注目。ユーザ空間だけをエミュレートし、forkはネイティブ並みと主張"
+  },
+  {
+   "announcedAt": "2027-01-01",
+   "category": "ai-ml",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01",
+   "id": "gemini-flash-price-double",
+   "importance": "brief",
+   "path": "Articles/GeminiPrice.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S15"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "gemini",
+    "pricing",
+    "api"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "価格改定日は2027年1月1日とされ、タイムゾーンの明示はない。日付のみで扱う。"
+   },
+   "titleJa": "Gemini 3.8／3.6 FlashのAPI価格が倍額に。導入価格の終了で入力100万トークン1.50ドルへ"
+  },
+  {
+   "announcedAt": "2027-01-01",
+   "category": "software-oss",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01",
+   "id": "php-8-2-end-of-life",
+   "importance": "brief",
+   "path": "Articles/Php82.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S16"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "php",
+    "eol"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "サポート終了日は2026年12月31日であり、対象期間初日から無サポートである。日付のみで扱う。"
+   },
+   "titleJa": "PHP 8.2のセキュリティサポートが終了し、2027年1月1日から公式パッチなし。8.4はセキュリティのみへ"
+  },
+  {
+   "announcedAt": "2027-01-01T00:06:00+09:00",
+   "category": "hardware",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01T00:06:00+09:00",
+   "id": "metalenz-polar-id-depth",
+   "importance": "brief",
+   "path": "Articles/Metalenz.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S17"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "metalenz",
+    "metasurface",
+    "sensor"
+   ],
+   "timeBasis": {
+    "kind": "timestamped-publication",
+    "note": "GlobeNewswireの公開時刻2026年12月31日15時06分UTCを日本時間に換算した。"
+   },
+   "titleJa": "Metalenz、OLED下の顔認証と単眼カラー＋深度カメラをCES 2027で実演へ。メタサーフェス光学をロボットへ"
+  },
+  {
+   "announcedAt": "2027-01-01",
+   "category": "networking",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01",
+   "id": "medical-sxgp-starlink-5g",
+   "importance": "brief",
+   "path": "Articles/MedicalNet.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S18"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "sxgp",
+    "starlink",
+    "private-5g"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "運用開始日は2027年1月1日と公式発表に明記され、発表自体は2026年12月23日である。日付のみで扱う。"
+   },
+   "titleJa": "国立医療センター2施設でsXGPとStarlinkとプライベート5Gを組み合わせた災害時通信基盤の運用が始まる"
+  },
+  {
+   "announcedAt": "2027-01-01",
+   "category": "networking",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01",
+   "id": "india-trai-ip-interconnection",
+   "importance": "brief",
+   "path": "Articles/Trai.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S19"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "trai",
+    "interconnection",
+    "ip"
+   ],
+   "timeBasis": {
+    "kind": "date-only-inference",
+    "note": "施行日は2027年1月1日と規則に明記され、公表は2026年11月3日である。日付のみで扱う。"
+   },
+   "titleJa": "インド、事業者間相互接続のIP化が施行開始。新規接続点はIP必須、既存TDMは3年で移行"
+  },
+  {
+   "announcedAt": "2027-01-01",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "date",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01",
+   "id": "dolibarr-ldap-empty-password",
+   "importance": "brief",
+   "path": "Articles/Dolibarr.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S20"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "dolibarr",
+    "ldap",
+    "cve"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "CVEレコード公表は2027年1月1日と二次報道が伝え、正確な時刻は引用出典で確定できない。日付のみで扱う。"
+   },
+   "titleJa": "Dolibarr、Active Directory連携の一部経路で空パスワードによる管理者ログインが可能。修正を含む正式リリースは未配布"
+  },
+  {
+   "announcedAt": "2027-01-01T15:41:00+09:00",
+   "category": "security",
+   "chartRefs": [],
+   "correctionRefs": [],
+   "datePrecision": "datetime",
+   "diagramRefs": [],
+   "eventAt": "2027-01-01T15:41:00+09:00",
+   "id": "pexip-infinity-rce",
+   "importance": "brief",
+   "path": "Articles/Pexip.md",
+   "relatedArticleIds": [],
+   "sourceIds": [
+    "S21",
+    "S25"
+   ],
+   "tableRefs": [],
+   "tags": [
+    "pexip",
+    "cve",
+    "conferencing"
+   ],
+   "timeBasis": {
+    "kind": "secondary-report",
+    "note": "CVEレコード公表時刻2027年1月1日06時41分UTCを二次報道で確認し、日本時間に換算した。ベンダー速報自体は2026年12月更新である。"
+   },
+   "titleJa": "Pexip InfinityにCVSS 9.8の欠陥、DoSと非特権ユーザーでのコード実行の可能性。緩和策はなく更新が唯一の解決策"
+  }
+ ],
+ "corrections": [],
+ "edition": "daily",
+ "finalCheckedAt": "2027-01-02T00:32:00+09:00",
+ "issueId": "daily-2027-01-01",
+ "periodEndExclusive": "2027-01-02T00:00:00+09:00",
+ "periodStart": "2027-01-01T00:00:00+09:00",
+ "preparedAt": "2027-01-02T00:33:00+09:00",
+ "reviewRef": "Review.json",
+ "rulesRevision": 2,
+ "scheduledAt": "2027-01-02T07:00:00+09:00",
+ "schemaVersion": 2,
+ "summary": "NY RAISE Act施行、River-1-Base、Nuclei供給網侵害、Zapier侵害、米輸出管理現代化法、felix86、Apodex、Anthropic Sift開示、Codexコード送信、Optimus Gen 3、インドATMP、unkernel、Gemini価格、PHP 8.2終了、Metalenz、医療通信基盤、TRAI、Dolibarr、Pexip。",
+ "title": "TechScope 日刊 2027-01-01"
+}

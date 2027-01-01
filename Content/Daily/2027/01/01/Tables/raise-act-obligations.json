@@ -1,0 +1,45 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "NY州DFSの説明に基づく。",
+ "id": "raise-act-obligations",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "対象",
+   "value": "10の26乗回超の演算で訓練した基盤モデル（追加学習・強化学習を含む）"
+  },
+  {
+   "item": "事故報告",
+   "value": "重大安全事故の判定・合理的根拠取得から72時間以内。差し迫った死傷危険は24時間以内に当局へ"
+  },
+  {
+   "item": "透明性レポート",
+   "value": "新モデル・大幅変更モデルの公開前または同時期に公表"
+  },
+  {
+   "item": "大規模開発者",
+   "value": "前年売上5億ドル超。登録（2年ごと更新）、安全枠組み公表と年次見直し、四半期ごとの破滅的リスク評価要約"
+  },
+  {
+   "item": "登録済み6社",
+   "value": "Anthropic、Google、Meta、Microsoft、OpenAI、SpaceX（知事室発表の報道）"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S1",
+  "S2"
+ ],
+ "title": "RAISE Actの主な義務"
+}

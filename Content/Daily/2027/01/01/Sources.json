@@ -1,0 +1,281 @@
+{
+ "issueId": "daily-2027-01-01",
+ "schemaVersion": 2,
+ "sources": [
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S1",
+   "kind": "primary",
+   "locator": "対象定義、72時間報告、大規模開発者の義務",
+   "publisher": "NY州金融サービス局",
+   "retrievedAt": "2027-01-02T00:16:00+09:00",
+   "title": "Information for Frontier Developers",
+   "url": "https://www.dfs.ny.gov/digit/Frontier-Developers"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S2",
+   "kind": "secondary",
+   "locator": "施行、登録6社、定義の狭さ",
+   "publisher": "Reuters",
+   "retrievedAt": "2027-01-02T00:17:00+09:00",
+   "title": "New York's AI safety law takes effect, requiring developers to report critical incidents within 72 hours",
+   "url": "https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31",
+   "id": "S3",
+   "kind": "primary",
+   "locator": "仕様、訓練費用主張、ライセンス条件",
+   "publisher": "River",
+   "retrievedAt": "2027-01-02T00:18:00+09:00",
+   "title": "Introducing River-1-Base: Beyond Frontier Efficiency",
+   "url": "https://river.ai/river-1-base"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S4",
+   "kind": "secondary",
+   "locator": "影響時間帯、窃取テンプレート、対処",
+   "publisher": "SafeDep",
+   "retrievedAt": "2027-01-02T00:19:00+09:00",
+   "title": "ProjectDiscovery Supply Chain Incident: What to Do",
+   "url": "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31",
+   "id": "S5",
+   "kind": "primary",
+   "locator": "影響範囲、直書き認証情報の全交換",
+   "publisher": "Zapier",
+   "retrievedAt": "2027-01-02T00:20:00+09:00",
+   "title": "Security Bulletin December 31, 2026: Unauthorized access to internal analytics tool",
+   "url": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-30",
+   "id": "S6",
+   "kind": "secondary",
+   "locator": "罰則、時効、ライセンス、リモートアクセス",
+   "publisher": "Troutman Pepper Locke",
+   "retrievedAt": "2027-01-02T00:21:00+09:00",
+   "title": "The Export Controls Modernization Act Is Not Just a Chip Law",
+   "url": "https://www.troutman.com/insights/the-export-controls-modernization-act-is-not-just-a-chip-law-quadrupled-penalties-a-10-year-look-back-and-new-remote-access-authority/"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2027-01-01",
+   "id": "S7",
+   "kind": "secondary",
+   "locator": "成立日報道",
+   "publisher": "SockoPower",
+   "retrievedAt": "2027-01-02T00:22:00+09:00",
+   "title": "Export Controls Modernization Act becomes law Jan 1, 2027",
+   "url": "https://sockopower.com/export-controls-modernization-act-2027-becomes-law-implementation/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S8",
+   "kind": "primary",
+   "locator": "価格、旧版スコアである旨",
+   "publisher": "Apodex",
+   "retrievedAt": "2027-01-02T00:23:00+09:00",
+   "title": "Introducing Apodex Flash 1.0",
+   "url": "https://www.prnewswire.com/news-releases/introducing-apodex-flash-1-0--the-first-foundation-model-of-2027--born-in-silicon-valley-and-built-for-scientific-discovery-302977212.html"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S9",
+   "kind": "secondary",
+   "locator": "対象期間、データ種別、対応",
+   "publisher": "Maccus",
+   "retrievedAt": "2027-01-02T00:24:00+09:00",
+   "title": "Anthropic admits Claude fed chat titles to Sift for two and a half years",
+   "url": "https://maccus.fr/en/anthropic-sift-chat-titles-location/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S10",
+   "kind": "secondary",
+   "locator": "不具合確認、削除見込み修正",
+   "publisher": "TSN",
+   "retrievedAt": "2027-01-02T00:25:00+09:00",
+   "title": "OpenAI Codex Analytics Bug Sent Users' Local Code",
+   "url": "https://tsnmedia.org/openai-codex-analytics-bug/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S11",
+   "kind": "secondary",
+   "locator": "動画内容、自律主張、未公表項目",
+   "publisher": "SpecsLib",
+   "retrievedAt": "2027-01-02T00:26:00+09:00",
+   "title": "Tesla Shows Optimus Gen 3 Playing Soccer, Claims No Teleop",
+   "url": "https://specslib.com/en/news/tesla-optimus-gen-3-autonomous-soccer-demo-2027/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S12",
+   "kind": "secondary",
+   "locator": "ATMP開所時期、大臣発言",
+   "publisher": "ThePrint",
+   "retrievedAt": "2027-01-02T00:27:00+09:00",
+   "title": "India eyes twin tech milestones this year",
+   "url": "https://theprint.in/economy/india-eyes-twin-tech-milestones-this-year-own-mobile-brand-asias-largest-atmp-plant-by-tatas/3142071/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S13",
+   "kind": "primary",
+   "locator": "設計、自己申告性能、ライセンス",
+   "publisher": "GitHub",
+   "retrievedAt": "2027-01-02T00:28:00+09:00",
+   "title": "pithings/unkernel",
+   "url": "https://github.com/pithings/unkernel"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S14",
+   "kind": "primary",
+   "locator": "共有キャッシュ設計、ゲーム別測定",
+   "publisher": "felix86",
+   "retrievedAt": "2027-01-02T00:29:00+09:00",
+   "title": "felix86 27.01",
+   "url": "https://felix86.com/felix86-27-01/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S15",
+   "kind": "secondary",
+   "locator": "価格表、導入価格終了",
+   "publisher": "LLMs Ranked",
+   "retrievedAt": "2027-01-02T00:30:00+09:00",
+   "title": "Gemini 3.8 Flash and 3.6 Flash prices double to $1.50 / $7.50",
+   "url": "https://llmsranked.com/news/gemini-3-8-flash-price-doubles/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S16",
+   "kind": "primary",
+   "locator": "サポート期限表",
+   "publisher": "PHP",
+   "retrievedAt": "2027-01-02T00:31:00+09:00",
+   "title": "Supported Versions",
+   "url": "https://www.php.net/supported-versions.php"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-31",
+   "id": "S17",
+   "kind": "primary",
+   "locator": "Polar ID、単眼深度、実演日程",
+   "publisher": "Metalenz",
+   "retrievedAt": "2027-01-02T00:32:00+09:00",
+   "title": "Metalenz Debuts New Perception Platform for Physical AI",
+   "url": "https://www.globenewswire.com/news-release/2026/12/31/3428868/0/en/metalenz-debuts-new-perception-platform-for-physical-ai-during-ces-2027.html"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2026-12-23",
+   "id": "S18",
+   "kind": "primary",
+   "locator": "構成、運用開始日",
+   "publisher": "ソフトバンク",
+   "retrievedAt": "2027-01-02T00:33:00+09:00",
+   "title": "国立健康危機管理研究機構とソフトバンク、高レジリエンスな情報通信基盤を構築して運用開始",
+   "url": "https://www.softbank.jp/sbnews/entry/2026/12/23/100000"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S19",
+   "kind": "secondary",
+   "locator": "IP必須、3年移行",
+   "publisher": "Time Magazine",
+   "retrievedAt": "2027-01-02T00:34:00+09:00",
+   "title": "TRAI IP interconnection rules 1 January 2027",
+   "url": "https://timemagazine.in/trai-ip-interconnection-rules-1-january-2027/"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S20",
+   "kind": "secondary",
+   "locator": "影響版、修正未配布",
+   "publisher": "Corgea",
+   "retrievedAt": "2027-01-02T00:35:00+09:00",
+   "title": "Dolibarr LDAP empty password login bypass (CVE-2026-163740)",
+   "url": "https://corgea.com/research/dolibarr-ldap-empty-password-authentication-bypass-cve-2026-163740-january-2027"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": null,
+   "id": "S21",
+   "kind": "primary",
+   "locator": "CVE、影響版、緩和策なし",
+   "publisher": "Pexip",
+   "retrievedAt": "2027-01-02T00:36:00+09:00",
+   "title": "Pexip security bulletins",
+   "url": "https://docs.pexip.com/v41/admin/security_bulletins.htm"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S22",
+   "kind": "secondary",
+   "locator": "発表時刻18:10 UTC",
+   "publisher": "ByteNib",
+   "retrievedAt": "2027-01-02T00:37:00+09:00",
+   "title": "River AI releases River-1-Base",
+   "url": "https://bytenib.com/post/river-ai-releases-river-1-base-open-weight-model"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S23",
+   "kind": "secondary",
+   "locator": "リリース日",
+   "publisher": "Phoronix",
+   "retrievedAt": "2027-01-02T00:38:00+09:00",
+   "title": "Felix86 Emulator For x86_64 Games/Apps On RISC-V Up To 83% The Native Performance",
+   "url": "https://www.phoronix.com/news/Felix86-83p-Native-Performance"
+  },
+  {
+   "accessStatus": "read-full",
+   "announcedAt": "2027-01-01",
+   "id": "S24",
+   "kind": "secondary",
+   "locator": "紹介日時",
+   "publisher": "LivingRuntime",
+   "retrievedAt": "2027-01-02T00:39:00+09:00",
+   "title": "unkernel: a real Linux kernel compiled to WebAssembly",
+   "url": "https://www.livingruntime.com/en/items/q9l2jflvq6d40cvar2xp7fjh2"
+  },
+  {
+   "accessStatus": "read-partial",
+   "announcedAt": "2027-01-01",
+   "id": "S25",
+   "kind": "secondary",
+   "locator": "CVE公表時刻06:41 UTC",
+   "publisher": "PatchTheCVE",
+   "retrievedAt": "2027-01-02T00:40:00+09:00",
+   "title": "CVE-2026-156884: Pexip Infinity",
+   "url": "https://patchthecve.com/cve/CVE-2026-156884.html"
+  }
+ ]
+}

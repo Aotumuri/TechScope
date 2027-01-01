@@ -1,0 +1,49 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "法律事務所Troutman Pepper Lockeの解説に基づく。法案本文は直接読めていない。",
+ "id": "export-controls-act",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "成立",
+   "value": "大統領署名なしで2027年1月1日に成立と報じられる"
+  },
+  {
+   "item": "民事罰上限",
+   "value": "違反1件あたり120万ドル、または取引額の4倍の大きい方"
+  },
+  {
+   "item": "時効",
+   "value": "民事・刑事とも10年"
+  },
+  {
+   "item": "最上位チップ",
+   "value": "懸念国所在企業へは全面却下。本社・親会社が懸念国の国外企業は却下推定"
+  },
+  {
+   "item": "リモートアクセス",
+   "value": "成立後60日以内にBISが最終規則を公布"
+  },
+  {
+   "item": "チップセキュリティ",
+   "value": "成立後1年以内に規則化。キルスイッチ等の義務付けは権限外"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S6",
+  "S7"
+ ],
+ "title": "米輸出管理現代化法の主な内容"
+}

@@ -1,0 +1,36 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "Zapier公式セキュリティ速報に基づく。",
+ "id": "zapier-exposure",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "露出扱い",
+   "value": "Zapステップに平文で直書きしたAPIキー・認可ヘッダ・パスワード（Webhooks、Code by Zapier、URL等）"
+  },
+  {
+   "item": "露出証拠なし",
+   "value": "標準App Connectionsの暗号化保管認証情報、Zap実行時のペイロード"
+  },
+  {
+   "item": "注意",
+   "value": "一時停止・削除済みZapの設定も照会対象。クリーンスキャンはキー不在を証明しない"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S5"
+ ],
+ "title": "Zapier侵害で露出扱いになるものとならないもの"
+}

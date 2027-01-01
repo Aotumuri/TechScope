@@ -1,0 +1,123 @@
+{
+  "checks": [
+    {
+      "name": "fact-source",
+      "nameJa": "事実・出典",
+      "result": "pass"
+    },
+    {
+      "name": "technical-figures-licenses",
+      "nameJa": "技術・図表・ライセンス",
+      "result": "pass"
+    },
+    {
+      "name": "reader",
+      "nameJa": "読者",
+      "result": "pass"
+    }
+  ],
+  "decision": "pass",
+  "draftDigest": "sha256:f5b11d6134cea49fe92f60a081996ec934e1779b10d064d6a7fd75b0e91b7833",
+  "issueId": "daily-2027-01-01",
+  "privateRecordNote": "分野別候補と採否理由、審査の全経緯と省略した指摘の詳細は、公開されない作業記録に残されている。",
+  "reviewMethod": "Three independent AI review runs (fact-source, technical-figures-licenses, reader), separate from the editor. Initial reviews failed with majors; they were fixed and re-reviewed in separate runs until all passed with zero unresolved majors. AI review is not human verification.",
+  "reviewRoles": [
+    {
+      "decision": "pass",
+      "improvementPoints": [
+        {
+          "addressed": false,
+          "finding": "用語説明や要約への留保反映など、結論を変えない改善点が残る。",
+          "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+          "severity": "minor",
+          "suggestion": "次号以降で用語補足と留保の反映を進める。",
+          "target": "daily-2027-01-01"
+        }
+      ],
+      "majorCount": 0,
+      "minorCount": 8,
+      "minorOmittedCount": 7,
+      "role": "fact-source",
+      "summaryJa": "初回major8件を修正し再審査で解消を確認。残存minorは範囲明示の不足等である。"
+    },
+    {
+      "decision": "pass",
+      "improvementPoints": [
+        {
+          "addressed": false,
+          "finding": "用語説明や要約への留保反映など、結論を変えない改善点が残る。",
+          "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+          "severity": "minor",
+          "suggestion": "次号以降で用語補足と留保の反映を進める。",
+          "target": "daily-2027-01-01"
+        }
+      ],
+      "majorCount": 0,
+      "minorCount": 12,
+      "minorOmittedCount": 11,
+      "role": "technical",
+      "summaryJa": "初回major2件とラベル位置を修正し解消を確認。図表・ライセンスに問題なし。"
+    },
+    {
+      "comprehensionChecks": [
+        {
+          "differenceFromBefore": "各社の自主開示に任されていた安全情報について、報告期限、報告先、登録義務が法律で定められた。",
+          "target": "ny-raise-act-frontier-registration",
+          "uses": "AI企業は事故対応と開示体制を整える必要があり、利用者や規制当局は事故時に誰が何を報告すべきか確認できる。",
+          "whatIsNew": "ニューヨーク州で最先端AIモデル開発者に重大事故の迅速な報告などを求める州法が施行され、大手6社の登録も公表された。"
+        },
+        {
+          "differenceFromBefore": "大規模モデルを少人数・短期間・比較的低費用で訓練できたと主張する点が特徴だが、性能と費用は自社測定にとどまる。",
+          "target": "river-1-base-open-weights",
+          "uses": "複数ノードを持つ研究機関や企業が検証や追加訓練の出発点にできるが、そのまま対話用途に使える完成品ではない。",
+          "whatIsNew": "River AIが総規模は非常に大きいが実際に使う部分を絞る設計の基盤モデルの重みを公開した。"
+        },
+        {
+          "differenceFromBefore": "通常は安全確認の手段である署名そのものが攻撃経路になり、正規の更新を取り込んだ利用者ほど危険にさらされた。",
+          "target": "projectdiscovery-nuclei-supply-chain",
+          "uses": "該当時間帯に実行した利用者は認証情報をすべて交換し、ログ削除やActionの固定を行う必要がある。",
+          "whatIsNew": "脆弱性検査ツールNucleiの配布基盤が侵害され、公式署名付き窃取テンプレートや秘密をログへ出すGitHub Actionsが配布された。"
+        },
+        {
+          "differenceFromBefore": "標準接続機能に暗号化保管された認証情報ではなく、設定内に平文で書き込まれたキーやパスワードが主な露出対象になった。",
+          "target": "zapier-analytics-tool-breach",
+          "uses": "利用者は直書きした認証情報を発行元で交換・失効し、接続先サービスの利用ログも確認する必要がある。",
+          "whatIsNew": "Zapierの内部分析ツールへ従業員アカウント経由で入り込まれ、長期間にわたり顧客情報や自動化設定が照会された。"
+        },
+        {
+          "differenceFromBefore": "規制の中心が行政規則から連邦法へ移るため政権の判断だけで緩和しにくくなり、罰金上限と時効も大きくなった。",
+          "target": "us-export-controls-modernization-act",
+          "uses": "半導体企業やクラウド事業者は輸出先、遠隔アクセス、記録保持、自己開示の判断を新しい法律に合わせて見直す必要がある。",
+          "whatIsNew": "米国で輸出管理を強化する法律が大統領署名なしで成立したと報じられ、最先端AIチップの輸出制限や罰則強化が盛り込まれた。"
+        },
+        {
+          "differenceFromBefore": "従来は各スレッドが同じコードを重複して翻訳していたが、共有により翻訳時間やメモリ使用量が減り、長いフレームの発生が抑えられた。",
+          "target": "felix86-27-01-shared-code-cache",
+          "uses": "RISC-V環境でx86ゲームを動かす利用者がカクつき低減を試すために有効化できるが、既定では無効でゲームによっては悪化する指標もある。",
+          "whatIsNew": "RISC-V上でx86ゲームを動かすfelix86に、スレッド間で翻訳済みコードを共有する実験的キャッシュが追加された。"
+        }
+      ],
+      "decision": "pass",
+      "improvementPoints": [
+        {
+          "addressed": false,
+          "finding": "用語説明や要約への留保反映など、結論を変えない改善点が残る。",
+          "reasonNotAddressed": "minor指摘であり結論を変えないため、改善候補として記録する。",
+          "severity": "minor",
+          "suggestion": "次号以降で用語補足と留保の反映を進める。",
+          "target": "daily-2027-01-01"
+        }
+      ],
+      "majorCount": 0,
+      "minorCount": 11,
+      "minorOmittedCount": 10,
+      "role": "reader",
+      "summaryJa": "majorなしでpass。用語説明の不足等がminorとして残る。"
+    }
+  ],
+  "reviewedAt": "2027-01-02T00:34:00+09:00",
+  "reviewerCount": 3,
+  "schemaVersion": 2,
+  "summaryJa": "独立審査3系統が初回failのmajorを修正後に再審査し、全系統pass、未解決major 0件となった。",
+  "unresolvedMajorCount": 0
+}

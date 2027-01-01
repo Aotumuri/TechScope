@@ -1,0 +1,52 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "公式リリースの自己測定（Assassin's Creed Origins単独）。測定条件は未公表。",
+ "id": "felix86-shared-cache",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "平均FPS",
+   "value": "26.6 → 25.9（低下）"
+  },
+  {
+   "item": "1% low",
+   "value": "7.5 → 13.8"
+  },
+  {
+   "item": "最長フレーム",
+   "value": "366ms → 130ms"
+  },
+  {
+   "item": "100ms超フレーム",
+   "value": "27 → 2"
+  },
+  {
+   "item": "コンパイル済みブロック",
+   "value": "354万 → 123万"
+  },
+  {
+   "item": "JIT時間",
+   "value": "194.2秒 → 89.9秒"
+  },
+  {
+   "item": "コードメモリ",
+   "value": "498MB → 275MB"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S14"
+ ],
+ "title": "felix86共有コードキャッシュの測定例（Assassin's Creed Origins）"
+}

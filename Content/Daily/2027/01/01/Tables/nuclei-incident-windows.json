@@ -1,0 +1,48 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "SafeDepの調査報告に基づく。",
+ "id": "nuclei-incident-windows",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "nuclei-templates v10.5.6で-code実行",
+   "value": "04:44以降。認証情報が外部送信"
+  },
+  {
+   "item": "nuclei-action@v3実行",
+   "value": "05:57〜06:49。秘密がジョブログに出力"
+  },
+  {
+   "item": "projectdiscovery/actions@v1実行",
+   "value": "04:30〜05:17。秘密がジョブログに出力"
+  },
+  {
+   "item": "テンプレート署名",
+   "value": "署名鍵が公開ログに出力され、署名だけでは安全と判断できない"
+  },
+  {
+   "item": "mainブランチ同期",
+   "value": "04:30〜06:55。窃取テンプレート混入の可能性"
+  },
+  {
+   "item": "ProjectDiscovery Cloud",
+   "value": "スキャン結果が読まれた可能性"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S4"
+ ],
+ "title": "Nuclei侵害で影響を受けた時間帯（UTC、2027年1月1日）"
+}

@@ -1,0 +1,48 @@
+{
+ "columns": [
+  {
+   "key": "item",
+   "label": "項目",
+   "type": "string"
+  },
+  {
+   "key": "value",
+   "label": "内容",
+   "type": "string"
+  }
+ ],
+ "description": "River公式発表に基づく。独立再現はない。",
+ "id": "river-1-base-specs",
+ "nature": "reported",
+ "rows": [
+  {
+   "item": "総パラメータ / 活性",
+   "value": "2.66兆 / トークンあたり528億（疎性50.4倍）"
+  },
+  {
+   "item": "文脈長",
+   "value": "1,048,576トークン"
+  },
+  {
+   "item": "構成",
+   "value": "62層すべてMoE、層あたり専門家1,536・top-16、Engram条件付きメモリ約2,350億"
+  },
+  {
+   "item": "訓練",
+   "value": "15.42兆トークン、GB300×2,304、MFU 57.3%、約138万GPU時間"
+  },
+  {
+   "item": "費用主張",
+   "value": "例示単価5.45ドル/時で約750万ドル"
+  },
+  {
+   "item": "公開形態",
+   "value": "重み公開（独自ライセンス、派生モデル名にRiver必須）"
+  }
+ ],
+ "schemaVersion": 2,
+ "sourceIds": [
+  "S3"
+ ],
+ "title": "River-1-Baseの仕様（発表元主張）"
+}
